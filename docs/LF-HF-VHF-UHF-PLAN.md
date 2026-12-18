@@ -25,11 +25,15 @@ and IP captures. None of that is planned here:
   TransportScope's.
 - **BBFrames, GSE, T2-MI and IP flows** from any source.
 
-FlexDecoder only *identifies* these signals (bandwidth, OFDM or single-carrier, symbol
-rate). Demodulating one to a transport stream or BBFrames is a separate project whose
-output would go to TransportScope; it is not a FlexDecoder decoder. DAB/DAB+ is not a
-transport stream and stays in this plan (V6). Where a mode below carries IP (Wi-Fi, LTE),
-FlexDecoder stops at the link layer and decodes no IP payloads.
+One exception: FlexDecoder reads ATSC 3.0's *signalling* off the air (what a channel is and
+which services it carries; see V6). Its media, and any wider analysis of its IP flows, stay
+TransportScope's.
+
+Apart from that, FlexDecoder only *identifies* these signals (bandwidth, OFDM or
+single-carrier, symbol rate). Demodulating one to a transport stream or BBFrames is a
+separate project whose output would go to TransportScope; it is not a FlexDecoder decoder.
+DAB/DAB+ is not a transport stream and stays in this plan (V6). Where another mode below
+carries IP (Wi-Fi, LTE), FlexDecoder stops at the link layer and decodes no IP payloads.
 
 ## Where we are
 
@@ -524,6 +528,24 @@ LoRa APRS digipeater all show up, labelled.
       signalling is proprietary and unpublished. *Open:* hear it on the air (a local repeater
       and a Tier III control channel); register frequencies only once a control channel is
       confirmed; a probe-based "is this DMR" for the signal identifier.
+- [ ] **ATSC 3.0 (NextGen TV) signalling** (mode `atsc3`, project `FlexDecoder.Modes.Atsc3`,
+      December 2026), from ATSC A/321, A/322, A/330 and A/331 (2026 editions), with MMTP's
+      layouts from ARIB STD-B60. 6 MHz TV channels bookmarked as ATSC 3.0, in a stream of at
+      least 6.912 MS/s (HackRF, bladeRF, SDRplay, SoapySDR or a recording). Built, on synthetic
+      signals only: *stage 1*, the bootstrap (version, emergency Wake-up Field, bandwidth,
+      preamble structure); *stage 2*, the preamble, L1-Basic and L1-Detail (subframes and
+      PLPs); *stage 3*, the PLPs that carry signalling, down to Baseband Packets, ALP, IPv4/UDP
+      and the LLS tables (SLT channel list, SystemTime, AEAT alerts); *stage 4*, service
+      signalling over ROUTE and MMTP (USBD, S-TSID, MPD, HELD, MMT package tables). Protected
+      (A3SA/DRM) services are reported as protected and never decrypted; no media are read.
+      *Measured* (whole channel decoder, SNR across the sampled band): bootstrap from about
+      −7 dB, L1-Basic from −8 dB (mode 1) to 10 dB (mode 5), all of both Services' signalling
+      from 8 dB in a 16QAM 8/15 PLP and 14 dB in a 64QAM 10/15 one. Tested against its own
+      encoder only, so a misreading shared by encoder and decoder would not show: **not yet
+      tried on a real transmission**. *Not done:* MIMO, channel bonding, the enhanced LDM
+      layer, tone reservation subframes, hybrid time interleaving across subframes, ROHC-U,
+      the RRT and on-screen message tables, MMTP headers other than version 0; the README has
+      the full list. *Open:* hear it on the air, or from a recording of a real channel.
 - [ ] 4-FSK/C4FM framing for P25 Phase 1 (NAC, TGID, unit IDs, trunking control channel,
       through the same `TrunkTracker`), NXDN (likewise), YSF (header, callsigns, GPS) and
       dPMR (D-STAR is in V2). No voice is decoded; encrypted calls are flagged.
@@ -605,7 +627,8 @@ ring alerts, each matching a reference decoder on a recording.
 
 In every band, FlexDecoder shows what these are but does not decode them:
 
-- **TransportScope's**: DVB-T/T2, DVB-S/S2/S2X, ATSC, ISDB-T, DVB-NIP (see above).
+- **TransportScope's**: DVB-T/T2, DVB-S/S2/S2X, ATSC 1.0, ISDB-T, DVB-NIP (see above), and
+  ATSC 3.0 beyond its signalling (V6).
 - **Proprietary or unpublished**: PACTOR-II/IV, VARA, CLOVER, Codan Chirp, 4G ALE,
   CIS-12 and other Russian military modems, DJI OcuSync/DroneID, Starlink, Thuraya,
   Globalstar.
@@ -664,4 +687,4 @@ Across bands, the next steps in order of value for effort:
   direct sampling is poor there).
 - **Boundary with TransportScope**: when a new mode turns out to carry an MPEG transport
   stream, BBFrames or GSE, it moves to the identify-only list rather than growing a second
-  stream analyser here.
+  stream analyser here. ATSC 3.0 stops at its signalling for the same reason.

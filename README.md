@@ -267,7 +267,7 @@ channels; run `fdscan --help` for every option.
 | `src/FlexDecoder.Dsp` | Filters, FFT, channel extraction, FSK and FM demodulators, HF channel simulator |
 | `src/FlexDecoder.Engine` | Channel host: runs each channel's decoder on its own queue |
 | `src/FlexDecoder.Identify` | Signal detector, feature measurements, signature database, classifier, trial decodes |
-| `src/FlexDecoder.Modes.*` | One project per mode family: Hfdl, Acars, Ale, Fsk (RTTY, NAVTEX, DSC, SAME), Pactor (PACTOR-I, PACTOR-III monitor), Wefax, Aprs (AX.25 packet and APRS), Tones (SELCAL, carrier test), Paging (POCSAG), DStar (D-STAR), Dmr (DMR and Tier III trunking), Atsc3 (ATSC 3.0 bootstrap, preamble and L1 signalling, PLP demodulation and FEC, ALP and LLS, ROUTE service layer signalling) |
+| `src/FlexDecoder.Modes.*` | One project per mode family: Hfdl, Acars, Ale, Fsk (RTTY, NAVTEX, DSC, SAME), Pactor (PACTOR-I, PACTOR-III monitor), Wefax, Aprs (AX.25 packet and APRS), Tones (SELCAL, carrier test), Paging (POCSAG), DStar (D-STAR), Dmr (DMR and Tier III trunking), Atsc3 (ATSC 3.0 bootstrap, preamble and L1 signalling, PLP demodulation and FEC, ALP and LLS, ROUTE and MMTP service layer signalling) |
 | `src/FlexDecoder.Simulation` | Synthetic signals for the simulator and tests |
 | `src/FlexDecoder.Storage` | SQLite message store, master log, frequency directory |
 | `src/FlexDecoder.Core` | Message model, mode plug-in interface, frequency database, settings, trunked-system tracker (`Trunking/`, shared by every protocol that follows control channels) |
