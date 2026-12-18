@@ -24,11 +24,12 @@ jobs:
       - name: Build
         run: dotnet build FlexDecoder.slnx --configuration Release --no-restore
 
+      # One test project at a time (-m:1): side by side they overload the runner and tests that wait time out.
       - name: Test
         env:
           # Seconds a test project may take to start (90 by default): too short when others load the runner.
           VSTEST_CONNECTION_TIMEOUT: 300
-        run: dotnet test FlexDecoder.slnx --configuration Release --no-build --logger trx --results-directory TestResults
+        run: dotnet test FlexDecoder.slnx --configuration Release --no-build -m:1 --logger trx --results-directory TestResults
 
       - name: Upload test results
         if: always()
