@@ -25,6 +25,9 @@ jobs:
         run: dotnet build FlexDecoder.slnx --configuration Release --no-restore
 
       - name: Test
+        env:
+          # Seconds a test project may take to start (90 by default): too short when others load the runner.
+          VSTEST_CONNECTION_TIMEOUT: 300
         run: dotnet test FlexDecoder.slnx --configuration Release --no-build --logger trx --results-directory TestResults
 
       - name: Upload test results
