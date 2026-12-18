@@ -1,0 +1,83 @@
+<Page x:Class="FlexDecoder.Views.Pages.AlePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="ALE"
+      ScrollViewer.CanContentScroll="False">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </Page.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <ui:TextBlock FontTypography="Title" Text="ALE" />
+            <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                          Text="2G ALE (MIL-STD-188-141) calls and soundings, decoded on every listed channel inside the receiver's band." />
+        </StackPanel>
+
+        <ui:CardControl Grid.Row="1" Icon="{ui:SymbolIcon Wifi124}" Margin="0,0,0,4">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock Text="Decode ALE" />
+                    <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap"
+                                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="{Binding Status}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch IsChecked="{Binding Enabled}" />
+        </ui:CardControl>
+
+        <ui:CardControl Grid.Row="2" Icon="{ui:SymbolIcon Channel24}" Margin="0,0,0,12">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock Text="Channels (USB dial, kHz)" />
+                    <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap"
+                                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="Default: amateur HFN and HFL, USAF HFGCS, COTHEN, USCG TISCOM, FEMA FNARS and SHARES channels. Each call's network comes from the frequency list." />
+                    <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap"
+                                  Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                  Text="{Binding ChannelsError}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <StackPanel Orientation="Horizontal">
+                <ui:TextBox Width="360" Text="{Binding ChannelsText, UpdateSourceTrigger=PropertyChanged}" />
+                <ui:Button Margin="8,0,0,0" Content="Save" Command="{Binding SaveChannelsCommand}" />
+                <ui:Button Margin="8,0,0,0" Content="Defaults" Command="{Binding ResetChannelsCommand}" />
+            </StackPanel>
+        </ui:CardControl>
+
+        <Grid Grid.Row="3">
+            <ui:DataGrid ItemsSource="{Binding Calls}"
+                         AutoGenerateColumns="False"
+                         IsReadOnly="True"
+                         CanUserAddRows="False"
+                         HeadersVisibility="Column"
+                         GridLinesVisibility="None">
+                <ui:DataGrid.Columns>
+                    <DataGridTextColumn Header="UTC" Binding="{Binding TimeText}" Width="80" />
+                    <DataGridTextColumn Header="kHz" Binding="{Binding ChannelText}" Width="80" />
+                    <DataGridTextColumn Header="Network" Binding="{Binding Network}" Width="150" />
+                    <DataGridTextColumn Header="Type" Binding="{Binding Kind}" Width="130" />
+                    <DataGridTextColumn Header="From" Binding="{Binding From}" Width="120" />
+                    <DataGridTextColumn Header="To" Binding="{Binding To}" Width="140" />
+                    <DataGridTextColumn Header="Decoded" Binding="{Binding Text}" Width="*" />
+                    <DataGridTextColumn Header="Words" Binding="{Binding Words}" Width="70" />
+                    <DataGridTextColumn Header="Votes" Binding="{Binding Votes, StringFormat={}{0}/48}" Width="70" />
+                </ui:DataGrid.Columns>
+            </ui:DataGrid>
+            <ui:TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                          Text="No ALE heard yet."
+                          Visibility="{Binding IsListEmpty, Converter={StaticResource BoolToVisibility}}" />
+            <ui:Button HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8"
+                       Content="Clear" Icon="{ui:SymbolIcon Delete24}" Command="{Binding ClearCommand}" />
+        </Grid>
+    </Grid>
+</Page>

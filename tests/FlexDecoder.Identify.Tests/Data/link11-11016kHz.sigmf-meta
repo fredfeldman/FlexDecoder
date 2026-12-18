@@ -1,0 +1,13 @@
+{
+  "global": {
+    "core:datatype": "ci16_le",
+    "core:sample_rate": 6857.142857142857,
+    "core:version": "1.2.0",
+    "core:description": "Link-11 CLEW net, dial 11016.02 kHz USB, fast (75 frames/s): 20 s off air from a FlexRadio DAX IQ capture, cut to 6 kHz around the net",
+    "core:recorder": "FlexDecoder"
+  },
+  "captures": [
+    { "core:sample_start": 0, "core:frequency": 11017780, "core:datetime": "2026-12-11T23:29:30.486Z" }
+  ],
+  "annotations": []
+}

@@ -1,0 +1,62 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FlexDecoder.Core/FlexDecoder.Core.csproj" />
+    <Project Path="src/FlexDecoder.Dsp/FlexDecoder.Dsp.csproj" />
+    <Project Path="src/FlexDecoder.Engine/FlexDecoder.Engine.csproj" />
+    <Project Path="src/FlexDecoder.Services/FlexDecoder.Services.csproj" />
+    <Project Path="src/FlexDecoder.Identify/FlexDecoder.Identify.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Acars/FlexDecoder.Modes.Acars.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Ale/FlexDecoder.Modes.Ale.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Hfdl/FlexDecoder.Modes.Hfdl.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Aprs/FlexDecoder.Modes.Aprs.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Fsk/FlexDecoder.Modes.Fsk.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Pactor/FlexDecoder.Modes.Pactor.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Psk/FlexDecoder.Modes.Psk.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Stanag/FlexDecoder.Modes.Stanag.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Ft8/FlexDecoder.Modes.Ft8.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Wspr/FlexDecoder.Modes.Wspr.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Wefax/FlexDecoder.Modes.Wefax.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Tones/FlexDecoder.Modes.Tones.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Vdl2/FlexDecoder.Modes.Vdl2.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Atsc3/FlexDecoder.Modes.Atsc3.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Ais/FlexDecoder.Modes.Ais.csproj" />
+    <Project Path="src/FlexDecoder.Modes.AcarsVhf/FlexDecoder.Modes.AcarsVhf.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Paging/FlexDecoder.Modes.Paging.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Dmr/FlexDecoder.Modes.Dmr.csproj" />
+    <Project Path="src/FlexDecoder.Modes.DStar/FlexDecoder.Modes.DStar.csproj" />
+    <Project Path="src/FlexDecoder.Signal/FlexDecoder.Signal.csproj" />
+    <Project Path="src/FlexDecoder.Simulation/FlexDecoder.Simulation.csproj" />
+    <Project Path="src/FlexDecoder.Storage/FlexDecoder.Storage.csproj" />
+    <Project Path="src/FlexDecoder/FlexDecoder.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FlexDecoder.Core.Tests/FlexDecoder.Core.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Dsp.Tests/FlexDecoder.Dsp.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Engine.Tests/FlexDecoder.Engine.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Identify.Tests/FlexDecoder.Identify.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Acars.Tests/FlexDecoder.Modes.Acars.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Ale.Tests/FlexDecoder.Modes.Ale.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Hfdl.Tests/FlexDecoder.Modes.Hfdl.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Aprs.Tests/FlexDecoder.Modes.Aprs.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Fsk.Tests/FlexDecoder.Modes.Fsk.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Pactor.Tests/FlexDecoder.Modes.Pactor.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Psk.Tests/FlexDecoder.Modes.Psk.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Stanag.Tests/FlexDecoder.Modes.Stanag.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Ft8.Tests/FlexDecoder.Modes.Ft8.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Wspr.Tests/FlexDecoder.Modes.Wspr.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Wefax.Tests/FlexDecoder.Modes.Wefax.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Tones.Tests/FlexDecoder.Modes.Tones.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Vdl2.Tests/FlexDecoder.Modes.Vdl2.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Atsc3.Tests/FlexDecoder.Modes.Atsc3.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Ais.Tests/FlexDecoder.Modes.Ais.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.AcarsVhf.Tests/FlexDecoder.Modes.AcarsVhf.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Paging.Tests/FlexDecoder.Modes.Paging.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Dmr.Tests/FlexDecoder.Modes.Dmr.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.DStar.Tests/FlexDecoder.Modes.DStar.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Signal.Tests/FlexDecoder.Signal.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Storage.Tests/FlexDecoder.Storage.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/FdScan/FdScan.csproj" />
+  </Folder>
+</Solution>

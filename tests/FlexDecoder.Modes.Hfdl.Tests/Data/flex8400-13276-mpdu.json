@@ -1,0 +1,7 @@
+{
+  "SampleRate": 12000,
+  "CenterFrequencyHz": 13277440,
+  "StartedAt": "2026-12-08T14:29:48.7481844+00:00",
+  "Source": "fdscan burst from hfdl-20261208-142942Z-13288kHz.cf32",
+  "SampleFormat": "cf32le"
+}

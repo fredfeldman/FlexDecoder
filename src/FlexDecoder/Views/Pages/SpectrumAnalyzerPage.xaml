@@ -1,0 +1,108 @@
+<Page x:Class="FlexDecoder.Views.Pages.SpectrumAnalyzerPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:FlexDecoder.Controls"
+      Title="Spectrum Analyzer"
+      ScrollViewer.CanContentScroll="False">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <Style x:Key="Swatch" TargetType="Rectangle">
+            <Setter Property="Width" Value="14" />
+            <Setter Property="Height" Value="3" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Page.Resources>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Stream, resolution and scale -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,8" LastChildFill="False">
+            <ui:TextBlock DockPanel.Dock="Left" FontTypography="Subtitle" Text="Spectrum Analyzer" VerticalAlignment="Center" Margin="0,0,16,0" />
+            <ComboBox DockPanel.Dock="Left" MinWidth="260" ItemsSource="{Binding Streams}" SelectedItem="{Binding SelectedStream}"
+                      DisplayMemberPath="Name" ToolTip="Stream analysed" />
+            <ui:TextBlock DockPanel.Dock="Left" Margin="12,0" VerticalAlignment="Center"
+                          Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                          Text="No streams: start one on the Receiver page."
+                          Visibility="{Binding HasNoStreams, Converter={StaticResource BoolToVisibility}}" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <ui:TextBlock Text="FFT" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <ComboBox MinWidth="100" ItemsSource="{Binding FftSizes}" SelectedItem="{Binding FftSize}" ItemStringFormat="N0"
+                          ToolTip="Bins per FFT: more bins, finer resolution bandwidth, slower response" />
+                <ui:TextBlock Text="Ref" VerticalAlignment="Center" Margin="16,0,6,0" />
+                <ui:NumberBox Width="120" Minimum="-160" Maximum="20" SmallChange="5" LargeChange="10" MaxDecimalPlaces="0"
+                              Value="{Binding RefLevelDb, UpdateSourceTrigger=PropertyChanged}" ToolTip="Level at the top of the graticule, dBFS" />
+                <ui:TextBlock Text="dB/div" VerticalAlignment="Center" Margin="12,0,6,0" />
+                <ComboBox MinWidth="70" ItemsSource="{Binding DbPerDivOptions}" SelectedItem="{Binding DbPerDiv}" />
+                <CheckBox Margin="16,0,0,0" Content="Hold" IsChecked="{Binding Hold}" ToolTip="Freeze the traces to read them" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Traces and markers -->
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8" Orientation="Horizontal">
+            <CheckBox IsChecked="{Binding ShowLive}" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal">
+                    <Rectangle x:Name="LiveSwatch" Style="{StaticResource Swatch}" />
+                    <TextBlock Text="Live" />
+                </StackPanel>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding ShowAverage}" Margin="0,0,4,0">
+                <StackPanel Orientation="Horizontal">
+                    <Rectangle x:Name="AverageSwatch" Style="{StaticResource Swatch}" />
+                    <TextBlock Text="Average of" />
+                </StackPanel>
+            </CheckBox>
+            <ComboBox MinWidth="70" Margin="0,0,12,0" ItemsSource="{Binding AverageCounts}" SelectedItem="{Binding AverageCount}"
+                      ToolTip="Frames in the average" />
+            <CheckBox IsChecked="{Binding ShowMaxHold}" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal">
+                    <Rectangle x:Name="MaxHoldSwatch" Style="{StaticResource Swatch}" />
+                    <TextBlock Text="Max hold" />
+                </StackPanel>
+            </CheckBox>
+            <CheckBox IsChecked="{Binding ShowMinHold}" Margin="0,0,12,0">
+                <StackPanel Orientation="Horizontal">
+                    <Rectangle x:Name="MinHoldSwatch" Style="{StaticResource Swatch}" />
+                    <TextBlock Text="Min hold" />
+                </StackPanel>
+            </CheckBox>
+            <ui:Button Content="Restart traces" Icon="{ui:SymbolIcon ArrowClockwise24}" Command="{Binding ClearTracesCommand}"
+                       ToolTip="Start the average and the holds again" />
+
+            <ui:TextBlock Text="Markers on" VerticalAlignment="Center" Margin="24,0,6,0" />
+            <ComboBox MinWidth="110" ItemsSource="{Binding TraceKinds}" SelectedItem="{Binding MeasureTrace}"
+                      ToolTip="The trace the markers and measurements read" />
+            <ui:Button Margin="8,0,0,0" Appearance="Primary" Content="Peak" Icon="{ui:SymbolIcon ArrowUp24}" Command="{Binding PeakSearchCommand}"
+                       ToolTip="Marker 1 to the strongest signal in view" />
+            <ui:Button Margin="8,0,0,0" Content="Next peak" Icon="{ui:SymbolIcon ArrowDown24}" Command="{Binding NextPeakCommand}"
+                       ToolTip="Marker 1 to the next lower peak in view" />
+            <ui:Button Margin="8,0,0,0" Content="M2 = M1" Command="{Binding SetReferenceCommand}"
+                       ToolTip="Put marker 2 where marker 1 is, as a reference for differences" />
+            <ui:Button Margin="8,0,0,0" Content="Clear" Icon="{ui:SymbolIcon Dismiss24}" Command="{Binding ClearMarkersCommand}"
+                       ToolTip="Remove the markers and the band" />
+
+            <ui:Button Margin="24,0,0,0" Content="Zoom to band" Icon="{ui:SymbolIcon ZoomIn24}" Click="OnZoomToBand"
+                       ToolTip="Show the selected band (or the area round marker 1)" />
+            <ui:Button Margin="8,0,0,0" Content="Full span" Icon="{ui:SymbolIcon ArrowAutofitWidth24}" Click="OnFullSpan" />
+        </WrapPanel>
+
+        <Border Grid.Row="2" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+            <controls:SpectrumAnalyzerView x:Name="Analyzer" />
+        </Border>
+
+        <!-- Readouts -->
+        <StackPanel Grid.Row="3" Margin="0,8,0,0">
+            <ui:TextBlock FontTypography="BodyStrong" FontFamily="Cascadia Mono, Consolas" TextWrapping="Wrap" Text="{Binding Marker1Text}" />
+            <ui:TextBlock FontFamily="Cascadia Mono, Consolas" TextWrapping="Wrap" Text="{Binding Marker2Text}" />
+            <ui:TextBlock TextWrapping="Wrap" Text="{Binding BandText}" />
+            <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding NoiseText}" />
+            <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding ResolutionText}" />
+        </StackPanel>
+    </Grid>
+</Page>

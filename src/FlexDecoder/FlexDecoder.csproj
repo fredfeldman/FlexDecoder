@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\FlexDecoder.Core\FlexDecoder.Core.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Storage\FlexDecoder.Storage.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Signal\FlexDecoder.Signal.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Dsp\FlexDecoder.Dsp.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Hfdl\FlexDecoder.Modes.Hfdl.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Ale\FlexDecoder.Modes.Ale.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Fsk\FlexDecoder.Modes.Fsk.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Pactor\FlexDecoder.Modes.Pactor.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Psk\FlexDecoder.Modes.Psk.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Aprs\FlexDecoder.Modes.Aprs.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Ais\FlexDecoder.Modes.Ais.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.AcarsVhf\FlexDecoder.Modes.AcarsVhf.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Paging\FlexDecoder.Modes.Paging.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Dmr\FlexDecoder.Modes.Dmr.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.DStar\FlexDecoder.Modes.DStar.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Ft8\FlexDecoder.Modes.Ft8.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Wspr\FlexDecoder.Modes.Wspr.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Wefax\FlexDecoder.Modes.Wefax.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Stanag\FlexDecoder.Modes.Stanag.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Identify\FlexDecoder.Identify.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Simulation\FlexDecoder.Simulation.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Tones\FlexDecoder.Modes.Tones.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Engine\FlexDecoder.Engine.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Services\FlexDecoder.Services.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Mapsui.Wpf" Version="5.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+    <PackageReference Include="WPF-UI.DependencyInjection" Version="4.3.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>FlexDecoder</RootNamespace>
+    <AssemblyName>FlexDecoder</AssemblyName>
+
+    <Product>FlexDecoder</Product>
+    <AssemblyTitle>FlexDecoder</AssemblyTitle>
+    <Copyright>Copyright © 2026</Copyright>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+</Project>

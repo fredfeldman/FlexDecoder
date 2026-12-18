@@ -1,0 +1,94 @@
+<Page x:Class="FlexDecoder.Views.Pages.AprsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="APRS"
+      ScrollViewer.CanContentScroll="False">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </Page.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+                <ui:TextBox Width="240" Margin="0,0,12,0"
+                            PlaceholderText="Filter: callsign, symbol or text"
+                            Icon="{ui:SymbolIcon Search24}"
+                            ClearButtonEnabled="True"
+                            Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
+                <ui:Button Content="Clear" Icon="{ui:SymbolIcon Delete24}" Command="{Binding ClearCommand}"
+                           ToolTip="Clear the stations (on the map too) and the messages" />
+            </StackPanel>
+            <StackPanel>
+                <ui:TextBlock FontTypography="Title" Text="APRS" />
+                <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Status}" />
+            </StackPanel>
+        </DockPanel>
+
+        <TabControl Grid.Row="1">
+            <TabItem Header="{Binding StationsHeader}">
+                <Grid>
+                    <ui:DataGrid ItemsSource="{Binding StationsView}" SelectedItem="{Binding SelectedStation}"
+                                 AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                                 HeadersVisibility="Column" GridLinesVisibility="None" SelectionMode="Single"
+                                 VirtualizingPanel.IsVirtualizing="True">
+                        <ui:DataGrid.Columns>
+                            <DataGridTextColumn Header="Callsign" Binding="{Binding Id}" Width="110" />
+                            <DataGridTextColumn Header="Kind" Binding="{Binding KindText}" Width="75" />
+                            <DataGridTextColumn Header="Symbol" Binding="{Binding SymbolText}" Width="150" />
+                            <DataGridTextColumn Header="Position" Binding="{Binding PositionText}" Width="190" />
+                            <DataGridTextColumn Header="UTC" Binding="{Binding LastHeardText}" Width="80" SortMemberPath="LastHeard" />
+                            <DataGridTextColumn Header="Packets" Binding="{Binding Packets}" Width="75" />
+                            <DataGridTextColumn Header="Via" Binding="{Binding Via}" Width="100" />
+                            <DataGridTextColumn Header="Last packet" Binding="{Binding LastPacketText}" Width="*" />
+                        </ui:DataGrid.Columns>
+                    </ui:DataGrid>
+                    <ui:TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding StationsEmptyText}"
+                                  Visibility="{Binding IsStationsEmpty, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="{Binding MessagesHeader}">
+                <DockPanel>
+                    <CheckBox DockPanel.Dock="Top" Margin="0,8,0,8" Content="Show bulletins and announcements"
+                              IsChecked="{Binding ShowBulletins}" />
+                    <Grid>
+                        <ui:DataGrid ItemsSource="{Binding MessagesView}" SelectedItem="{Binding SelectedMessage}"
+                                     AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                                     HeadersVisibility="Column" GridLinesVisibility="None" SelectionMode="Single"
+                                     VirtualizingPanel.IsVirtualizing="True">
+                            <ui:DataGrid.Columns>
+                                <DataGridTextColumn Header="UTC" Binding="{Binding TimeText}" Width="120" />
+                                <DataGridTextColumn Header="Kind" Binding="{Binding KindText}" Width="105" />
+                                <DataGridTextColumn Header="From" Binding="{Binding From}" Width="110" />
+                                <DataGridTextColumn Header="To" Binding="{Binding To}" Width="110" />
+                                <DataGridTextColumn Header="Text" Binding="{Binding Text}" Width="*" />
+                                <DataGridTextColumn Header="No." Binding="{Binding Number}" Width="65" />
+                                <DataGridTextColumn Header="Ack" Binding="{Binding StateText}" Width="75" />
+                                <DataGridTextColumn Header="Heard" Binding="{Binding CountText}" Width="65" />
+                            </ui:DataGrid.Columns>
+                        </ui:DataGrid>
+                        <ui:TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding MessagesEmptyText}"
+                                      Visibility="{Binding IsMessagesEmpty, Converter={StaticResource BoolToVisibility}}" />
+                    </Grid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="3" BorderThickness="1" CornerRadius="4" Padding="12"
+                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock FontFamily="Consolas" TextWrapping="Wrap" Text="{Binding Details}" />
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

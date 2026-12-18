@@ -1,0 +1,87 @@
+<Page x:Class="FlexDecoder.Views.Pages.SelcalPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="SELCAL"
+      ScrollViewer.CanContentScroll="False">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </Page.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <ui:TextBlock FontTypography="Title" Text="SELCAL" />
+            <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                          Text="Aviation selective calls: the four-tone code a ground station sends to call one aircraft, heard on every listed HF voice channel inside the receiver's band. 16-tone and SELCAL 32 codes." />
+        </StackPanel>
+
+        <ui:CardControl Grid.Row="1" Icon="{ui:SymbolIcon AirplaneTakeOff24}" Margin="0,0,0,4">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock Text="Decode SELCAL" />
+                    <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap"
+                                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="{Binding Status}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch IsChecked="{Binding Enabled}" />
+        </ui:CardControl>
+
+        <ui:CardControl Grid.Row="2" Icon="{ui:SymbolIcon Channel24}" Margin="0,0,0,12">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock Text="Voice channels (USB dial, kHz)" />
+                    <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap"
+                                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="The published frequencies of the HF voice channels to watch, e.g. the North Atlantic channels near 8.9 MHz." />
+                    <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap"
+                                  Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                  Text="{Binding ChannelsError}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <StackPanel Orientation="Horizontal">
+                <ui:TextBox Width="360" Text="{Binding ChannelsText, UpdateSourceTrigger=PropertyChanged}" />
+                <ui:Button Margin="8,0,0,0" Content="Save" Command="{Binding SaveChannelsCommand}" />
+                <ui:Button Margin="8,0,0,0" Content="Defaults" Command="{Binding ResetChannelsCommand}" />
+            </StackPanel>
+        </ui:CardControl>
+
+        <Grid Grid.Row="3">
+            <ui:DataGrid ItemsSource="{Binding Calls}"
+                         AutoGenerateColumns="False"
+                         IsReadOnly="True"
+                         CanUserAddRows="False"
+                         HeadersVisibility="Column"
+                         GridLinesVisibility="None">
+                <ui:DataGrid.Columns>
+                    <DataGridTextColumn Header="UTC" Binding="{Binding TimeText}" Width="80" />
+                    <DataGridTextColumn Header="kHz" Binding="{Binding ChannelText}" Width="80" />
+                    <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="90" />
+                    <DataGridTextColumn Header="System" Binding="{Binding System}" Width="100" />
+                    <DataGridTextColumn Header="Tones" Binding="{Binding Tones}" Width="*" />
+                    <DataGridTextColumn Header="Offset Hz" Binding="{Binding OffsetText}" Width="90" />
+                    <DataGridTextColumn Header="SNR dB" Binding="{Binding SnrText}" Width="80" />
+                    <DataGridTextColumn Header="Heard" Binding="{Binding Heard}" Width="70" />
+                    <DataGridTextColumn Header="" Binding="{Binding RepeatText}" Width="70" />
+                </ui:DataGrid.Columns>
+            </ui:DataGrid>
+            <ui:TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                          Text="No SELCAL heard yet."
+                          Visibility="{Binding IsListEmpty, Converter={StaticResource BoolToVisibility}}" />
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8" Orientation="Horizontal">
+                <ui:TextBlock VerticalAlignment="Center" Margin="0,0,12,0"
+                              Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                              Text="{Binding Summary}" />
+                <ui:Button Content="Clear" Icon="{ui:SymbolIcon Delete24}" Command="{Binding ClearCommand}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

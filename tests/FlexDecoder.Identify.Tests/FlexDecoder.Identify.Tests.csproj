@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FlexDecoder.Identify\FlexDecoder.Identify.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Simulation\FlexDecoder.Simulation.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Hfdl\FlexDecoder.Modes.Hfdl.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Ale\FlexDecoder.Modes.Ale.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Fsk\FlexDecoder.Modes.Fsk.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Psk\FlexDecoder.Modes.Psk.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Aprs\FlexDecoder.Modes.Aprs.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Pactor\FlexDecoder.Modes.Pactor.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Ft8\FlexDecoder.Modes.Ft8.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Wefax\FlexDecoder.Modes.Wefax.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Stanag\FlexDecoder.Modes.Stanag.csproj" />
+    <ProjectReference Include="..\..\src\FlexDecoder.Modes.Tones\FlexDecoder.Modes.Tones.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Data\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

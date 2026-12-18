@@ -1,0 +1,59 @@
+<Page x:Class="FlexDecoder.Views.Pages.SimulatorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:vm="clr-namespace:FlexDecoder.ViewModels"
+      Title="Signal Simulator"
+      ScrollViewer.CanContentScroll="False">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <ui:TextBlock FontTypography="Title" Text="Signal Simulator" />
+            <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                          Text="A simulated band: synthetic signals (made by the decoders' own encoders where there are some), each through its own HF channel (fading and multipath, ITU-R F.1487), over noise. It runs as a stream named &quot;Simulator&quot;, like a DAX IQ panadapter, so the Spectrum, Signal Identifier and decoders can be tried without a radio. Nothing is transmitted." />
+            <ui:TextBlock Margin="0,6,0,0" TextWrapping="Wrap" Text="{Binding Status}" />
+        </StackPanel>
+
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8" VerticalAlignment="Center">
+            <ui:TextBlock VerticalAlignment="Center" Margin="0,0,6,6" Text="Centre (kHz)" />
+            <ui:TextBox Width="110" Margin="0,0,12,6" Text="{Binding CentreKhz, UpdateSourceTrigger=LostFocus}" />
+            <ui:TextBlock VerticalAlignment="Center" Margin="0,0,6,6" Text="Rate" />
+            <ComboBox Width="110" Margin="0,0,6,6" ItemsSource="{x:Static vm:SimulatorViewModel.Rates}" SelectedItem="{Binding Rate}" ItemStringFormat="{}{0:#,0} Hz" />
+            <ui:TextBlock VerticalAlignment="Center" Margin="0,0,16,6" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding SpanText}" />
+            <ui:Button Margin="0,0,8,6" Appearance="Primary" Content="Start" Icon="{ui:SymbolIcon Play24}" Command="{Binding StartCommand}" />
+            <ui:Button Margin="0,0,8,6" Content="Apply changes" Icon="{ui:SymbolIcon ArrowSync24}" Command="{Binding ApplyCommand}"
+                       ToolTip="Put the edited signals on the running band (a new centre or rate restarts the stream)" />
+            <ui:Button Margin="0,0,8,6" Content="Stop" Icon="{ui:SymbolIcon Stop24}" Command="{Binding StopCommand}" />
+        </WrapPanel>
+
+        <WrapPanel Grid.Row="2" Margin="0,0,0,8">
+            <ComboBox Width="260" Margin="0,0,8,6" ItemsSource="{x:Static vm:SimulatorViewModel.Types}" SelectedItem="{Binding NewType}" />
+            <ui:Button Margin="0,0,8,6" Content="Add signal" Icon="{ui:SymbolIcon Add24}" Command="{Binding AddCommand}"
+                       ToolTip="Placed on a known frequency of its decoder inside the band when there is one, else in a free place" />
+            <ui:Button Margin="0,0,8,6" Content="Remove" Icon="{ui:SymbolIcon Delete24}" Command="{Binding RemoveCommand}" />
+            <ui:Button Margin="0,0,8,6" Content="Demo band" Icon="{ui:SymbolIcon Sparkle24}" Command="{Binding LoadDemoCommand}"
+                       ToolTip="4182–4278 kHz: DSC, NAVTEX and WEFAX on their real frequencies, RTTY, PSK31, CW, SSB, STANAG 4285, birdies and a noise hump" />
+        </WrapPanel>
+
+        <ui:DataGrid Grid.Row="3" ItemsSource="{Binding Signals}" SelectedItem="{Binding Selected}" AutoGenerateColumns="False"
+                     CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" GridLinesVisibility="None" SelectionMode="Single">
+            <ui:DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" Width="45" />
+                <DataGridComboBoxColumn Header="Signal" Width="2*" SelectedItemBinding="{Binding Type}"
+                                        ItemsSource="{x:Static vm:SimulatorViewModel.Types}" />
+                <DataGridTextColumn Header="Centre (kHz)" Binding="{Binding CentreKhz, StringFormat={}{0:0.000}}" Width="110" />
+                <DataGridTextColumn Header="SNR (dB in 3 kHz)" Binding="{Binding SnrDb}" Width="130" />
+                <DataGridComboBoxColumn Header="Channel" Width="110" SelectedItemBinding="{Binding Channel}"
+                                        ItemsSource="{x:Static vm:SimulatorViewModel.Channels}" />
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" IsReadOnly="True" Width="3*" />
+            </ui:DataGrid.Columns>
+        </ui:DataGrid>
+    </Grid>
+</Page>

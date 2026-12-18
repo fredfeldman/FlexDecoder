@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FlexDecoder.Core\FlexDecoder.Core.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Dsp\FlexDecoder.Dsp.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Acars\FlexDecoder.Modes.Acars.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FlexDecoder.Modes.Hfdl.Tests" />
+  </ItemGroup>
+
+</Project>

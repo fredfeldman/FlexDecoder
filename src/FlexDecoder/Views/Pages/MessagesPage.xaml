@@ -1,0 +1,76 @@
+<Page x:Class="FlexDecoder.Views.Pages.MessagesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Messages"
+      ScrollViewer.CanContentScroll="False">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </Page.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="200" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <ui:TextBlock FontTypography="Title" Text="Messages" />
+            <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                          Text="Every message from every channel, kept in the history. Times are UTC. Select a row for everything it carried." />
+        </StackPanel>
+
+        <DockPanel Grid.Row="1" Margin="0,0,0,8" LastChildFill="False">
+            <ComboBox DockPanel.Dock="Left" MinWidth="160" ItemsSource="{Binding ModeFilters}" SelectedItem="{Binding ModeFilter}" />
+            <ui:TextBox DockPanel.Dock="Left" Width="240" Margin="8,0,0,0" PlaceholderText="Search text, fields, raw"
+                        Icon="{ui:SymbolIcon Search24}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=300}" />
+            <ui:TextBlock DockPanel.Dock="Left" Margin="12,0,0,0" VerticalAlignment="Center"
+                          Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Status}" />
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <CheckBox Content="Auto-scroll" IsChecked="{Binding AutoScroll}" Margin="0,0,12,0" />
+                <ToggleButton Content="Pause" IsChecked="{Binding IsPaused}" Margin="0,0,8,0" Padding="12,5" />
+                <ui:Button Content="Clear view" Icon="{ui:SymbolIcon Eraser24}" Command="{Binding ClearViewCommand}" Margin="0,0,8,0" />
+                <ui:Button Content="Export…" Icon="{ui:SymbolIcon Share24}" Command="{Binding ExportCommand}" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="2">
+            <ui:DataGrid x:Name="Grid"
+                         ItemsSource="{Binding Messages}"
+                         SelectedItem="{Binding SelectedMessage}"
+                         SelectionMode="Single" AutoGenerateColumns="False" IsReadOnly="True"
+                         CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="None"
+                         EnableRowVirtualization="True" VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.VirtualizationMode="Recycling">
+                <ui:DataGrid.Columns>
+                    <DataGridTextColumn Header="UTC" Binding="{Binding TimeText}" Width="185" />
+                    <DataGridTextColumn Header="Mode" Binding="{Binding ModeName}" Width="150" />
+                    <DataGridTextColumn Header="kHz" Binding="{Binding FrequencyText}" Width="80" />
+                    <DataGridTextColumn Header="SNR" Binding="{Binding SnrText}" Width="60" />
+                    <DataGridTextColumn Header="Message" Binding="{Binding Summary}" Width="*" />
+                </ui:DataGrid.Columns>
+            </ui:DataGrid>
+            <ui:TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                          Text="No messages. Add channels and start a stream."
+                          Visibility="{Binding IsListEmpty, Converter={StaticResource BoolToVisibility}}" />
+        </Grid>
+
+        <ui:TextBlock Grid.Row="3" FontTypography="Caption" Margin="0,4,0,8"
+                      Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="{Binding LastDecoderStatus}" />
+        <GridSplitter Grid.Row="3" Height="6" VerticalAlignment="Bottom" HorizontalAlignment="Stretch" Background="Transparent" />
+
+        <Border Grid.Row="4" Padding="12,8" CornerRadius="4"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <TextBox IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                         FontFamily="Consolas" TextWrapping="NoWrap"
+                         Text="{Binding SelectedDetails, Mode=OneWay}" />
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>

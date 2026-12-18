@@ -1,0 +1,88 @@
+<Page x:Class="FlexDecoder.Views.Pages.MasterLogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Master Log"
+      ScrollViewer.CanContentScroll="False">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="3*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="340" />
+            <ColumnDefinition Width="12" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,12">
+            <ui:TextBlock FontTypography="Title" Text="Master Log" />
+            <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Status}" />
+        </StackPanel>
+
+        <WrapPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,0,0,8">
+            <ui:TextBox Width="320" Margin="0,0,12,6" PlaceholderText="Search: text, station, kHz…" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=400}" />
+            <ui:Button Margin="0,0,8,6" Content="Refresh" Icon="{ui:SymbolIcon ArrowSync24}" Command="{Binding RefreshCommand}" />
+            <ui:Button Margin="0,0,8,6" Content="Export CSV" Icon="{ui:SymbolIcon ArrowExport24}" Command="{Binding ExportCommand}"
+                       ToolTip="Save the history shown (type, frequency and search as selected)" />
+            <ui:Button Margin="0,0,8,6" Content="Import HFDL Client history" Icon="{ui:SymbolIcon ArrowImport24}" Command="{Binding ImportHfdlClientCommand}"
+                       ToolTip="Read the decodes in the HFDL Client's log files (%APPDATA%\HFDL Client\logs); each decode is added once, the files are not changed" />
+        </WrapPanel>
+
+        <DockPanel Grid.Row="2" Grid.RowSpan="3" Grid.Column="0">
+            <ui:TextBlock DockPanel.Dock="Top" FontTypography="BodyStrong" Text="Types" Margin="0,0,0,4" />
+            <ui:DataGrid ItemsSource="{Binding Types}" SelectedItem="{Binding SelectedType}"
+                         AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                         HeadersVisibility="Column" GridLinesVisibility="None" SelectionMode="Single">
+                <ui:DataGrid.Columns>
+                    <DataGridTextColumn Header="Type" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn Header="Heard" Binding="{Binding CountText}" Width="80" />
+                    <DataGridTextColumn Header="Freqs" Binding="{Binding FrequenciesText}" Width="65" />
+                </ui:DataGrid.Columns>
+            </ui:DataGrid>
+        </DockPanel>
+
+        <DockPanel Grid.Row="2" Grid.Column="2">
+            <ui:TextBlock DockPanel.Dock="Top" FontTypography="BodyStrong" Text="Frequencies" Margin="0,0,0,4" />
+            <ui:DataGrid ItemsSource="{Binding Frequencies}" SelectedItem="{Binding SelectedFrequency}"
+                         AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                         HeadersVisibility="Column" GridLinesVisibility="None" SelectionMode="Single">
+                <ui:DataGrid.Columns>
+                    <DataGridTextColumn Header="kHz" Binding="{Binding FrequencyText}" Width="85" />
+                    <DataGridTextColumn Header="Type" Binding="{Binding Name}" Width="150" />
+                    <DataGridTextColumn Header="First (UTC)" Binding="{Binding FirstText}" Width="140" />
+                    <DataGridTextColumn Header="Last (UTC)" Binding="{Binding LastText}" Width="140" />
+                    <DataGridTextColumn Header="Heard" Binding="{Binding CountText}" Width="70" />
+                    <DataGridTextColumn Header="Best SNR" Binding="{Binding SnrText}" Width="80" />
+                    <DataGridTextColumn Header="How" Binding="{Binding HowText}" Width="220" />
+                    <DataGridTextColumn Header="Latest" Binding="{Binding LastSummary}" Width="*" />
+                </ui:DataGrid.Columns>
+            </ui:DataGrid>
+        </DockPanel>
+
+        <DockPanel Grid.Row="4" Grid.Column="2">
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                <ui:Button DockPanel.Dock="Right" Content="All frequencies" Command="{Binding AllFrequenciesCommand}"
+                           ToolTip="Show the whole type's history, not just the selected frequency" />
+                <ui:TextBlock FontTypography="BodyStrong" VerticalAlignment="Center" Text="{Binding HistoryTitle}" />
+            </DockPanel>
+            <ui:DataGrid ItemsSource="{Binding History}"
+                         AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                         HeadersVisibility="Column" GridLinesVisibility="None" SelectionMode="Extended">
+                <ui:DataGrid.Columns>
+                    <DataGridTextColumn Header="UTC" Binding="{Binding TimeText}" Width="160" />
+                    <DataGridTextColumn Header="kHz" Binding="{Binding FrequencyText}" Width="95" />
+                    <DataGridTextColumn Header="Type" Binding="{Binding Name}" Width="150" />
+                    <DataGridTextColumn Header="How" Binding="{Binding OriginText}" Width="90" />
+                    <DataGridTextColumn Header="SNR" Binding="{Binding SnrText}" Width="55" />
+                    <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="150" />
+                    <DataGridTextColumn Header="Summary" Binding="{Binding Summary}" Width="*" />
+                </ui:DataGrid.Columns>
+            </ui:DataGrid>
+        </DockPanel>
+    </Grid>
+</Page>

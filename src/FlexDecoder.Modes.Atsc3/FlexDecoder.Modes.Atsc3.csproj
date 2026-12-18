@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FlexDecoder.Core\FlexDecoder.Core.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Dsp\FlexDecoder.Dsp.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Tables\*.txt" LogicalName="Atsc3.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FlexDecoder.Modes.Atsc3.Tests" />
+  </ItemGroup>
+
+</Project>

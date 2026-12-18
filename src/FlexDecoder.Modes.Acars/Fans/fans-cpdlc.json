@@ -1,0 +1,7052 @@
+{
+ "formats": {
+  "FANSATCDownlinkMessage": {
+   "format": "FANSATCDownlinkMessage",
+   "label": "CPDLC Downlink Message"
+  },
+  "FANSATCDownlinkMsgElementId": {
+   "format": "FANSATCDownlinkMsgElementId",
+   "label": null
+  },
+  "FANSATCDownlinkMsgElementIdSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": null
+  },
+  "FANSATCMessageHeader": {
+   "format": "SEQUENCE_cpdlc",
+   "label": "Header"
+  },
+  "FANSATCUplinkMessage": {
+   "format": "FANSATCUplinkMessage",
+   "label": "CPDLC Uplink Message"
+  },
+  "FANSATCUplinkMsgElementId": {
+   "format": "FANSATCUplinkMsgElementId",
+   "label": null
+  },
+  "FANSATCUplinkMsgElementIdSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": null
+  },
+  "FANSATISCode": {
+   "format": "any",
+   "label": "ATIS code"
+  },
+  "FANSATWAlongTrackWaypoint": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSATWAlongTrackWaypointSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": "Along-track waypoints"
+  },
+  "FANSATWAltitude": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSATWAltitudeSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": null
+  },
+  "FANSATWAltitudeTolerance": {
+   "format": "ENUM",
+   "label": "ATW altitude tolerance"
+  },
+  "FANSATWDistance": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSATWDistanceTolerance": {
+   "format": "ENUM",
+   "label": "ATW distance tolerance"
+  },
+  "FANSAircraftEquipmentCode": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSAircraftFlightIdentification": {
+   "format": "any",
+   "label": "Flight ID"
+  },
+  "FANSAircraftType": {
+   "format": "any",
+   "label": "Aircraft type"
+  },
+  "FANSAirport": {
+   "format": "any",
+   "label": "Airport"
+  },
+  "FANSAirportDeparture": {
+   "format": "any",
+   "label": "Departure airport"
+  },
+  "FANSAirportDestination": {
+   "format": "any",
+   "label": "Destination airport"
+  },
+  "FANSAirwayIdentifier": {
+   "format": "any",
+   "label": "Airway ID"
+  },
+  "FANSAirwayIntercept": {
+   "format": "any",
+   "label": "Airway intercept"
+  },
+  "FANSAltimeter": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSAltimeterEnglish": {
+   "format": "FANSAltimeterEnglish",
+   "label": "Altimeter"
+  },
+  "FANSAltimeterMetric": {
+   "format": "FANSAltimeterMetric",
+   "label": "Altimeter"
+  },
+  "FANSAltitude": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSAltitudeAltitude": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": null
+  },
+  "FANSAltitudeFlightLevel": {
+   "format": "any",
+   "label": "Flight level"
+  },
+  "FANSAltitudeFlightLevelMetric": {
+   "format": "FANSAltitudeFlightLevelMetric",
+   "label": "Flight level"
+  },
+  "FANSAltitudeGNSSFeet": {
+   "format": "FANSAltitudeGNSSFeet",
+   "label": "Altitude (GNSS)"
+  },
+  "FANSAltitudeGNSSMeters": {
+   "format": "FANSMeters",
+   "label": "Altitude (GNSS)"
+  },
+  "FANSAltitudePosition": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSAltitudeQFE": {
+   "format": "FANSFeetX10",
+   "label": "Altitude (QFE)"
+  },
+  "FANSAltitudeQFEMeters": {
+   "format": "FANSMeters",
+   "label": "Altitude (QFE)"
+  },
+  "FANSAltitudeQNH": {
+   "format": "FANSFeetX10",
+   "label": "Altitude (QNH)"
+  },
+  "FANSAltitudeQNHMeters": {
+   "format": "FANSMeters",
+   "label": "Altitude (QNH)"
+  },
+  "FANSAltitudeRestriction": {
+   "format": "CHOICE_cpdlc",
+   "label": "Altitude restriction"
+  },
+  "FANSAltitudeSpeed": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSAltitudeSpeedSpeed": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSAltitudeTime": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSBeaconCode": {
+   "format": "FANSBeaconCode",
+   "label": "Code"
+  },
+  "FANSCOMNAVApproachEquipmentAvailable": {
+   "format": "any",
+   "label": "COMM/NAV/Approach equipment available"
+  },
+  "FANSCOMNAVEquipmentStatus": {
+   "format": "ENUM",
+   "label": "COMM/NAV equipment status"
+  },
+  "FANSCOMNAVEquipmentStatusSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": "COMM/NAV Equipment status list"
+  },
+  "FANSDegreeIncrement": {
+   "format": "Degrees",
+   "label": "Degree increment"
+  },
+  "FANSDegrees": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSDegreesMagnetic": {
+   "format": "Degrees",
+   "label": "Degrees (magnetic)"
+  },
+  "FANSDegreesTrue": {
+   "format": "Degrees",
+   "label": "Degrees (true)"
+  },
+  "FANSDirection": {
+   "format": "ENUM",
+   "label": "Direction"
+  },
+  "FANSDirectionDegrees": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSDistance": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSDistanceKm": {
+   "format": "FANSDistanceMetric",
+   "label": "Distance"
+  },
+  "FANSDistanceNm": {
+   "format": "FANSDistanceEnglish",
+   "label": "Distance"
+  },
+  "FANSDistanceOffset": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSDistanceOffsetDirection": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSDistanceOffsetKm": {
+   "format": "FANSDistanceMetric",
+   "label": "Offset"
+  },
+  "FANSDistanceOffsetNm": {
+   "format": "FANSDistanceOffsetNm",
+   "label": "Offset"
+  },
+  "FANSEFCtime": {
+   "format": "FANSTime",
+   "label": "Expect further clearance at"
+  },
+  "FANSErrorInformation": {
+   "format": "ENUM",
+   "label": "Error information"
+  },
+  "FANSFixName": {
+   "format": "any",
+   "label": "Fix"
+  },
+  "FANSFixNext": {
+   "format": "CHOICE_cpdlc",
+   "label": "Next fix"
+  },
+  "FANSFixNextPlusOne": {
+   "format": "CHOICE_cpdlc",
+   "label": "Next+1 fix"
+  },
+  "FANSFreeText": {
+   "format": "any",
+   "label": null
+  },
+  "FANSFrequency": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSFrequencyDeparture": {
+   "format": "FANSFrequencykHzToMHz",
+   "label": "Departure frequency"
+  },
+  "FANSFrequencyhf": {
+   "format": "FANSFrequencyhf",
+   "label": "HF"
+  },
+  "FANSFrequencysatchannel": {
+   "format": "any",
+   "label": "Satcom channel"
+  },
+  "FANSFrequencyuhf": {
+   "format": "FANSFrequencykHzToMHz",
+   "label": "UHF"
+  },
+  "FANSFrequencyvhf": {
+   "format": "FANSFrequencykHzToMHz",
+   "label": "VHF"
+  },
+  "FANSHoldClearance": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSHoldatwaypoint": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSHoldatwaypointSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": "Holding points"
+  },
+  "FANSHoldatwaypointSpeedHigh": {
+   "format": "CHOICE_cpdlc",
+   "label": "Holding speed (max)"
+  },
+  "FANSHoldatwaypointSpeedLow": {
+   "format": "CHOICE_cpdlc",
+   "label": "Holding speed (min)"
+  },
+  "FANSICAOFacilityDesignationTp4Table": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSICAOFacilityFunction": {
+   "format": "ENUM",
+   "label": "Facility function"
+  },
+  "FANSICAOFacilityIdentification": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSICAOFacilityName": {
+   "format": "any",
+   "label": "Facility Name"
+  },
+  "FANSICAOUnitName": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSICAOUnitNameFrequency": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSICAOfacilityDesignation": {
+   "format": "any",
+   "label": "Facility designation"
+  },
+  "FANSIcing": {
+   "format": "ENUM",
+   "label": "Icing"
+  },
+  "FANSInterceptCourseFrom": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSInterceptCourseFromSelection": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSInterceptCourseFromSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": "Intercept courses"
+  },
+  "FANSLatLonReportingPoints": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSLatitude": {
+   "format": "FANSLatitude",
+   "label": "Latitude"
+  },
+  "FANSLatitudeDegrees": {
+   "format": "Degrees",
+   "label": "Latitude"
+  },
+  "FANSLatitudeDirection": {
+   "format": "ENUM",
+   "label": "Direction"
+  },
+  "FANSLatitudeLongitude": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSLatitudeLongitudeSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": "Coordinate list"
+  },
+  "FANSLatitudeReportingPoints": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSLegDistance": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSLegDistanceEnglish": {
+   "format": "FANSDistanceEnglish",
+   "label": "Leg distance"
+  },
+  "FANSLegDistanceMetric": {
+   "format": "FANSDistanceMetric",
+   "label": "Leg distance"
+  },
+  "FANSLegTime": {
+   "format": "FANSLegTime",
+   "label": "Leg time"
+  },
+  "FANSLegType": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSLongitude": {
+   "format": "FANSLongitude",
+   "label": "Longitude"
+  },
+  "FANSLongitudeDegrees": {
+   "format": "Degrees",
+   "label": "Longitude"
+  },
+  "FANSLongitudeDirection": {
+   "format": "ENUM",
+   "label": "Direction"
+  },
+  "FANSLongitudeReportingPoints": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSMsgIdentificationNumber": {
+   "format": "any",
+   "label": "Msg ID"
+  },
+  "FANSMsgReferenceNumber": {
+   "format": "any",
+   "label": "Msg Ref"
+  },
+  "FANSNavaid": {
+   "format": "any",
+   "label": "Navaid"
+  },
+  "FANSPDCrevision": {
+   "format": "any",
+   "label": "Revision number"
+  },
+  "FANSPlaceBearing": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPlaceBearingDistance": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPlaceBearingPlaceBearing": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": null
+  },
+  "FANSPosition": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSPositionAltitude": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionAltitudeAltitude": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionAltitudeSpeed": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionCurrent": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSPositionDegrees": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionDistanceOffsetDirection": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionICAOUnitNameFrequency": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionPosition": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": null
+  },
+  "FANSPositionProcedureName": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionReport": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionRouteClearance": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionSpeed": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionSpeedSpeed": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionTime": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionTimeAltitude": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPositionTimeTime": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSPredepartureClearance": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSProcedure": {
+   "format": "any",
+   "label": "Procedure name"
+  },
+  "FANSProcedureApproach": {
+   "format": "SEQUENCE_cpdlc",
+   "label": "Approach procedure"
+  },
+  "FANSProcedureArrival": {
+   "format": "SEQUENCE_cpdlc",
+   "label": "Arrival procedure"
+  },
+  "FANSProcedureDeparture": {
+   "format": "SEQUENCE_cpdlc",
+   "label": "Departure procedure"
+  },
+  "FANSProcedureName": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSProcedureTransition": {
+   "format": "any",
+   "label": "Procedure transition"
+  },
+  "FANSProcedureType": {
+   "format": "ENUM",
+   "label": "Procedure type"
+  },
+  "FANSPublishedIdentifier": {
+   "format": "SEQUENCE_cpdlc",
+   "label": "Published identifier"
+  },
+  "FANSRTARequiredTimeArrival": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSRTARequiredTimeArrivalSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": "Required arrival times"
+  },
+  "FANSRTATime": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSRTATolerance": {
+   "format": "FANSRTATolerance",
+   "label": "RTA tolerance"
+  },
+  "FANSRemainingFuel": {
+   "format": "FANSTime",
+   "label": "Remaining fuel"
+  },
+  "FANSRemainingFuelRemainingSouls": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSRemainingSouls": {
+   "format": "any",
+   "label": "Persons on board"
+  },
+  "FANSReportedWaypointAltitude": {
+   "format": "CHOICE_cpdlc",
+   "label": "Reported waypoint altitude"
+  },
+  "FANSReportedWaypointPosition": {
+   "format": "CHOICE_cpdlc",
+   "label": "Reported waypoint position"
+  },
+  "FANSReportedWaypointTime": {
+   "format": "FANSTime",
+   "label": "Reported waypoint time"
+  },
+  "FANSReportingPoints": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSRouteClearance": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSRouteInformation": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSRouteInformationAdditional": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSRouteInformationSequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": "Route"
+  },
+  "FANSRunway": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSRunwayArrival": {
+   "format": "SEQUENCE_cpdlc",
+   "label": "Arrival runway"
+  },
+  "FANSRunwayConfiguration": {
+   "format": "ENUM",
+   "label": "Runway configuration"
+  },
+  "FANSRunwayDeparture": {
+   "format": "SEQUENCE_cpdlc",
+   "label": "Departure runway"
+  },
+  "FANSRunwayDirection": {
+   "format": "any",
+   "label": "Runway direction"
+  },
+  "FANSSSREquipmentAvailable": {
+   "format": "ENUM",
+   "label": "SSR equipment available"
+  },
+  "FANSSpeed": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSSpeedGround": {
+   "format": "FANSSpeedEnglishX10",
+   "label": "Ground speed"
+  },
+  "FANSSpeedGroundMetric": {
+   "format": "FANSSpeedMetricX10",
+   "label": "Ground speed"
+  },
+  "FANSSpeedIndicated": {
+   "format": "FANSSpeedEnglishX10",
+   "label": "Indicated airspeed"
+  },
+  "FANSSpeedIndicatedMetric": {
+   "format": "FANSSpeedMetricX10",
+   "label": "Indicated airspeed"
+  },
+  "FANSSpeedMach": {
+   "format": "FANSSpeedMach",
+   "label": "Mach number"
+  },
+  "FANSSpeedMachLarge": {
+   "format": "FANSSpeedMach",
+   "label": "Mach number"
+  },
+  "FANSSpeedSpeed": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": null
+  },
+  "FANSSpeedTrue": {
+   "format": "FANSSpeedEnglishX10",
+   "label": "True airspeed"
+  },
+  "FANSSpeedTrueMetric": {
+   "format": "FANSSpeedMetricX10",
+   "label": "True airspeed"
+  },
+  "FANSSupplementaryInformation": {
+   "format": "any",
+   "label": "Supplementary information"
+  },
+  "FANSTemperature": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSTemperatureC": {
+   "format": "FANSTemperatureC",
+   "label": "Temperature"
+  },
+  "FANSTemperatureF": {
+   "format": "FANSTemperatureF",
+   "label": "Temperature"
+  },
+  "FANSTime": {
+   "format": "FANSTime",
+   "label": "Time"
+  },
+  "FANSTimeAltitude": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTimeAtPositionCurrent": {
+   "format": "FANSTime",
+   "label": "Time at current position"
+  },
+  "FANSTimeDepartureEdct": {
+   "format": "FANSTime",
+   "label": "Estimated departure time"
+  },
+  "FANSTimeDistanceOffsetDirection": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTimeDistanceToFromPosition": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTimeEtaAtFixNext": {
+   "format": "FANSTime",
+   "label": "ETA at next fix"
+  },
+  "FANSTimeEtaDestination": {
+   "format": "FANSTime",
+   "label": "ETA at destination"
+  },
+  "FANSTimeICAOunitnameFrequency": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTimePosition": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTimePositionAltitude": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTimePositionAltitudeSpeed": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTimeSpeed": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTimeSpeedSpeed": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTimeTime": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": null
+  },
+  "FANSTimeTolerance": {
+   "format": "ENUM",
+   "label": "Time tolerance"
+  },
+  "FANSTimestamp": {
+   "format": "FANSTimestamp",
+   "label": "Timestamp"
+  },
+  "FANSToFrom": {
+   "format": "ENUM",
+   "label": "To/From"
+  },
+  "FANSToFromPosition": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTp4table": {
+   "format": "ENUM",
+   "label": "TP4 table"
+  },
+  "FANSTrackAngle": {
+   "format": "CHOICE_cpdlc",
+   "label": "Track angle"
+  },
+  "FANSTrackDetail": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSTrackName": {
+   "format": "any",
+   "label": "Track name"
+  },
+  "FANSTrueheading": {
+   "format": "CHOICE_cpdlc",
+   "label": "True heading"
+  },
+  "FANSTurbulence": {
+   "format": "ENUM",
+   "label": "Turbulence"
+  },
+  "FANSVersionNumber": {
+   "format": "any",
+   "label": "Version number"
+  },
+  "FANSVerticalChange": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSVerticalDirection": {
+   "format": "ENUM",
+   "label": "Vertical direction"
+  },
+  "FANSVerticalRate": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSVerticalRateEnglish": {
+   "format": "FANSVerticalRateEnglish",
+   "label": "Vertical rate"
+  },
+  "FANSVerticalRateMetric": {
+   "format": "FANSVerticalRateMetric",
+   "label": "Vertical rate"
+  },
+  "FANSWaypointSpeedAltitude": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "FANSWaypointSpeedAltitudesequence": {
+   "format": "SEQUENCE_OF_cpdlc",
+   "label": "Waypoints, speeds and altitudes"
+  },
+  "FANSWindDirection": {
+   "format": "Degrees",
+   "label": "Wind direction"
+  },
+  "FANSWindSpeed": {
+   "format": "CHOICE_cpdlc",
+   "label": null
+  },
+  "FANSWindSpeedEnglish": {
+   "format": "FANSWindSpeedEnglish",
+   "label": "Wind speed"
+  },
+  "FANSWindSpeedMetric": {
+   "format": "FANSWindSpeedMetric",
+   "label": "Wind speed"
+  },
+  "FANSWinds": {
+   "format": "SEQUENCE_cpdlc",
+   "label": null
+  },
+  "NULL": {
+   "format": "NULL",
+   "label": null
+  }
+ },
+ "source": "libacars (MIT, Copyright (c) 2018-2026 Tomasz Lemiech), asn1c 0.9.28 output",
+ "templates": {
+  "dM0NULL": "WILCO",
+  "dM100NULL": "(reserved: dM100NULL)",
+  "dM101NULL": "(reserved: dM101NULL)",
+  "dM102NULL": "(reserved: dM102NULL)",
+  "dM103NULL": "(reserved: dM103NULL)",
+  "dM104NULL": "(reserved: dM104NULL)",
+  "dM105NULL": "(reserved: dM105NULL)",
+  "dM106NULL": "(reserved: dM106NULL)",
+  "dM107NULL": "(reserved: dM107NULL)",
+  "dM108NULL": "(reserved: dM108NULL)",
+  "dM109NULL": "(reserved: dM109NULL)",
+  "dM10Altitude": "REQUEST DESCENT TO [altitude]",
+  "dM110NULL": "(reserved: dM110NULL)",
+  "dM111NULL": "(reserved: dM111NULL)",
+  "dM112NULL": "(reserved: dM112NULL)",
+  "dM113NULL": "(reserved: dM113NULL)",
+  "dM114NULL": "(reserved: dM114NULL)",
+  "dM115NULL": "(reserved: dM115NULL)",
+  "dM116NULL": "(reserved: dM116NULL)",
+  "dM117NULL": "(reserved: dM117NULL)",
+  "dM118NULL": "(reserved: dM118NULL)",
+  "dM119NULL": "(reserved: dM119NULL)",
+  "dM11PositionAltitude": "AT [position] REQUEST CLIMB TO [altitude]",
+  "dM120NULL": "(reserved: dM120NULL)",
+  "dM121NULL": "(reserved: dM121NULL)",
+  "dM122NULL": "(reserved: dM122NULL)",
+  "dM123NULL": "(reserved: dM123NULL)",
+  "dM124NULL": "(reserved: dM124NULL)",
+  "dM125NULL": "(reserved: dM125NULL)",
+  "dM126NULL": "(reserved: dM126NULL)",
+  "dM127NULL": "(reserved: dM127NULL)",
+  "dM128NULL": "(reserved: dM128NULL)",
+  "dM12PositionAltitude": "AT [position] REQUEST DESCENT TO [altitude]",
+  "dM13TimeAltitude": "AT [time] REQUEST CLIMB TO [altitude]",
+  "dM14TimeAltitude": "AT [time] REQUEST DESCENT TO [altitude]",
+  "dM15DistanceOffsetDirection": "REQUEST OFFSET [distanceoffset] [direction] OF ROUTE",
+  "dM16PositionDistanceOffsetDirection": "AT [position] REQUEST OFFSET [distanceoffset] [direction] OF ROUTE",
+  "dM17TimeDistanceOffsetDirection": "AT [time] REQUEST OFFSET [distanceoffset] [direction] OF ROUTE",
+  "dM18Speed": "REQUEST [speed]",
+  "dM19SpeedSpeed": "REQUEST [speed] TO [speed]",
+  "dM1NULL": "UNABLE",
+  "dM20NULL": "REQUEST VOICE CONTACT",
+  "dM21Frequency": "REQUEST VOICE CONTACT [frequency]",
+  "dM22Position": "REQUEST DIRECT TO [position]",
+  "dM23ProcedureName": "REQUEST [procedurename]",
+  "dM24RouteClearance": "REQUEST [routeclearance]",
+  "dM25NULL": "REQUEST CLEARANCE",
+  "dM26PositionRouteClearance": "REQUEST WEATHER DEVIATION TO [position] VIA [routeclearance]",
+  "dM27DistanceOffsetDirection": "REQUEST WEATHER DEVIATION UP TO [distanceoffset] [direction] OF ROUTE",
+  "dM28Altitude": "LEAVING [altitude]",
+  "dM29Altitude": "CLIMBING TO [altitude]",
+  "dM2NULL": "STANDBY",
+  "dM30Altitude": "DESCENDING TO [altitude]",
+  "dM31Position": "PASSING [position]",
+  "dM32Altitude": "PRESENT ALTITUDE [altitude]",
+  "dM33Position": "PRESENT POSITION [position]",
+  "dM34Speed": "PRESENT SPEED [speed]",
+  "dM35Degrees": "PRESENT HEADING [degrees]",
+  "dM36Degrees": "PRESENT GROUND TRACK [degrees]",
+  "dM37Altitude": "LEVEL [altitude]",
+  "dM38Altitude": "ASSIGNED ALTITUDE [altitude]",
+  "dM39Speed": "ASSIGNED SPEED [speed]",
+  "dM3NULL": "ROGER",
+  "dM40RouteClearance": "ASSIGNED ROUTE [routeclearance]",
+  "dM41NULL": "BACK ON ROUTE",
+  "dM42Position": "NEXT WAYPOINT [position]",
+  "dM43Time": "NEXT WAYPOINT ETA [time]",
+  "dM44Position": "ENSUING WAYPOINT [position]",
+  "dM45Position": "REPORTED WAYPOINT [position]",
+  "dM46Time": "REPORTED WAYPOINT [time]",
+  "dM47BeaconCode": "SQUAWKING [beaconcode]",
+  "dM48PositionReport": "POSITION REPORT [positionreport]",
+  "dM49Speed": "WHEN CAN WE EXPECT [speed]",
+  "dM4NULL": "AFFIRM",
+  "dM50SpeedSpeed": "WHEN CAN WE EXPECT [speed] TO [speed]",
+  "dM51NULL": "WHEN CAN WE EXPECT BACK ON ROUTE",
+  "dM52NULL": "WHEN CAN WE EXPECT LOWER ALTITUDE",
+  "dM53NULL": "WHEN CAN WE EXPECT HIGHER ALTITUDE",
+  "dM54Altitude": "WHEN CAN WE EXPECT CRUISE CLIMB TO [altitude]",
+  "dM55NULL": "PAN PAN PAN",
+  "dM56NULL": "MAYDAY MAYDAY MAYDAY",
+  "dM57RemainingFuelRemainingSouls": "[remainingfuel] OF FUEL REMAINING AND [remainingsouls] SOULS ON BOARD",
+  "dM58NULL": "CANCEL EMERGENCY",
+  "dM59PositionRouteClearance": "DIVERTING TO [position] VIA [routeclearance]",
+  "dM5NULL": "NEGATIVE",
+  "dM60DistanceOffsetDirection": "OFFSETTING [distanceoffset] [direction] OF ROUTE",
+  "dM61Altitude": "DESCENDING TO [altitude]",
+  "dM62ErrorInformation": "ERROR [errorinformation]",
+  "dM63NULL": "NOT CURRENT DATA AUTHORITY",
+  "dM64ICAOfacilitydesignation": "[icaofacilitydesignation]",
+  "dM65NULL": "DUE TO WEATHER",
+  "dM66NULL": "DUE TO AIRCRAFT PERFORMANCE",
+  "dM67FreeText": "[freetext]",
+  "dM68FreeText": "[freetext]",
+  "dM69NULL": "REQUEST VMC DESCENT",
+  "dM6Altitude": "REQUEST [altitude]",
+  "dM70Degrees": "REQUEST HEADING [degrees]",
+  "dM71Degrees": "REQUEST GROUND TRACK [degrees]",
+  "dM72Altitude": "REACHING [altitude]",
+  "dM73VersionNumber": "[versionnumber]",
+  "dM74NULL": "MAINTAIN OWN SEPARATION AND VMC",
+  "dM75NULL": "AT PILOTS DISCRETION",
+  "dM76AltitudeAltitude": "REACHING BLOCK [altitude] TO [altitude]",
+  "dM77AltitudeAltitude": "ASSIGNED BLOCK [altitude] TO [altitude]",
+  "dM78TimeDistanceToFromPosition": "AT [time] [distance] [tofrom] [position]",
+  "dM79ATISCode": "ATIS [atiscode]",
+  "dM7AltitudeAltitude": "REQUEST BLOCK [altitude] TO [altitude]",
+  "dM80DistanceOffsetDirection": "DEVIATING [distanceoffset][direction] OF ROUTE",
+  "dM81NULL": "(reserved: dM81NULL)",
+  "dM82NULL": "(reserved: dM82NULL)",
+  "dM83NULL": "(reserved: dM83NULL)",
+  "dM84NULL": "(reserved: dM84NULL)",
+  "dM85NULL": "(reserved: dM85NULL)",
+  "dM86NULL": "(reserved: dM86NULL)",
+  "dM87NULL": "(reserved: dM87NULL)",
+  "dM88NULL": "(reserved: dM88NULL)",
+  "dM89NULL": "(reserved: dM89NULL)",
+  "dM8Altitude": "REQUEST CRUISE CLIMB TO [altitude]",
+  "dM90NULL": "(reserved: dM90NULL)",
+  "dM91NULL": "(reserved: dM91NULL)",
+  "dM92NULL": "(reserved: dM92NULL)",
+  "dM93NULL": "(reserved: dM93NULL)",
+  "dM94NULL": "(reserved: dM94NULL)",
+  "dM95NULL": "(reserved: dM95NULL)",
+  "dM96NULL": "(reserved: dM96NULL)",
+  "dM97NULL": "(reserved: dM97NULL)",
+  "dM98NULL": "(reserved: dM98NULL)",
+  "dM99NULL": "(reserved: dM99NULL)",
+  "dM9Altitude": "REQUEST CLIMB TO [altitude]",
+  "uM0NULL": "UNABLE",
+  "uM100TimeSpeed": "AT [time] EXPECT [speed]",
+  "uM101PositionSpeed": "AT [position] EXPECT [speed]",
+  "uM102AltitudeSpeed": "AT [altitude] EXPECT [speed]",
+  "uM103TimeSpeedSpeed": "AT [time] EXPECT [speed] TO [speed]",
+  "uM104PositionSpeedSpeed": "AT [position] EXPECT [speed] TO [speed]",
+  "uM105AltitudeSpeedSpeed": "AT [altitude] EXPECT [speed] TO [speed]",
+  "uM106Speed": "MAINTAIN [speed]",
+  "uM107NULL": "MAINTAIN PRESENT SPEED",
+  "uM108Speed": "MAINTAIN [speed] OR GREATER",
+  "uM109Speed": "MAINTAIN [speed] OR LESS",
+  "uM10Position": "EXPECT DESCENT AT [position]",
+  "uM110SpeedSpeed": "MAINTAIN [speed] TO [speed]",
+  "uM111Speed": "INCREASE SPEED TO [speed]",
+  "uM112Speed": "INCREASE SPEED TO [speed] OR GREATER",
+  "uM113Speed": "REDUCE SPEED TO [speed]",
+  "uM114Speed": "REDUCE SPEED TO [speed] OR LESS",
+  "uM115Speed": "DO NOT EXCEED [speed]",
+  "uM116NULL": "RESUME NORMAL SPEED",
+  "uM117ICAOunitnameFrequency": "CONTACT [icaounitname] [frequency]",
+  "uM118PositionICAOunitnameFrequency": "AT [position] CONTACT [icaounitname] [frequency]",
+  "uM119TimeICAOunitnameFrequency": "AT [time] CONTACT [icaounitname] [frequency]",
+  "uM11Time": "EXPECT CRUISE CLIMB AT [time]",
+  "uM120ICAOunitnameFrequency": "MONITOR [icaounitname] [frequency]",
+  "uM121PositionICAOunitnameFrequency": "AT [position] MONITOR [icaounitname] [frequency]",
+  "uM122TimeICAOunitnameFrequency": "AT [time] MONITOR [icaounitname] [frequency]",
+  "uM123BeaconCode": "SQUAWK [beaconcode]",
+  "uM124NULL": "STOP SQUAWK",
+  "uM125NULL": "SQUAWK ALTITUDE",
+  "uM126NULL": "STOP ALTITUDE SQUAWK",
+  "uM127NULL": "REPORT BACK ON ROUTE",
+  "uM128Altitude": "REPORT LEAVING [altitude]",
+  "uM129Altitude": "REPORT LEVEL [altitude]",
+  "uM12Position": "EXPECT CRUISE CLIMB AT [position]",
+  "uM130Position": "REPORT PASSING [position]",
+  "uM131NULL": "REPORT REMAINING FUEL AND SOULS ON BOARD",
+  "uM132NULL": "CONFIRM POSITION",
+  "uM133NULL": "CONFIRM ALTITUDE",
+  "uM134NULL": "CONFIRM SPEED",
+  "uM135NULL": "CONFIRM ASSIGNED ALTITUDE",
+  "uM136NULL": "CONFIRM ASSIGNED SPEED",
+  "uM137NULL": "CONFIRM ASSIGNED ROUTE",
+  "uM138NULL": "CONFIRM TIME OVER REPORTED WAYPOINT",
+  "uM139NULL": "CONFIRM REPORTED WAYPOINT",
+  "uM13TimeAltitude": "AT [time] EXPECT CLIMB TO [altitude]",
+  "uM140NULL": "CONFIRM NEXT WAYPOINT",
+  "uM141NULL": "CONFIRM NEXT WAYPOINT ETA",
+  "uM142NULL": "CONFIRM ENSUING WAYPOINT",
+  "uM143NULL": "CONFIRM REQUEST",
+  "uM144NULL": "CONFIRM SQUAWK",
+  "uM145NULL": "CONFIRM HEADING",
+  "uM146NULL": "CONFIRM GROUND TRACK",
+  "uM147NULL": "REQUEST POSITION REPORT",
+  "uM148Altitude": "WHEN CAN YOU ACCEPT [altitude]",
+  "uM149AltitudePosition": "CAN YOU ACCEPT [altitude] AT [position]",
+  "uM14PositionAltitude": "AT [position] EXPECT CLIMB TO [altitude]",
+  "uM150AltitudeTime": "CAN YOU ACCEPT [altitude] AT [time]",
+  "uM151Speed": "WHEN CAN YOU ACCEPT [speed]",
+  "uM152DistanceOffsetDirection": "WHEN CAN YOU ACCEPT [distanceoffset] [direction] OFFSET",
+  "uM153Altimeter": "ALTIMETER [altimeter]",
+  "uM154NULL": "RADAR SERVICES TERMINATED",
+  "uM155Position": "RADAR CONTACT [position]",
+  "uM156NULL": "RADAR CONTACT LOST",
+  "uM157Frequency": "CHECK STUCK MICROPHONE [frequency]",
+  "uM158ATISCode": "ATIS [atiscode]",
+  "uM159ErrorInformation": "ERROR [errorinformation]",
+  "uM15TimeAltitude": "AT [time] EXPECT DESCENT TO [altitude]",
+  "uM160ICAOfacilitydesignation": "NEXT DATA AUTHORITY [icaofacilitydesignation]",
+  "uM161NULL": "END SERVICE",
+  "uM162NULL": "SERVICE UNAVAILABLE",
+  "uM163ICAOfacilitydesignationTp4table": "[icaofacilitydesignation] [tp4table]",
+  "uM164NULL": "WHEN READY",
+  "uM165NULL": "THEN",
+  "uM166NULL": "DUE TO TRAFFIC",
+  "uM167NULL": "DUE TO AIRSPACE RESTRICTION",
+  "uM168NULL": "DISREGARD",
+  "uM169FreeText": "[freetext]",
+  "uM16PositionAltitude": "AT [position] EXPECT DESCENT TO [altitude]",
+  "uM170FreeText": "[freetext]",
+  "uM171VerticalRate": "CLIMB AT [verticalrate] MINIMUM",
+  "uM172VerticalRate": "CLIMB AT [verticalrate] MAXIMUM",
+  "uM173VerticalRate": "DESCEND AT [verticalrate] MINIMUM",
+  "uM174VerticalRate": "DESCEND AT [verticalrate] MAXIMUM",
+  "uM175Altitude": "REPORT REACHING [altitude]",
+  "uM176NULL": "MAINTAIN OWN SEPARATION AND VMC",
+  "uM177NULL": "AT PILOTS DISCRETION",
+  "uM178NULL": "[trackdetailmsg-deleted]",
+  "uM179NULL": "SQUAWK IDENT",
+  "uM17TimeAltitude": "AT [time] EXPECT CRUISE CLIMB TO [altitude]",
+  "uM180AltitudeAltitude": "REPORT REACHING BLOCK [altitude] TO [altitude]",
+  "uM181ToFromPosition": "REPORT DISTANCE [tofrom] [position]",
+  "uM182NULL": "CONFIRM ATIS CODE",
+  "uM18PositionAltitude": "AT [position] EXPECT CRUISE CLIMB TO [altitude]",
+  "uM19Altitude": "MAINTAIN [altitude]",
+  "uM1NULL": "STANDBY",
+  "uM20Altitude": "CLIMB TO AND MAINTAIN [altitude]",
+  "uM21TimeAltitude": "AT [time] CLIMB TO AND MAINTAIN [altitude]",
+  "uM22PositionAltitude": "AT [position] CLIMB TO AND MAINTAIN [altitude]",
+  "uM23Altitude": "DESCEND TO AND MAINTAIN [altitude]",
+  "uM24TimeAltitude": "AT [time] DESCEND TO AND MAINTAIN [altitude]",
+  "uM25PositionAltitude": "AT [position] DESCEND TO AND MAINTAIN [altitude]",
+  "uM26AltitudeTime": "CLIMB TO REACH [altitude] BY [time]",
+  "uM27AltitudePosition": "CLIMB TO REACH [altitude] BY [position]",
+  "uM28AltitudeTime": "DESCEND TO REACH [altitude] BY [time]",
+  "uM29AltitudePosition": "DESCEND TO REACH [altitude] BY [position]",
+  "uM2NULL": "REQUEST DEFERRED",
+  "uM30AltitudeAltitude": "MAINTAIN BLOCK [altitude] TO [altitude]",
+  "uM31AltitudeAltitude": "CLIMB TO AND MAINTAIN BLOCK [altitude] TO [altitude]",
+  "uM32AltitudeAltitude": "DESCEND TO AND MAINTAIN BLOCK [altitude] TO [altitude]",
+  "uM33Altitude": "CRUISE [altitude]",
+  "uM34Altitude": "CRUISE CLIMB TO [altitude]",
+  "uM35Altitude": "CRUISE CLIMB ABOVE [altitude]",
+  "uM36Altitude": "EXPEDITE CLIMB TO [altitude]",
+  "uM37Altitude": "EXPEDITE DESCENT TO [altitude]",
+  "uM38Altitude": "IMMEDIATELY CLIMB TO [altitude]",
+  "uM39Altitude": "IMMEDIATELY DESCEND TO [altitude]",
+  "uM3NULL": "ROGER",
+  "uM40Altitude": "IMMEDIATELY STOP CLIMB AT [altitude]",
+  "uM41Altitude": "IMMEDIATELY STOP DESCENT AT [altitude]",
+  "uM42PositionAltitude": "EXPECT TO CROSS [position] AT [altitude]",
+  "uM43PositionAltitude": "EXPECT TO CROSS [position] AT OR ABOVE [altitude]",
+  "uM44PositionAltitude": "EXPECT TO CROSS [position] AT OR BELOW [altitude]",
+  "uM45PositionAltitude": "EXPECT TO CROSS [position] AT AND MAINTAIN [altitude]",
+  "uM46PositionAltitude": "CROSS [position] AT [altitude]",
+  "uM47PositionAltitude": "CROSS [position] AT OR ABOVE [altitude]",
+  "uM48PositionAltitude": "CROSS [position] AT OR BELOW [altitude]",
+  "uM49PositionAltitude": "CROSS [position] AT AND MAINTAIN [altitude]",
+  "uM4NULL": "AFFIRM",
+  "uM50PositionAltitudeAltitude": "CROSS [position] BETWEEN [altitude] AND [altitude]",
+  "uM51PositionTime": "CROSS [position] AT [time]",
+  "uM52PositionTime": "CROSS [position] AT OR BEFORE [time]",
+  "uM53PositionTime": "CROSS [position] AT OR AFTER [time]",
+  "uM54PositionTimeTime": "CROSS [position] BETWEEN [time] AND [time]",
+  "uM55PositionSpeed": "CROSS [position] AT [speed]",
+  "uM56PositionSpeed": "CROSS [position] AT OR LESS THAN [speed]",
+  "uM57PositionSpeed": "CROSS [position] AT OR GREATER THAN [speed]",
+  "uM58PositionTimeAltitude": "CROSS [position] AT [time] AT [altitude]",
+  "uM59PositionTimeAltitude": "CROSS [position] AT OR BEFORE [time] AT [altitude]",
+  "uM5NULL": "NEGATIVE",
+  "uM60PositionTimeAltitude": "CROSS [position] AT OR AFTER [time] AT [altitude]",
+  "uM61PositionAltitudeSpeed": "CROSS [position] AT AND MAINTAIN [altitude] AT [speed]",
+  "uM62TimePositionAltitude": "AT [time] CROSS [position] AT AND MAINTAIN [altitude]",
+  "uM63TimePositionAltitudeSpeed": "AT [time] CROSS [position] AT AND MAINTAIN [altitude] AT [speed]",
+  "uM64DistanceOffsetDirection": "OFFSET [distanceoffset] [direction] OF ROUTE",
+  "uM65PositionDistanceOffsetDirection": "AT [position] OFFSET [distanceoffset] [direction] OF ROUTE",
+  "uM66TimeDistanceOffsetDirection": "AT [time] OFFSET [distanceoffset] [direction] OF ROUTE",
+  "uM67NULL": "PROCEED BACK ON ROUTE",
+  "uM68Position": "REJOIN ROUTE BY [position]",
+  "uM69Time": "REJOIN ROUTE BY [time]",
+  "uM6Altitude": "EXPECT [altitude]",
+  "uM70Position": "EXPECT BACK ON ROUTE BY [position]",
+  "uM71Time": "EXPECT BACK ON ROUTE BY [time]",
+  "uM72NULL": "RESUME OWN NAVIGATION",
+  "uM73Predepartureclearance": "[predepartureclearance]",
+  "uM74Position": "PROCEED DIRECT TO [position]",
+  "uM75Position": "WHEN ABLE PROCEED DIRECT TO [position]",
+  "uM76TimePosition": "AT [time] PROCEED DIRECT TO [position]",
+  "uM77PositionPosition": "AT [position] PROCEED DIRECT TO [position]",
+  "uM78AltitudePosition": "AT [altitude] PROCEED DIRECT TO [position]",
+  "uM79PositionRouteClearance": "CLEARED TO [position] VIA [routeclearance]",
+  "uM7Time": "EXPECT CLIMB AT [time]",
+  "uM80RouteClearance": "CLEARED [routeclearance]",
+  "uM81ProcedureName": "CLEARED [procedurename]",
+  "uM82DistanceOffsetDirection": "CLEARED TO DEVIATE UP TO [distanceoffset] [direction] OF ROUTE",
+  "uM83PositionRouteClearance": "AT [position] CLEARED [routeclearance]",
+  "uM84PositionProcedureName": "AT [position] CLEARED [procedurename]",
+  "uM85RouteClearance": "EXPECT [routeclearance]",
+  "uM86PositionRouteClearance": "AT [position] EXPECT [routeclearance]",
+  "uM87Position": "EXPECT DIRECT TO [position]",
+  "uM88PositionPosition": "AT [position] EXPECT DIRECT TO [position]",
+  "uM89TimePosition": "AT [time] EXPECT DIRECT TO [position]",
+  "uM8Position": "EXPECT CLIMB AT [position]",
+  "uM90AltitudePosition": "AT [altitude] EXPECT DIRECT TO [position]",
+  "uM91HoldClearance": "HOLD AT [position] MAINTAIN [altitude] INBOUND TRACK [degrees] [direction] TURNS [legtype]",
+  "uM92PositionAltitude": "HOLD AT [position] AS PUBLISHED MAINTAIN [altitude]",
+  "uM93Time": "EXPECT FURTHER CLEARANCE AT [time]",
+  "uM94DirectionDegrees": "TURN [direction] HEADING [degrees]",
+  "uM95DirectionDegrees": "TURN [direction] GROUND TRACK [degrees]",
+  "uM96NULL": "FLY PRESENT HEADING",
+  "uM97PositionDegrees": "AT [position] FLY HEADING [degrees]",
+  "uM98DirectionDegrees": "IMMEDIATELY TURN [direction] HEADING [degrees]",
+  "uM99ProcedureName": "EXPECT [procedurename]",
+  "uM9Time": "EXPECT DESCENT AT [time]"
+ },
+ "types": {
+  "BOOLEAN": {
+   "kind": "boolean",
+   "per": null
+  },
+  "FANSATCDownlinkMessage": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "aTCMessageheader",
+     "optional": false,
+     "type": "FANSATCMessageHeader"
+    },
+    {
+     "name": "aTCDownlinkmsgelementid",
+     "optional": false,
+     "type": "FANSATCDownlinkMsgElementId"
+    },
+    {
+     "name": "aTCdownlinkmsgelementid-seqOf",
+     "optional": true,
+     "type": "FANSATCDownlinkMsgElementIdSequence"
+    }
+   ],
+   "per": null
+  },
+  "FANSATCDownlinkMsgElementId": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "dM0NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM1NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM2NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM3NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM4NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM5NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM6Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM7AltitudeAltitude",
+     "optional": false,
+     "type": "FANSAltitudeAltitude"
+    },
+    {
+     "name": "dM8Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM9Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM10Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM11PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "dM12PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "dM13TimeAltitude",
+     "optional": false,
+     "type": "FANSTimeAltitude"
+    },
+    {
+     "name": "dM14TimeAltitude",
+     "optional": false,
+     "type": "FANSTimeAltitude"
+    },
+    {
+     "name": "dM15DistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSDistanceOffsetDirection"
+    },
+    {
+     "name": "dM16PositionDistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSPositionDistanceOffsetDirection"
+    },
+    {
+     "name": "dM17TimeDistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSTimeDistanceOffsetDirection"
+    },
+    {
+     "name": "dM18Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "dM19SpeedSpeed",
+     "optional": false,
+     "type": "FANSSpeedSpeed"
+    },
+    {
+     "name": "dM20NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM21Frequency",
+     "optional": false,
+     "type": "FANSFrequency"
+    },
+    {
+     "name": "dM22Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "dM23ProcedureName",
+     "optional": false,
+     "type": "FANSProcedureName"
+    },
+    {
+     "name": "dM24RouteClearance",
+     "optional": false,
+     "type": "FANSRouteClearance"
+    },
+    {
+     "name": "dM25NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM26PositionRouteClearance",
+     "optional": false,
+     "type": "FANSPositionRouteClearance"
+    },
+    {
+     "name": "dM27DistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSDistanceOffsetDirection"
+    },
+    {
+     "name": "dM28Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM29Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM30Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM31Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "dM32Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM33Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "dM34Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "dM35Degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    },
+    {
+     "name": "dM36Degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    },
+    {
+     "name": "dM37Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM38Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM39Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "dM40RouteClearance",
+     "optional": false,
+     "type": "FANSRouteClearance"
+    },
+    {
+     "name": "dM41NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM42Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "dM43Time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "dM44Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "dM45Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "dM46Time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "dM47BeaconCode",
+     "optional": false,
+     "type": "FANSBeaconCode"
+    },
+    {
+     "name": "dM48PositionReport",
+     "optional": false,
+     "type": "FANSPositionReport"
+    },
+    {
+     "name": "dM49Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "dM50SpeedSpeed",
+     "optional": false,
+     "type": "FANSSpeedSpeed"
+    },
+    {
+     "name": "dM51NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM52NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM53NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM54Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM55NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM56NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM57RemainingFuelRemainingSouls",
+     "optional": false,
+     "type": "FANSRemainingFuelRemainingSouls"
+    },
+    {
+     "name": "dM58NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM59PositionRouteClearance",
+     "optional": false,
+     "type": "FANSPositionRouteClearance"
+    },
+    {
+     "name": "dM60DistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSDistanceOffsetDirection"
+    },
+    {
+     "name": "dM61Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM62ErrorInformation",
+     "optional": false,
+     "type": "FANSErrorInformation"
+    },
+    {
+     "name": "dM63NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM64ICAOfacilitydesignation",
+     "optional": false,
+     "type": "FANSICAOfacilityDesignation"
+    },
+    {
+     "name": "dM65NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM66NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM67FreeText",
+     "optional": false,
+     "type": "FANSFreeText"
+    },
+    {
+     "name": "dM68FreeText",
+     "optional": false,
+     "type": "FANSFreeText"
+    },
+    {
+     "name": "dM69NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM70Degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    },
+    {
+     "name": "dM71Degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    },
+    {
+     "name": "dM72Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "dM73VersionNumber",
+     "optional": false,
+     "type": "FANSVersionNumber"
+    },
+    {
+     "name": "dM74NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM75NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM76AltitudeAltitude",
+     "optional": false,
+     "type": "FANSAltitudeAltitude"
+    },
+    {
+     "name": "dM77AltitudeAltitude",
+     "optional": false,
+     "type": "FANSAltitudeAltitude"
+    },
+    {
+     "name": "dM78TimeDistanceToFromPosition",
+     "optional": false,
+     "type": "FANSTimeDistanceToFromPosition"
+    },
+    {
+     "name": "dM79ATISCode",
+     "optional": false,
+     "type": "FANSATISCode"
+    },
+    {
+     "name": "dM80DistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSDistanceOffsetDirection"
+    },
+    {
+     "name": "dM81NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM82NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM83NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM84NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM85NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM86NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM87NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM88NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM89NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM90NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM91NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM92NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM93NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM94NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM95NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM96NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM97NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM98NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM99NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM100NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM101NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM102NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM103NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM104NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM105NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM106NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM107NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM108NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM109NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM110NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM111NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM112NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM113NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM114NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM115NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM116NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM117NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM118NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM119NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM120NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM121NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM122NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM123NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM124NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM125NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM126NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM127NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "dM128NULL",
+     "optional": false,
+     "type": "NULL"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 128
+    }
+   }
+  },
+  "FANSATCDownlinkMsgElementIdSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSATCDownlinkMsgElementId"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 4
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSATCMessageHeader": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "msgIdentificationNumber",
+     "optional": false,
+     "type": "FANSMsgIdentificationNumber"
+    },
+    {
+     "name": "msgReferenceNumber",
+     "optional": true,
+     "type": "FANSMsgReferenceNumber"
+    },
+    {
+     "name": "timestamp",
+     "optional": true,
+     "type": "FANSTimestamp"
+    }
+   ],
+   "per": null
+  },
+  "FANSATCUplinkMessage": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "aTCMessageheader",
+     "optional": false,
+     "type": "FANSATCMessageHeader"
+    },
+    {
+     "name": "aTCuplinkmsgelementId",
+     "optional": false,
+     "type": "FANSATCUplinkMsgElementId"
+    },
+    {
+     "name": "aTCuplinkmsgelementid-seqOf",
+     "optional": true,
+     "type": "FANSATCUplinkMsgElementIdSequence"
+    }
+   ],
+   "per": null
+  },
+  "FANSATCUplinkMsgElementId": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "uM0NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM1NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM2NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM3NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM4NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM5NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM6Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM7Time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "uM8Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM9Time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "uM10Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM11Time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "uM12Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM13TimeAltitude",
+     "optional": false,
+     "type": "FANSTimeAltitude"
+    },
+    {
+     "name": "uM14PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM15TimeAltitude",
+     "optional": false,
+     "type": "FANSTimeAltitude"
+    },
+    {
+     "name": "uM16PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM17TimeAltitude",
+     "optional": false,
+     "type": "FANSTimeAltitude"
+    },
+    {
+     "name": "uM18PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM19Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM20Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM21TimeAltitude",
+     "optional": false,
+     "type": "FANSTimeAltitude"
+    },
+    {
+     "name": "uM22PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM23Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM24TimeAltitude",
+     "optional": false,
+     "type": "FANSTimeAltitude"
+    },
+    {
+     "name": "uM25PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM26AltitudeTime",
+     "optional": false,
+     "type": "FANSAltitudeTime"
+    },
+    {
+     "name": "uM27AltitudePosition",
+     "optional": false,
+     "type": "FANSAltitudePosition"
+    },
+    {
+     "name": "uM28AltitudeTime",
+     "optional": false,
+     "type": "FANSAltitudeTime"
+    },
+    {
+     "name": "uM29AltitudePosition",
+     "optional": false,
+     "type": "FANSAltitudePosition"
+    },
+    {
+     "name": "uM30AltitudeAltitude",
+     "optional": false,
+     "type": "FANSAltitudeAltitude"
+    },
+    {
+     "name": "uM31AltitudeAltitude",
+     "optional": false,
+     "type": "FANSAltitudeAltitude"
+    },
+    {
+     "name": "uM32AltitudeAltitude",
+     "optional": false,
+     "type": "FANSAltitudeAltitude"
+    },
+    {
+     "name": "uM33Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM34Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM35Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM36Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM37Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM38Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM39Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM40Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM41Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM42PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM43PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM44PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM45PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM46PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM47PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM48PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM49PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM50PositionAltitudeAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitudeAltitude"
+    },
+    {
+     "name": "uM51PositionTime",
+     "optional": false,
+     "type": "FANSPositionTime"
+    },
+    {
+     "name": "uM52PositionTime",
+     "optional": false,
+     "type": "FANSPositionTime"
+    },
+    {
+     "name": "uM53PositionTime",
+     "optional": false,
+     "type": "FANSPositionTime"
+    },
+    {
+     "name": "uM54PositionTimeTime",
+     "optional": false,
+     "type": "FANSPositionTimeTime"
+    },
+    {
+     "name": "uM55PositionSpeed",
+     "optional": false,
+     "type": "FANSPositionSpeed"
+    },
+    {
+     "name": "uM56PositionSpeed",
+     "optional": false,
+     "type": "FANSPositionSpeed"
+    },
+    {
+     "name": "uM57PositionSpeed",
+     "optional": false,
+     "type": "FANSPositionSpeed"
+    },
+    {
+     "name": "uM58PositionTimeAltitude",
+     "optional": false,
+     "type": "FANSPositionTimeAltitude"
+    },
+    {
+     "name": "uM59PositionTimeAltitude",
+     "optional": false,
+     "type": "FANSPositionTimeAltitude"
+    },
+    {
+     "name": "uM60PositionTimeAltitude",
+     "optional": false,
+     "type": "FANSPositionTimeAltitude"
+    },
+    {
+     "name": "uM61PositionAltitudeSpeed",
+     "optional": false,
+     "type": "FANSPositionAltitudeSpeed"
+    },
+    {
+     "name": "uM62TimePositionAltitude",
+     "optional": false,
+     "type": "FANSTimePositionAltitude"
+    },
+    {
+     "name": "uM63TimePositionAltitudeSpeed",
+     "optional": false,
+     "type": "FANSTimePositionAltitudeSpeed"
+    },
+    {
+     "name": "uM64DistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSDistanceOffsetDirection"
+    },
+    {
+     "name": "uM65PositionDistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSPositionDistanceOffsetDirection"
+    },
+    {
+     "name": "uM66TimeDistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSTimeDistanceOffsetDirection"
+    },
+    {
+     "name": "uM67NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM68Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM69Time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "uM70Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM71Time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "uM72NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM73Predepartureclearance",
+     "optional": false,
+     "type": "FANSPredepartureClearance"
+    },
+    {
+     "name": "uM74Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM75Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM76TimePosition",
+     "optional": false,
+     "type": "FANSTimePosition"
+    },
+    {
+     "name": "uM77PositionPosition",
+     "optional": false,
+     "type": "FANSPositionPosition"
+    },
+    {
+     "name": "uM78AltitudePosition",
+     "optional": false,
+     "type": "FANSAltitudePosition"
+    },
+    {
+     "name": "uM79PositionRouteClearance",
+     "optional": false,
+     "type": "FANSPositionRouteClearance"
+    },
+    {
+     "name": "uM80RouteClearance",
+     "optional": false,
+     "type": "FANSRouteClearance"
+    },
+    {
+     "name": "uM81ProcedureName",
+     "optional": false,
+     "type": "FANSProcedureName"
+    },
+    {
+     "name": "uM82DistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSDistanceOffsetDirection"
+    },
+    {
+     "name": "uM83PositionRouteClearance",
+     "optional": false,
+     "type": "FANSPositionRouteClearance"
+    },
+    {
+     "name": "uM84PositionProcedureName",
+     "optional": false,
+     "type": "FANSPositionProcedureName"
+    },
+    {
+     "name": "uM85RouteClearance",
+     "optional": false,
+     "type": "FANSRouteClearance"
+    },
+    {
+     "name": "uM86PositionRouteClearance",
+     "optional": false,
+     "type": "FANSPositionRouteClearance"
+    },
+    {
+     "name": "uM87Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM88PositionPosition",
+     "optional": false,
+     "type": "FANSPositionPosition"
+    },
+    {
+     "name": "uM89TimePosition",
+     "optional": false,
+     "type": "FANSTimePosition"
+    },
+    {
+     "name": "uM90AltitudePosition",
+     "optional": false,
+     "type": "FANSAltitudePosition"
+    },
+    {
+     "name": "uM91HoldClearance",
+     "optional": false,
+     "type": "FANSHoldClearance"
+    },
+    {
+     "name": "uM92PositionAltitude",
+     "optional": false,
+     "type": "FANSPositionAltitude"
+    },
+    {
+     "name": "uM93Time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "uM94DirectionDegrees",
+     "optional": false,
+     "type": "FANSDirectionDegrees"
+    },
+    {
+     "name": "uM95DirectionDegrees",
+     "optional": false,
+     "type": "FANSDirectionDegrees"
+    },
+    {
+     "name": "uM96NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM97PositionDegrees",
+     "optional": false,
+     "type": "FANSPositionDegrees"
+    },
+    {
+     "name": "uM98DirectionDegrees",
+     "optional": false,
+     "type": "FANSDirectionDegrees"
+    },
+    {
+     "name": "uM99ProcedureName",
+     "optional": false,
+     "type": "FANSProcedureName"
+    },
+    {
+     "name": "uM100TimeSpeed",
+     "optional": false,
+     "type": "FANSTimeSpeed"
+    },
+    {
+     "name": "uM101PositionSpeed",
+     "optional": false,
+     "type": "FANSPositionSpeed"
+    },
+    {
+     "name": "uM102AltitudeSpeed",
+     "optional": false,
+     "type": "FANSAltitudeSpeed"
+    },
+    {
+     "name": "uM103TimeSpeedSpeed",
+     "optional": false,
+     "type": "FANSTimeSpeedSpeed"
+    },
+    {
+     "name": "uM104PositionSpeedSpeed",
+     "optional": false,
+     "type": "FANSPositionSpeedSpeed"
+    },
+    {
+     "name": "uM105AltitudeSpeedSpeed",
+     "optional": false,
+     "type": "FANSAltitudeSpeedSpeed"
+    },
+    {
+     "name": "uM106Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "uM107NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM108Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "uM109Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "uM110SpeedSpeed",
+     "optional": false,
+     "type": "FANSSpeedSpeed"
+    },
+    {
+     "name": "uM111Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "uM112Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "uM113Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "uM114Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "uM115Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "uM116NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM117ICAOunitnameFrequency",
+     "optional": false,
+     "type": "FANSICAOUnitNameFrequency"
+    },
+    {
+     "name": "uM118PositionICAOunitnameFrequency",
+     "optional": false,
+     "type": "FANSPositionICAOUnitNameFrequency"
+    },
+    {
+     "name": "uM119TimeICAOunitnameFrequency",
+     "optional": false,
+     "type": "FANSTimeICAOunitnameFrequency"
+    },
+    {
+     "name": "uM120ICAOunitnameFrequency",
+     "optional": false,
+     "type": "FANSICAOUnitNameFrequency"
+    },
+    {
+     "name": "uM121PositionICAOunitnameFrequency",
+     "optional": false,
+     "type": "FANSPositionICAOUnitNameFrequency"
+    },
+    {
+     "name": "uM122TimeICAOunitnameFrequency",
+     "optional": false,
+     "type": "FANSTimeICAOunitnameFrequency"
+    },
+    {
+     "name": "uM123BeaconCode",
+     "optional": false,
+     "type": "FANSBeaconCode"
+    },
+    {
+     "name": "uM124NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM125NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM126NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM127NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM128Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM129Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM130Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM131NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM132NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM133NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM134NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM135NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM136NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM137NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM138NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM139NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM140NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM141NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM142NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM143NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM144NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM145NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM146NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM147NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM148Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM149AltitudePosition",
+     "optional": false,
+     "type": "FANSAltitudePosition"
+    },
+    {
+     "name": "uM150AltitudeTime",
+     "optional": false,
+     "type": "FANSAltitudeTime"
+    },
+    {
+     "name": "uM151Speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "uM152DistanceOffsetDirection",
+     "optional": false,
+     "type": "FANSDistanceOffsetDirection"
+    },
+    {
+     "name": "uM153Altimeter",
+     "optional": false,
+     "type": "FANSAltimeter"
+    },
+    {
+     "name": "uM154NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM155Position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "uM156NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM157Frequency",
+     "optional": false,
+     "type": "FANSFrequency"
+    },
+    {
+     "name": "uM158ATISCode",
+     "optional": false,
+     "type": "FANSATISCode"
+    },
+    {
+     "name": "uM159ErrorInformation",
+     "optional": false,
+     "type": "FANSErrorInformation"
+    },
+    {
+     "name": "uM160ICAOfacilitydesignation",
+     "optional": false,
+     "type": "FANSICAOfacilityDesignation"
+    },
+    {
+     "name": "uM161NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM162NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM163ICAOfacilitydesignationTp4table",
+     "optional": false,
+     "type": "FANSICAOFacilityDesignationTp4Table"
+    },
+    {
+     "name": "uM164NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM165NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM166NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM167NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM168NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM169FreeText",
+     "optional": false,
+     "type": "FANSFreeText"
+    },
+    {
+     "name": "uM170FreeText",
+     "optional": false,
+     "type": "FANSFreeText"
+    },
+    {
+     "name": "uM171VerticalRate",
+     "optional": false,
+     "type": "FANSVerticalRate"
+    },
+    {
+     "name": "uM172VerticalRate",
+     "optional": false,
+     "type": "FANSVerticalRate"
+    },
+    {
+     "name": "uM173VerticalRate",
+     "optional": false,
+     "type": "FANSVerticalRate"
+    },
+    {
+     "name": "uM174VerticalRate",
+     "optional": false,
+     "type": "FANSVerticalRate"
+    },
+    {
+     "name": "uM175Altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "uM176NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM177NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM178NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM179NULL",
+     "optional": false,
+     "type": "NULL"
+    },
+    {
+     "name": "uM180AltitudeAltitude",
+     "optional": false,
+     "type": "FANSAltitudeAltitude"
+    },
+    {
+     "name": "uM181ToFromPosition",
+     "optional": false,
+     "type": "FANSToFromPosition"
+    },
+    {
+     "name": "uM182NULL",
+     "optional": false,
+     "type": "NULL"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 182
+    }
+   }
+  },
+  "FANSATCUplinkMsgElementIdSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSATCUplinkMsgElementId"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 4
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSATISCode": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 1
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSATWAlongTrackWaypoint": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "aTWdistance",
+     "optional": false,
+     "type": "FANSATWDistance"
+    },
+    {
+     "name": "speed",
+     "optional": true,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "aTWaltitudesequence",
+     "optional": true,
+     "type": "FANSATWAltitudeSequence"
+    }
+   ],
+   "per": null
+  },
+  "FANSATWAlongTrackWaypointSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSATWAlongTrackWaypoint"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 8
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSATWAltitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "aTWAltitudeTolerance",
+     "optional": false,
+     "type": "FANSATWAltitudeTolerance"
+    },
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    }
+   ],
+   "per": null
+  },
+  "FANSATWAltitudeSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSATWAltitude"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 2
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSATWAltitudeTolerance": {
+   "enum": {
+    "0": "at",
+    "1": "atorabove",
+    "2": "atorbelow"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 2
+    }
+   }
+  },
+  "FANSATWDistance": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "atwDistanceTolerance",
+     "optional": false,
+     "type": "FANSATWDistanceTolerance"
+    },
+    {
+     "name": "distance",
+     "optional": false,
+     "type": "FANSDistance"
+    }
+   ],
+   "per": null
+  },
+  "FANSATWDistanceTolerance": {
+   "enum": {
+    "0": "plus",
+    "1": "minus"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSAircraftEquipmentCode": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "cOMNAVApproachEquipmentAvailable",
+     "optional": false,
+     "type": "FANSCOMNAVApproachEquipmentAvailable"
+    },
+    {
+     "name": "comnavequipmentstatus-seqOf",
+     "optional": true,
+     "type": "FANSCOMNAVEquipmentStatusSequence"
+    },
+    {
+     "name": "sSREquipmentAvailable",
+     "optional": false,
+     "type": "FANSSSREquipmentAvailable"
+    }
+   ],
+   "per": null
+  },
+  "FANSAircraftFlightIdentification": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 2,
+     "ub": 7
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSAircraftType": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 2,
+     "ub": 5
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSAirport": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 4,
+     "ub": 4
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSAirportDeparture": {
+   "base": "FANSAirport",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSAirportDestination": {
+   "base": "FANSAirport",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSAirwayIdentifier": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 5
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSAirwayIntercept": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 5
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSAltimeter": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "altimeterEnglish",
+     "optional": false,
+     "type": "FANSAltimeterEnglish"
+    },
+    {
+     "name": "altimeterMetric",
+     "optional": false,
+     "type": "FANSAltimeterMetric"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSAltimeterEnglish": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 10,
+     "flags": "APC_CONSTRAINED",
+     "lb": 2200,
+     "ub": 3200
+    }
+   }
+  },
+  "FANSAltimeterMetric": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 13,
+     "flags": "APC_CONSTRAINED",
+     "lb": 7500,
+     "ub": 12500
+    }
+   }
+  },
+  "FANSAltitude": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "altitudeQNH",
+     "optional": false,
+     "type": "FANSAltitudeQNH"
+    },
+    {
+     "name": "altitudeQNHMeters",
+     "optional": false,
+     "type": "FANSAltitudeQNHMeters"
+    },
+    {
+     "name": "altitudeQFE",
+     "optional": false,
+     "type": "FANSAltitudeQFE"
+    },
+    {
+     "name": "altitudeQFEMeters",
+     "optional": false,
+     "type": "FANSAltitudeQFEMeters"
+    },
+    {
+     "name": "altitudeGNSSFeet",
+     "optional": false,
+     "type": "FANSAltitudeGNSSFeet"
+    },
+    {
+     "name": "altitudeGNSSMeters",
+     "optional": false,
+     "type": "FANSAltitudeGNSSMeters"
+    },
+    {
+     "name": "altitudeFlightLevel",
+     "optional": false,
+     "type": "FANSAltitudeFlightLevel"
+    },
+    {
+     "name": "altitudeFlightLevelMetric",
+     "optional": false,
+     "type": "FANSAltitudeFlightLevelMetric"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 7
+    }
+   }
+  },
+  "FANSAltitudeAltitude": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSAltitude"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 2,
+     "ub": 2
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSAltitudeFlightLevel": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 10,
+     "flags": "APC_CONSTRAINED",
+     "lb": 30,
+     "ub": 600
+    }
+   }
+  },
+  "FANSAltitudeFlightLevelMetric": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 11,
+     "flags": "APC_CONSTRAINED",
+     "lb": 100,
+     "ub": 2000
+    }
+   }
+  },
+  "FANSAltitudeGNSSFeet": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 18,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 150000
+    }
+   }
+  },
+  "FANSAltitudeGNSSMeters": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 16,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 50000
+    }
+   }
+  },
+  "FANSAltitudePosition": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    }
+   ],
+   "per": null
+  },
+  "FANSAltitudeQFE": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 12,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 2100
+    }
+   }
+  },
+  "FANSAltitudeQFEMeters": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 13,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 7000
+    }
+   }
+  },
+  "FANSAltitudeQNH": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 12,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 2500
+    }
+   }
+  },
+  "FANSAltitudeQNHMeters": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 14,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 16000
+    }
+   }
+  },
+  "FANSAltitudeRestriction": {
+   "base": "FANSAltitude",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSAltitudeSpeed": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    }
+   ],
+   "per": null
+  },
+  "FANSAltitudeSpeedSpeed": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "speed-seqOf",
+     "optional": false,
+     "type": "FANSSpeedSpeed"
+    }
+   ],
+   "per": null
+  },
+  "FANSAltitudeTime": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    }
+   ],
+   "per": null
+  },
+  "FANSBeaconCode": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSBeaconCodeOctalDigit"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 4,
+     "ub": 4
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSBeaconCodeOctalDigit": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 7
+    }
+   }
+  },
+  "FANSCOMNAVApproachEquipmentAvailable": {
+   "kind": "boolean",
+   "per": null
+  },
+  "FANSCOMNAVEquipmentStatus": {
+   "enum": {
+    "0": "aloranA",
+    "1": "cloranC",
+    "2": "ddme",
+    "3": "edecca",
+    "4": "fadf",
+    "5": "ggnss",
+    "6": "hhfRTF",
+    "7": "iinertialNavigation",
+    "8": "lils",
+    "9": "momega",
+    "10": "ovor",
+    "11": "pdoppler",
+    "12": "rrnavRouteEquipment",
+    "13": "ttacan",
+    "14": "uuhfRTF",
+    "15": "vvhfRTF"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 4,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 15
+    }
+   }
+  },
+  "FANSCOMNAVEquipmentStatusSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSCOMNAVEquipmentStatus"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 4,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 16
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSDegreeIncrement": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 5,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 20
+    }
+   }
+  },
+  "FANSDegrees": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "degreesMagnetic",
+     "optional": false,
+     "type": "FANSDegreesMagnetic"
+    },
+    {
+     "name": "degreesTrue",
+     "optional": false,
+     "type": "FANSDegreesTrue"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSDegreesMagnetic": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 9,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 360
+    }
+   }
+  },
+  "FANSDegreesTrue": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 9,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 360
+    }
+   }
+  },
+  "FANSDirection": {
+   "enum": {
+    "0": "left",
+    "1": "right",
+    "2": "eitherSide",
+    "3": "north",
+    "4": "south",
+    "5": "east",
+    "6": "west",
+    "7": "northEast",
+    "8": "northWest",
+    "9": "southEast",
+    "10": "southWest"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 4,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 10
+    }
+   }
+  },
+  "FANSDirectionDegrees": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "direction",
+     "optional": false,
+     "type": "FANSDirection"
+    },
+    {
+     "name": "degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    }
+   ],
+   "per": null
+  },
+  "FANSDistance": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "distanceNm",
+     "optional": false,
+     "type": "FANSDistanceNm"
+    },
+    {
+     "name": "distanceKm",
+     "optional": false,
+     "type": "FANSDistanceKm"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSDistanceKm": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 10,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 1024
+    }
+   }
+  },
+  "FANSDistanceNm": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 14,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 9999
+    }
+   }
+  },
+  "FANSDistanceOffset": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "distanceOffsetNm",
+     "optional": false,
+     "type": "FANSDistanceOffsetNm"
+    },
+    {
+     "name": "distanceOffsetKm",
+     "optional": false,
+     "type": "FANSDistanceOffsetKm"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSDistanceOffsetDirection": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "distanceOffset",
+     "optional": false,
+     "type": "FANSDistanceOffset"
+    },
+    {
+     "name": "direction",
+     "optional": false,
+     "type": "FANSDirection"
+    }
+   ],
+   "per": null
+  },
+  "FANSDistanceOffsetKm": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 256
+    }
+   }
+  },
+  "FANSDistanceOffsetNm": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 128
+    }
+   }
+  },
+  "FANSEFCtime": {
+   "base": "FANSTime",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSErrorInformation": {
+   "enum": {
+    "0": "applicationError",
+    "1": "duplicateMsgIdentificationNumber",
+    "2": "unrecognizedMsgReferenceNumber",
+    "3": "endServiceWithPendingMsgs",
+    "4": "endServiceWithNoValidResponse",
+    "5": "insufficientMsgStorageCapacity",
+    "6": "noAvailableMsgIdentificationNumber",
+    "7": "commandedTermination",
+    "8": "insufficientData",
+    "9": "unexpectedData",
+    "10": "invalidData",
+    "11": "reservedErrorMsg1",
+    "12": "reservedErrorMsg2",
+    "13": "reservedErrorMsg3",
+    "14": "reservedErrorMsg4",
+    "15": "reservedErrorMsg5",
+    "16": "reservedErrorMsg6"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 5,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 16
+    }
+   }
+  },
+  "FANSFixName": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 5
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSFixNext": {
+   "base": "FANSPosition",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSFixNextPlusOne": {
+   "base": "FANSPosition",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSFreeText": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 256
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSFrequency": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "frequencyhf",
+     "optional": false,
+     "type": "FANSFrequencyhf"
+    },
+    {
+     "name": "frequencyvhf",
+     "optional": false,
+     "type": "FANSFrequencyvhf"
+    },
+    {
+     "name": "frequencyuhf",
+     "optional": false,
+     "type": "FANSFrequencyuhf"
+    },
+    {
+     "name": "frequencysatchannel",
+     "optional": false,
+     "type": "FANSFrequencysatchannel"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 3
+    }
+   }
+  },
+  "FANSFrequencyDeparture": {
+   "base": "FANSFrequencyvhf",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSFrequencyhf": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 15,
+     "flags": "APC_CONSTRAINED",
+     "lb": 2850,
+     "ub": 28000
+    }
+   }
+  },
+  "FANSFrequencysatchannel": {
+   "alphabet": [
+    32,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57
+   ],
+   "kind": "numeric",
+   "per": {
+    "map": true,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 12,
+     "ub": 12
+    },
+    "value": {
+     "bits": 4,
+     "flags": "APC_CONSTRAINED",
+     "lb": 32,
+     "ub": 57
+    }
+   }
+  },
+  "FANSFrequencyuhf": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 18,
+     "flags": "APC_CONSTRAINED",
+     "lb": 225000,
+     "ub": 399975
+    }
+   }
+  },
+  "FANSFrequencyvhf": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 15,
+     "flags": "APC_CONSTRAINED",
+     "lb": 117000,
+     "ub": 138000
+    }
+   }
+  },
+  "FANSHoldClearance": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    },
+    {
+     "name": "direction",
+     "optional": false,
+     "type": "FANSDirection"
+    },
+    {
+     "name": "legType",
+     "optional": true,
+     "type": "FANSLegType"
+    }
+   ],
+   "per": null
+  },
+  "FANSHoldatwaypoint": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "holdatwaypointspeedlow",
+     "optional": true,
+     "type": "FANSHoldatwaypointSpeedLow"
+    },
+    {
+     "name": "aTWaltitude",
+     "optional": true,
+     "type": "FANSATWAltitude"
+    },
+    {
+     "name": "holdatwaypointspeedhigh",
+     "optional": true,
+     "type": "FANSHoldatwaypointSpeedHigh"
+    },
+    {
+     "name": "direction",
+     "optional": true,
+     "type": "FANSDirection"
+    },
+    {
+     "name": "degrees",
+     "optional": true,
+     "type": "FANSDegrees"
+    },
+    {
+     "name": "eFCtime",
+     "optional": true,
+     "type": "FANSEFCtime"
+    },
+    {
+     "name": "legType",
+     "optional": true,
+     "type": "FANSLegType"
+    }
+   ],
+   "per": null
+  },
+  "FANSHoldatwaypointSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSHoldatwaypoint"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 8
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSHoldatwaypointSpeedHigh": {
+   "base": "FANSSpeed",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSHoldatwaypointSpeedLow": {
+   "base": "FANSSpeed",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSICAOFacilityDesignationTp4Table": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "iCAOFacilityDesignation",
+     "optional": false,
+     "type": "FANSICAOfacilityDesignation"
+    },
+    {
+     "name": "tp4table",
+     "optional": false,
+     "type": "FANSTp4table"
+    }
+   ],
+   "per": null
+  },
+  "FANSICAOFacilityFunction": {
+   "enum": {
+    "0": "center",
+    "1": "approach",
+    "2": "tower",
+    "3": "final",
+    "4": "groundControl",
+    "5": "clearanceDelivery",
+    "6": "departure",
+    "7": "control"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 7
+    }
+   }
+  },
+  "FANSICAOFacilityIdentification": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "iCAOfacilitydesignation",
+     "optional": false,
+     "type": "FANSICAOfacilityDesignation"
+    },
+    {
+     "name": "iCAOfacilityname",
+     "optional": false,
+     "type": "FANSICAOFacilityName"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSICAOFacilityName": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 4,
+     "flags": "APC_CONSTRAINED",
+     "lb": 3,
+     "ub": 18
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSICAOUnitName": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "iCAOFacilityIdentification",
+     "optional": false,
+     "type": "FANSICAOFacilityIdentification"
+    },
+    {
+     "name": "iCAOFacilityFunction",
+     "optional": false,
+     "type": "FANSICAOFacilityFunction"
+    }
+   ],
+   "per": null
+  },
+  "FANSICAOUnitNameFrequency": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "iCAOUnitName",
+     "optional": false,
+     "type": "FANSICAOUnitName"
+    },
+    {
+     "name": "frequency",
+     "optional": false,
+     "type": "FANSFrequency"
+    }
+   ],
+   "per": null
+  },
+  "FANSICAOfacilityDesignation": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 4,
+     "ub": 4
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSIcing": {
+   "enum": {
+    "0": "trace",
+    "1": "light",
+    "2": "moderate",
+    "3": "severe"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 3
+    }
+   }
+  },
+  "FANSInterceptCourseFrom": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "interceptCourceFromSelection",
+     "optional": false,
+     "type": "FANSInterceptCourseFromSelection"
+    },
+    {
+     "name": "degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    }
+   ],
+   "per": null
+  },
+  "FANSInterceptCourseFromSelection": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "publishedIdentifier",
+     "optional": false,
+     "type": "FANSPublishedIdentifier"
+    },
+    {
+     "name": "latitudeLongitude",
+     "optional": false,
+     "type": "FANSLatitudeLongitude"
+    },
+    {
+     "name": "placeBearingPlaceBearing",
+     "optional": false,
+     "type": "FANSPlaceBearingPlaceBearing"
+    },
+    {
+     "name": "placeBearingDistance",
+     "optional": false,
+     "type": "FANSPlaceBearingDistance"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 3
+    }
+   }
+  },
+  "FANSInterceptCourseFromSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSInterceptCourseFrom"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 4
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSLatLonReportingPoints": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "latitudeReportingPoints",
+     "optional": false,
+     "type": "FANSLatitudeReportingPoints"
+    },
+    {
+     "name": "longitudeReportingPoints",
+     "optional": false,
+     "type": "FANSLongitudeReportingPoints"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSLatitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "latitudeDegrees",
+     "optional": false,
+     "type": "FANSLatitudeDegrees"
+    },
+    {
+     "name": "minutesLatLon",
+     "optional": true,
+     "type": "FANSMinutesLatLon"
+    },
+    {
+     "name": "latitudeDirection",
+     "optional": false,
+     "type": "FANSLatitudeDirection"
+    }
+   ],
+   "per": null
+  },
+  "FANSLatitudeDegrees": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 90
+    }
+   }
+  },
+  "FANSLatitudeDirection": {
+   "enum": {
+    "0": "north",
+    "1": "south"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSLatitudeLongitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "latitude",
+     "optional": false,
+     "type": "FANSLatitude"
+    },
+    {
+     "name": "longitude",
+     "optional": false,
+     "type": "FANSLongitude"
+    }
+   ],
+   "per": null
+  },
+  "FANSLatitudeLongitudeSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSLatitudeLongitude"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 128
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSLatitudeReportingPoints": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "latitudeDirection",
+     "optional": false,
+     "type": "FANSLatitudeDirection"
+    },
+    {
+     "name": "latitudeDegrees",
+     "optional": false,
+     "type": "FANSLatitudeDegrees"
+    }
+   ],
+   "per": null
+  },
+  "FANSLegDistance": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "legDistanceEnglish",
+     "optional": false,
+     "type": "FANSLegDistanceEnglish"
+    },
+    {
+     "name": "legDistanceMetric",
+     "optional": false,
+     "type": "FANSLegDistanceMetric"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSLegDistanceEnglish": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 10,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 999
+    }
+   }
+  },
+  "FANSLegDistanceMetric": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 128
+    }
+   }
+  },
+  "FANSLegTime": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 99
+    }
+   }
+  },
+  "FANSLegType": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "legDistance",
+     "optional": false,
+     "type": "FANSLegDistance"
+    },
+    {
+     "name": "legTime",
+     "optional": false,
+     "type": "FANSLegTime"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSLongitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "longitudeDegrees",
+     "optional": false,
+     "type": "FANSLongitudeDegrees"
+    },
+    {
+     "name": "minutesLatLon",
+     "optional": true,
+     "type": "FANSMinutesLatLon"
+    },
+    {
+     "name": "longitudeDirection",
+     "optional": false,
+     "type": "FANSLongitudeDirection"
+    }
+   ],
+   "per": null
+  },
+  "FANSLongitudeDegrees": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 180
+    }
+   }
+  },
+  "FANSLongitudeDirection": {
+   "enum": {
+    "0": "east",
+    "1": "west"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSLongitudeReportingPoints": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "longitudeDirection",
+     "optional": false,
+     "type": "FANSLongitudeDirection"
+    },
+    {
+     "name": "longitudeDegrees",
+     "optional": false,
+     "type": "FANSLongitudeDegrees"
+    }
+   ],
+   "per": null
+  },
+  "FANSMinutesLatLon": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 10,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 599
+    }
+   }
+  },
+  "FANSMsgIdentificationNumber": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 6,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 63
+    }
+   }
+  },
+  "FANSMsgReferenceNumber": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 6,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 63
+    }
+   }
+  },
+  "FANSNavaid": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 4
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSPDCrevision": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 4,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 16
+    }
+   }
+  },
+  "FANSPlaceBearing": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "fixName",
+     "optional": false,
+     "type": "FANSFixName"
+    },
+    {
+     "name": "latitudeLongitude",
+     "optional": true,
+     "type": "FANSLatitudeLongitude"
+    },
+    {
+     "name": "degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    }
+   ],
+   "per": null
+  },
+  "FANSPlaceBearingDistance": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "fixName",
+     "optional": false,
+     "type": "FANSFixName"
+    },
+    {
+     "name": "latitudeLongitude",
+     "optional": true,
+     "type": "FANSLatitudeLongitude"
+    },
+    {
+     "name": "degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    },
+    {
+     "name": "distance",
+     "optional": false,
+     "type": "FANSDistance"
+    }
+   ],
+   "per": null
+  },
+  "FANSPlaceBearingPlaceBearing": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSPlaceBearing"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 2,
+     "ub": 2
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSPosition": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "fixName",
+     "optional": false,
+     "type": "FANSFixName"
+    },
+    {
+     "name": "navaid",
+     "optional": false,
+     "type": "FANSNavaid"
+    },
+    {
+     "name": "airport",
+     "optional": false,
+     "type": "FANSAirport"
+    },
+    {
+     "name": "latitudeLongitude",
+     "optional": false,
+     "type": "FANSLatitudeLongitude"
+    },
+    {
+     "name": "placeBearingDistance",
+     "optional": false,
+     "type": "FANSPlaceBearingDistance"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 4
+    }
+   }
+  },
+  "FANSPositionAltitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionAltitudeAltitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "altitude-seqOf",
+     "optional": false,
+     "type": "FANSAltitudeAltitude"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionAltitudeSpeed": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionCurrent": {
+   "base": "FANSPosition",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSPositionDegrees": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "degrees",
+     "optional": false,
+     "type": "FANSDegrees"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionDistanceOffsetDirection": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "distanceOffset",
+     "optional": false,
+     "type": "FANSDistanceOffset"
+    },
+    {
+     "name": "direction",
+     "optional": false,
+     "type": "FANSDirection"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionICAOUnitNameFrequency": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "iCAOUnitName",
+     "optional": false,
+     "type": "FANSICAOUnitName"
+    },
+    {
+     "name": "frequency",
+     "optional": false,
+     "type": "FANSFrequency"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionPosition": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSPosition"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 2,
+     "ub": 2
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSPositionProcedureName": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "procedureName",
+     "optional": false,
+     "type": "FANSProcedureName"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionReport": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "positioncurrent",
+     "optional": false,
+     "type": "FANSPositionCurrent"
+    },
+    {
+     "name": "timeatpositioncurrent",
+     "optional": false,
+     "type": "FANSTimeAtPositionCurrent"
+    },
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "fixnext",
+     "optional": true,
+     "type": "FANSFixNext"
+    },
+    {
+     "name": "timeetaatfixnext",
+     "optional": true,
+     "type": "FANSTimeEtaAtFixNext"
+    },
+    {
+     "name": "fixnextplusone",
+     "optional": true,
+     "type": "FANSFixNextPlusOne"
+    },
+    {
+     "name": "timeetadestination",
+     "optional": true,
+     "type": "FANSTimeEtaDestination"
+    },
+    {
+     "name": "remainingFuel",
+     "optional": true,
+     "type": "FANSRemainingFuel"
+    },
+    {
+     "name": "temperature",
+     "optional": true,
+     "type": "FANSTemperature"
+    },
+    {
+     "name": "winds",
+     "optional": true,
+     "type": "FANSWinds"
+    },
+    {
+     "name": "turbulence",
+     "optional": true,
+     "type": "FANSTurbulence"
+    },
+    {
+     "name": "icing",
+     "optional": true,
+     "type": "FANSIcing"
+    },
+    {
+     "name": "speed",
+     "optional": true,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "speedground",
+     "optional": true,
+     "type": "FANSSpeedGround"
+    },
+    {
+     "name": "verticalChange",
+     "optional": true,
+     "type": "FANSVerticalChange"
+    },
+    {
+     "name": "trackAngle",
+     "optional": true,
+     "type": "FANSTrackAngle"
+    },
+    {
+     "name": "trueHeading",
+     "optional": true,
+     "type": "FANSTrueheading"
+    },
+    {
+     "name": "distance",
+     "optional": true,
+     "type": "FANSDistance"
+    },
+    {
+     "name": "supplementaryInformation",
+     "optional": true,
+     "type": "FANSSupplementaryInformation"
+    },
+    {
+     "name": "reportedWaypointPosition",
+     "optional": true,
+     "type": "FANSReportedWaypointPosition"
+    },
+    {
+     "name": "reportedWaypointTime",
+     "optional": true,
+     "type": "FANSReportedWaypointTime"
+    },
+    {
+     "name": "reportedWaypointAltitude",
+     "optional": true,
+     "type": "FANSReportedWaypointAltitude"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionRouteClearance": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "routeClearance",
+     "optional": false,
+     "type": "FANSRouteClearance"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionSpeed": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionSpeedSpeed": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "speed-seqOf",
+     "optional": false,
+     "type": "FANSSpeedSpeed"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionTime": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionTimeAltitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    }
+   ],
+   "per": null
+  },
+  "FANSPositionTimeTime": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "time-seqOf",
+     "optional": false,
+     "type": "FANSTimeTime"
+    }
+   ],
+   "per": null
+  },
+  "FANSPredepartureClearance": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "aircraftFlightIdentification",
+     "optional": false,
+     "type": "FANSAircraftFlightIdentification"
+    },
+    {
+     "name": "aircraftType",
+     "optional": true,
+     "type": "FANSAircraftType"
+    },
+    {
+     "name": "aircraftEquipmentCode",
+     "optional": true,
+     "type": "FANSAircraftEquipmentCode"
+    },
+    {
+     "name": "timeDepartureEdct",
+     "optional": false,
+     "type": "FANSTimeDepartureEdct"
+    },
+    {
+     "name": "routeClearance",
+     "optional": false,
+     "type": "FANSRouteClearance"
+    },
+    {
+     "name": "altitudeRestriction",
+     "optional": true,
+     "type": "FANSAltitudeRestriction"
+    },
+    {
+     "name": "frequencyDeparture",
+     "optional": false,
+     "type": "FANSFrequencyDeparture"
+    },
+    {
+     "name": "beaconCode",
+     "optional": false,
+     "type": "FANSBeaconCode"
+    },
+    {
+     "name": "pDCrevision",
+     "optional": false,
+     "type": "FANSPDCrevision"
+    }
+   ],
+   "per": null
+  },
+  "FANSProcedure": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 6
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSProcedureApproach": {
+   "base": "FANSProcedureName",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSProcedureArrival": {
+   "base": "FANSProcedureName",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSProcedureDeparture": {
+   "base": "FANSProcedureName",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSProcedureName": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "procedureType",
+     "optional": false,
+     "type": "FANSProcedureType"
+    },
+    {
+     "name": "procedure",
+     "optional": false,
+     "type": "FANSProcedure"
+    },
+    {
+     "name": "procedureTransition",
+     "optional": true,
+     "type": "FANSProcedureTransition"
+    }
+   ],
+   "per": null
+  },
+  "FANSProcedureTransition": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 5
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSProcedureType": {
+   "enum": {
+    "0": "arrival",
+    "1": "approach",
+    "2": "departure"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 2
+    }
+   }
+  },
+  "FANSPublishedIdentifier": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "fixName",
+     "optional": false,
+     "type": "FANSFixName"
+    },
+    {
+     "name": "latitudeLongitude",
+     "optional": true,
+     "type": "FANSLatitudeLongitude"
+    }
+   ],
+   "per": null
+  },
+  "FANSRTARequiredTimeArrival": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "rTATime",
+     "optional": false,
+     "type": "FANSRTATime"
+    },
+    {
+     "name": "rTATolerance",
+     "optional": true,
+     "type": "FANSRTATolerance"
+    }
+   ],
+   "per": null
+  },
+  "FANSRTARequiredTimeArrivalSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSRTARequiredTimeArrival"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 5,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 32
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSRTATime": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "timeTolerance",
+     "optional": false,
+     "type": "FANSTimeTolerance"
+    }
+   ],
+   "per": null
+  },
+  "FANSRTATolerance": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 150
+    }
+   }
+  },
+  "FANSRemainingFuel": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "hours",
+     "optional": false,
+     "type": "FANSTimehours"
+    },
+    {
+     "name": "minutes",
+     "optional": false,
+     "type": "FANSTimeminutes"
+    }
+   ],
+   "per": null
+  },
+  "FANSRemainingFuelRemainingSouls": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "remainingFuel",
+     "optional": false,
+     "type": "FANSRemainingFuel"
+    },
+    {
+     "name": "remainingSouls",
+     "optional": false,
+     "type": "FANSRemainingSouls"
+    }
+   ],
+   "per": null
+  },
+  "FANSRemainingSouls": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 10,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 1024
+    }
+   }
+  },
+  "FANSReportedWaypointAltitude": {
+   "base": "FANSAltitude",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSReportedWaypointPosition": {
+   "base": "FANSPosition",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSReportedWaypointTime": {
+   "base": "FANSTime",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSReportingPoints": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "latLonReportingPoints",
+     "optional": false,
+     "type": "FANSLatLonReportingPoints"
+    },
+    {
+     "name": "degreeIncrement",
+     "optional": true,
+     "type": "FANSDegreeIncrement"
+    }
+   ],
+   "per": null
+  },
+  "FANSRouteClearance": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "airportDeparture",
+     "optional": true,
+     "type": "FANSAirportDeparture"
+    },
+    {
+     "name": "airportDestination",
+     "optional": true,
+     "type": "FANSAirportDestination"
+    },
+    {
+     "name": "runwayDeparture",
+     "optional": true,
+     "type": "FANSRunwayDeparture"
+    },
+    {
+     "name": "procedureDeparture",
+     "optional": true,
+     "type": "FANSProcedureDeparture"
+    },
+    {
+     "name": "runwayArrival",
+     "optional": true,
+     "type": "FANSRunwayArrival"
+    },
+    {
+     "name": "procedureApproach",
+     "optional": true,
+     "type": "FANSProcedureApproach"
+    },
+    {
+     "name": "procedureArrival",
+     "optional": true,
+     "type": "FANSProcedureArrival"
+    },
+    {
+     "name": "airwayIntercept",
+     "optional": true,
+     "type": "FANSAirwayIntercept"
+    },
+    {
+     "name": "routeinformation-seqOf",
+     "optional": true,
+     "type": "FANSRouteInformationSequence"
+    },
+    {
+     "name": "routeInformationAdditional",
+     "optional": true,
+     "type": "FANSRouteInformationAdditional"
+    }
+   ],
+   "per": null
+  },
+  "FANSRouteInformation": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "publishedIdentifier",
+     "optional": false,
+     "type": "FANSPublishedIdentifier"
+    },
+    {
+     "name": "latitudeLongitude",
+     "optional": false,
+     "type": "FANSLatitudeLongitude"
+    },
+    {
+     "name": "placeBearingPlaceBearing",
+     "optional": false,
+     "type": "FANSPlaceBearingPlaceBearing"
+    },
+    {
+     "name": "placeBearingDistance",
+     "optional": false,
+     "type": "FANSPlaceBearingDistance"
+    },
+    {
+     "name": "airwayIdentifier",
+     "optional": false,
+     "type": "FANSAirwayIdentifier"
+    },
+    {
+     "name": "trackDetail",
+     "optional": false,
+     "type": "FANSTrackDetail"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 5
+    }
+   }
+  },
+  "FANSRouteInformationAdditional": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "aTWalongtrackwaypointsequence",
+     "optional": true,
+     "type": "FANSATWAlongTrackWaypointSequence"
+    },
+    {
+     "name": "reportingPoints",
+     "optional": true,
+     "type": "FANSReportingPoints"
+    },
+    {
+     "name": "interceptCourseFromSequence",
+     "optional": true,
+     "type": "FANSInterceptCourseFromSequence"
+    },
+    {
+     "name": "holdAtWaypointSequence",
+     "optional": true,
+     "type": "FANSHoldatwaypointSequence"
+    },
+    {
+     "name": "waypointSpeedAltitudeSequence",
+     "optional": true,
+     "type": "FANSWaypointSpeedAltitudesequence"
+    },
+    {
+     "name": "rTArequiredtimearrivalsequenc",
+     "optional": true,
+     "type": "FANSRTARequiredTimeArrivalSequence"
+    }
+   ],
+   "per": null
+  },
+  "FANSRouteInformationSequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSRouteInformation"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 128
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSRunway": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "runwayDirection",
+     "optional": false,
+     "type": "FANSRunwayDirection"
+    },
+    {
+     "name": "runwayConfiguration",
+     "optional": false,
+     "type": "FANSRunwayConfiguration"
+    }
+   ],
+   "per": null
+  },
+  "FANSRunwayArrival": {
+   "base": "FANSRunway",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSRunwayConfiguration": {
+   "enum": {
+    "0": "left",
+    "1": "right",
+    "2": "center",
+    "3": "none"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 3
+    }
+   }
+  },
+  "FANSRunwayDeparture": {
+   "base": "FANSRunway",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSRunwayDirection": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 6,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 36
+    }
+   }
+  },
+  "FANSSSREquipmentAvailable": {
+   "enum": {
+    "0": "nnil",
+    "1": "atransponderModeA",
+    "2": "ctransponderModeAandC",
+    "3": "xtransponderModeS",
+    "4": "ptransponderModeSPA",
+    "5": "itransponderModeSID",
+    "6": "stransponderModeSPAID"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 6
+    }
+   }
+  },
+  "FANSSpeed": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "speedIndicated",
+     "optional": false,
+     "type": "FANSSpeedIndicated"
+    },
+    {
+     "name": "speedIndicatedMetric",
+     "optional": false,
+     "type": "FANSSpeedIndicatedMetric"
+    },
+    {
+     "name": "speedTrue",
+     "optional": false,
+     "type": "FANSSpeedTrue"
+    },
+    {
+     "name": "speedTrueMetric",
+     "optional": false,
+     "type": "FANSSpeedTrueMetric"
+    },
+    {
+     "name": "speedGround",
+     "optional": false,
+     "type": "FANSSpeedGround"
+    },
+    {
+     "name": "speedGroundMetric",
+     "optional": false,
+     "type": "FANSSpeedGroundMetric"
+    },
+    {
+     "name": "speedMach",
+     "optional": false,
+     "type": "FANSSpeedMach"
+    },
+    {
+     "name": "speedMachLarge",
+     "optional": false,
+     "type": "FANSSpeedMachLarge"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 3,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 7
+    }
+   }
+  },
+  "FANSSpeedGround": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 6,
+     "flags": "APC_CONSTRAINED",
+     "lb": 7,
+     "ub": 70
+    }
+   }
+  },
+  "FANSSpeedGroundMetric": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": 10,
+     "ub": 265
+    }
+   }
+  },
+  "FANSSpeedIndicated": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 5,
+     "flags": "APC_CONSTRAINED",
+     "lb": 7,
+     "ub": 38
+    }
+   }
+  },
+  "FANSSpeedIndicatedMetric": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 10,
+     "ub": 137
+    }
+   }
+  },
+  "FANSSpeedMach": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 5,
+     "flags": "APC_CONSTRAINED",
+     "lb": 61,
+     "ub": 92
+    }
+   }
+  },
+  "FANSSpeedMachLarge": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 9,
+     "flags": "APC_CONSTRAINED",
+     "lb": 93,
+     "ub": 604
+    }
+   }
+  },
+  "FANSSpeedSpeed": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSSpeed"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 2,
+     "ub": 2
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSSpeedTrue": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 6,
+     "flags": "APC_CONSTRAINED",
+     "lb": 7,
+     "ub": 70
+    }
+   }
+  },
+  "FANSSpeedTrueMetric": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 10,
+     "ub": 137
+    }
+   }
+  },
+  "FANSSupplementaryInformation": {
+   "base": "FANSFreeText",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSTemperature": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "temperatureC",
+     "optional": false,
+     "type": "FANSTemperatureC"
+    },
+    {
+     "name": "temperatureF",
+     "optional": false,
+     "type": "FANSTemperatureF"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSTemperatureC": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": -80,
+     "ub": 47
+    }
+   }
+  },
+  "FANSTemperatureF": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": -105,
+     "ub": 150
+    }
+   }
+  },
+  "FANSTime": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "hours",
+     "optional": false,
+     "type": "FANSTimehours"
+    },
+    {
+     "name": "minutes",
+     "optional": false,
+     "type": "FANSTimeminutes"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimeAltitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimeAtPositionCurrent": {
+   "base": "FANSTime",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSTimeDepartureEdct": {
+   "base": "FANSTime",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSTimeDistanceOffsetDirection": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "distanceOffset",
+     "optional": false,
+     "type": "FANSDistanceOffset"
+    },
+    {
+     "name": "direction",
+     "optional": false,
+     "type": "FANSDirection"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimeDistanceToFromPosition": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "distance",
+     "optional": false,
+     "type": "FANSDistance"
+    },
+    {
+     "name": "toFrom",
+     "optional": false,
+     "type": "FANSToFrom"
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimeEtaAtFixNext": {
+   "base": "FANSTime",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSTimeEtaDestination": {
+   "base": "FANSTime",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSTimeICAOunitnameFrequency": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "iCAOUnitName",
+     "optional": false,
+     "type": "FANSICAOUnitName"
+    },
+    {
+     "name": "frequency",
+     "optional": false,
+     "type": "FANSFrequency"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimePosition": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimePositionAltitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimePositionAltitudeSpeed": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "altitude",
+     "optional": false,
+     "type": "FANSAltitude"
+    },
+    {
+     "name": "speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimeSeconds": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 6,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 59
+    }
+   }
+  },
+  "FANSTimeSpeed": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "speed",
+     "optional": false,
+     "type": "FANSSpeed"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimeSpeedSpeed": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "time",
+     "optional": false,
+     "type": "FANSTime"
+    },
+    {
+     "name": "speed-seqOf",
+     "optional": false,
+     "type": "FANSSpeedSpeed"
+    }
+   ],
+   "per": null
+  },
+  "FANSTimeTime": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSTime"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 0,
+     "flags": "APC_CONSTRAINED",
+     "lb": 2,
+     "ub": 2
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSTimeTolerance": {
+   "enum": {
+    "0": "at",
+    "1": "atorafter",
+    "2": "atorbefore"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 2
+    }
+   }
+  },
+  "FANSTimehours": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 5,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 23
+    }
+   }
+  },
+  "FANSTimeminutes": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 6,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 59
+    }
+   }
+  },
+  "FANSTimestamp": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "hours",
+     "optional": false,
+     "type": "FANSTimehours"
+    },
+    {
+     "name": "minutes",
+     "optional": false,
+     "type": "FANSTimeminutes"
+    },
+    {
+     "name": "seconds",
+     "optional": false,
+     "type": "FANSTimeSeconds"
+    }
+   ],
+   "per": null
+  },
+  "FANSToFrom": {
+   "enum": {
+    "0": "to",
+    "1": "from"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSToFromPosition": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "toFrom",
+     "optional": false,
+     "type": "FANSToFrom"
+    },
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    }
+   ],
+   "per": null
+  },
+  "FANSTp4table": {
+   "enum": {
+    "0": "labelA",
+    "1": "labelB"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSTrackAngle": {
+   "base": "FANSDegrees",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSTrackDetail": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "trackName",
+     "optional": false,
+     "type": "FANSTrackName"
+    },
+    {
+     "name": "latitudeLongitude-seqOf",
+     "optional": false,
+     "type": "FANSLatitudeLongitudeSequence"
+    }
+   ],
+   "per": null
+  },
+  "FANSTrackName": {
+   "kind": "ia5",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 3,
+     "ub": 6
+    },
+    "value": {
+     "bits": 7,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 127
+    }
+   }
+  },
+  "FANSTrueheading": {
+   "base": "FANSDegrees",
+   "kind": "alias",
+   "per": null
+  },
+  "FANSTurbulence": {
+   "enum": {
+    "0": "light",
+    "1": "moderate",
+    "2": "severe"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 2,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 2
+    }
+   }
+  },
+  "FANSVersionNumber": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 4,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 15
+    }
+   }
+  },
+  "FANSVerticalChange": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "verticalDirection",
+     "optional": false,
+     "type": "FANSVerticalDirection"
+    },
+    {
+     "name": "verticalRate",
+     "optional": false,
+     "type": "FANSVerticalRate"
+    }
+   ],
+   "per": null
+  },
+  "FANSVerticalDirection": {
+   "enum": {
+    "0": "up",
+    "1": "down"
+   },
+   "kind": "enumerated",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSVerticalRate": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "verticalRateEnglish",
+     "optional": false,
+     "type": "FANSVerticalRateEnglish"
+    },
+    {
+     "name": "verticalRateMetric",
+     "optional": false,
+     "type": "FANSVerticalRateMetric"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSVerticalRateEnglish": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 6,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 60
+    }
+   }
+  },
+  "FANSVerticalRateMetric": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 200
+    }
+   }
+  },
+  "FANSWaypointSpeedAltitude": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "position",
+     "optional": false,
+     "type": "FANSPosition"
+    },
+    {
+     "name": "speed",
+     "optional": true,
+     "type": "FANSSpeed"
+    },
+    {
+     "name": "aTWaltitudesequence",
+     "optional": true,
+     "type": "FANSATWAltitudeSequence"
+    }
+   ],
+   "per": null
+  },
+  "FANSWaypointSpeedAltitudesequence": {
+   "kind": "sequenceOf",
+   "members": [
+    {
+     "name": "",
+     "optional": false,
+     "type": "FANSWaypointSpeedAltitude"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": 5,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 32
+    },
+    "value": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    }
+   }
+  },
+  "FANSWindDirection": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 9,
+     "flags": "APC_CONSTRAINED",
+     "lb": 1,
+     "ub": 360
+    }
+   }
+  },
+  "FANSWindSpeed": {
+   "kind": "choice",
+   "members": [
+    {
+     "name": "windSpeedEnglish",
+     "optional": false,
+     "type": "FANSWindSpeedEnglish"
+    },
+    {
+     "name": "windSpeedMetric",
+     "optional": false,
+     "type": "FANSWindSpeedMetric"
+    }
+   ],
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 1,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 1
+    }
+   }
+  },
+  "FANSWindSpeedEnglish": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 8,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 255
+    }
+   }
+  },
+  "FANSWindSpeedMetric": {
+   "kind": "integer",
+   "per": {
+    "map": false,
+    "size": {
+     "bits": -1,
+     "flags": "APC_UNCONSTRAINED",
+     "lb": 0,
+     "ub": 0
+    },
+    "value": {
+     "bits": 9,
+     "flags": "APC_CONSTRAINED",
+     "lb": 0,
+     "ub": 511
+    }
+   }
+  },
+  "FANSWinds": {
+   "kind": "sequence",
+   "members": [
+    {
+     "name": "windDirection",
+     "optional": false,
+     "type": "FANSWindDirection"
+    },
+    {
+     "name": "windSpeed",
+     "optional": false,
+     "type": "FANSWindSpeed"
+    }
+   ],
+   "per": null
+  },
+  "IA5String": {
+   "kind": "ia5",
+   "per": null
+  },
+  "NULL": {
+   "kind": "null",
+   "per": null
+  },
+  "NativeEnumerated": {
+   "kind": "enumerated",
+   "per": null
+  },
+  "NativeInteger": {
+   "kind": "integer",
+   "per": null
+  },
+  "NumericString": {
+   "kind": "numeric",
+   "per": null
+  }
+ }
+}

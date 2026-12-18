@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FlexDecoder.Core\FlexDecoder.Core.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Dsp\FlexDecoder.Dsp.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Signal\FlexDecoder.Signal.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="signatures.json" LogicalName="FlexDecoder.Identify.signatures.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FlexDecoder.Identify.Tests" />
+  </ItemGroup>
+
+</Project>

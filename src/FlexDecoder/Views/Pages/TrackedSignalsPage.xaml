@@ -1,0 +1,198 @@
+<Page x:Class="FlexDecoder.Views.Pages.TrackedSignalsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Tracked Signals"
+      ScrollViewer.CanContentScroll="False">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,8,6" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style TargetType="ui:TextBox" BasedOn="{StaticResource {x:Type ui:TextBox}}">
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="200" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="220" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <ui:TextBlock FontTypography="Title" Text="Tracked Signals" />
+            <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Status}" />
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <ui:TextBlock VerticalAlignment="Center" Text="{Binding SummaryText}" />
+                <CheckBox Margin="20,0,0,0" Content="Show dismissed" IsChecked="{Binding ShowDismissed}" />
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="2*" MinWidth="400" />
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <ui:DataGrid ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack}"
+                             AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                             HeadersVisibility="Column" GridLinesVisibility="None" SelectionMode="Single">
+                    <ui:DataGrid.Columns>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="2*" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding StatusText}" Width="85" />
+                        <DataGridTextColumn Header="kHz" Binding="{Binding FrequencyText}" Width="90" />
+                        <DataGridTextColumn Header="Format" Binding="{Binding FormatText}" Width="3*" />
+                        <DataGridTextColumn Header="Heard" Binding="{Binding HearingsText}" Width="60" />
+                        <DataGridTextColumn Header="Last (UTC)" Binding="{Binding LastHeardText}" Width="125" />
+                    </ui:DataGrid.Columns>
+                </ui:DataGrid>
+                <ui:TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="24"
+                              Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                              Text="Nothing tracked yet. A signal the identifier cannot name opens a track by itself; any signal can be tracked with Track this signal on the Signal Identifier page."
+                              Visibility="{Binding HasNoTracks, Converter={StaticResource BoolToVisibility}}" />
+            </Grid>
+
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" IsEnabled="{Binding HasSelection}">
+                <StackPanel Margin="0,0,8,0">
+                    <ui:TextBlock FontTypography="BodyStrong" Text="Track" Margin="0,0,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                        </Grid.RowDefinitions>
+                        <TextBlock Style="{StaticResource Label}" Text="Name" />
+                        <ui:TextBox Grid.Column="1" Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Status" />
+                        <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Statuses}" SelectedItem="{Binding EditStatus}"
+                                  ToolTip="Open: not known yet. Identified: known now, still counted. Dismissed: hidden, but still recognised so it is not tracked again." />
+                        <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="Category" />
+                        <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Categories}" SelectedItem="{Binding EditCategory}" />
+                        <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="Notes" VerticalAlignment="Top" />
+                        <ui:TextBox Grid.Row="3" Grid.Column="1" MinHeight="54" AcceptsReturn="True" TextWrapping="Wrap"
+                                    PlaceholderText="Who it might be, callsigns, references" Text="{Binding EditNotes, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+
+                    <ui:TextBlock FontTypography="BodyStrong" Text="Format" Margin="0,10,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                        </Grid.RowDefinitions>
+                        <TextBlock Style="{StaticResource Label}" Text="Modulation" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Modulations}" SelectedItem="{Binding EditModulation}" />
+                        <TextBlock Grid.Column="3" Style="{StaticResource Label}" Text="Width (Hz)" />
+                        <ui:TextBox Grid.Column="4" PlaceholderText="600–900" Text="{Binding EditBandwidth, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Baud" />
+                        <ui:TextBox Grid.Row="1" Grid.Column="1" PlaceholderText="e.g. 50, 100" Text="{Binding EditSymbolRates, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="1" Grid.Column="3" Style="{StaticResource Label}" Text="Shift (Hz)" />
+                        <ui:TextBox Grid.Row="1" Grid.Column="4" PlaceholderText="2-FSK only" Text="{Binding EditShift, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="Tones" />
+                        <ui:TextBox Grid.Row="2" Grid.Column="1" PlaceholderText="MFSK / parallel" Text="{Binding EditTones, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="2" Grid.Column="3" Style="{StaticResource Label}" Text="Spacing (Hz)" />
+                        <ui:TextBox Grid.Row="2" Grid.Column="4" Text="{Binding EditToneSpacing, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="PSK order" />
+                        <ui:TextBox Grid.Row="3" Grid.Column="1" PlaceholderText="2, 4, 8" Text="{Binding EditPskOrder, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="3" Grid.Column="3" Style="{StaticResource Label}" Text="Timing" />
+                        <ComboBox Grid.Row="3" Grid.Column="4" ItemsSource="{Binding Timings}" SelectedItem="{Binding EditTiming}" />
+
+                        <TextBlock Grid.Row="4" Style="{StaticResource Label}" Text="Bursts (s)" />
+                        <ui:TextBox Grid.Row="4" Grid.Column="1" PlaceholderText="0.2–0.4" Text="{Binding EditBurstSeconds, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="4" Grid.Column="3" Style="{StaticResource Label}" Text="Repeat (ms)" />
+                        <ui:TextBox Grid.Row="4" Grid.Column="4" PlaceholderText="frame period" Text="{Binding EditRepeatMs, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="5" Style="{StaticResource Label}" Text="Structure" VerticalAlignment="Top" />
+                        <ui:TextBox Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="4" MinHeight="54" AcceptsReturn="True" TextWrapping="Wrap"
+                                    PlaceholderText="Frame layout, sync words, cycle, coding: what is known of the format"
+                                    Text="{Binding EditFormatNotes, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+
+                    <ui:TextBlock FontTypography="BodyStrong" Text="Rule: a hearing counts as this signal when" Margin="0,10,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition /><RowDefinition />
+                        </Grid.RowDefinitions>
+                        <TextBlock Style="{StaticResource Label}" Text="On (kHz)" />
+                        <ui:TextBox Grid.Column="1" PlaceholderText="centres, e.g. 9123.0, 11400" Text="{Binding EditFrequencies, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Column="3" Style="{StaticResource Label}" Text="± kHz" />
+                        <ui:TextBox Grid.Column="4" Text="{Binding EditTolerance, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Hours (UTC)" />
+                        <ui:TextBox Grid.Row="1" Grid.Column="1" PlaceholderText="any; or e.g. 6-9, 18" Text="{Binding EditHours, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="1" Grid.Column="3" Style="{StaticResource Label}" Text="Fits format ≥ %" />
+                        <ui:TextBox Grid.Row="1" Grid.Column="4" Text="{Binding EditMinMatch, UpdateSourceTrigger=PropertyChanged}"
+                                    ToolTip="How well a hearing must match the format, as the identifier scores it (Match)" />
+                    </Grid>
+
+                    <WrapPanel Margin="0,6,0,0">
+                        <ui:Button Appearance="Primary" Margin="0,0,8,6" Content="Save" Icon="{ui:SymbolIcon Save24}" Command="{Binding SaveCommand}" />
+                        <ui:Button Margin="0,0,8,6" Content="Revert" Command="{Binding RevertCommand}" />
+                        <ui:Button Margin="0,0,8,6" Content="Refine from hearings" Icon="{ui:SymbolIcon ArrowSync24}" Command="{Binding RefineCommand}"
+                                   ToolTip="Rewrite the format from the kept hearings: their range of widths, the modulation most showed, the median rates" />
+                        <ui:Button Margin="0,0,8,6" Content="Copy as signature" Icon="{ui:SymbolIcon Copy24}" Command="{Binding CopySignatureCommand}"
+                                   ToolTip="Copy the format as JSON in the form of the identifier's signatures.json" />
+                        <ui:Button Margin="0,0,8,6" Content="Delete" Icon="{ui:SymbolIcon Delete24}" Command="{Binding DeleteCommand}" />
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox MinWidth="220" ItemsSource="{Binding MergeTargets}" SelectedItem="{Binding MergeTarget}" DisplayMemberPath="Name"
+                                  ToolTip="Another track that is the same signal" />
+                        <ui:Button Margin="8,0,0,6" Content="Merge into" Icon="{ui:SymbolIcon Merge24}" Command="{Binding MergeCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <DockPanel>
+                <ui:TextBlock DockPanel.Dock="Top" FontTypography="BodyStrong" Text="Hearings" Margin="0,0,0,4" />
+                <ui:DataGrid ItemsSource="{Binding Sightings}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                             HeadersVisibility="Column" GridLinesVisibility="None">
+                    <ui:DataGrid.Columns>
+                        <DataGridTextColumn Header="UTC" Binding="{Binding TimeText}" Width="110" />
+                        <DataGridTextColumn Header="kHz" Binding="{Binding FrequencyText}" Width="85" />
+                        <DataGridTextColumn Header="Hz" Binding="{Binding WidthText}" Width="55" />
+                        <DataGridTextColumn Header="SNR" Binding="{Binding SnrText}" Width="50" />
+                        <DataGridTextColumn Header="Fit" Binding="{Binding MatchText}" Width="55" />
+                        <DataGridTextColumn Header="Measured" Binding="{Binding Measured}" Width="2*" />
+                        <DataGridTextColumn Header="Identifier's guess" Binding="{Binding TakenFor}" Width="*" />
+                        <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="*" />
+                    </ui:DataGrid.Columns>
+                </ui:DataGrid>
+            </DockPanel>
+            <TextBlock Grid.Column="2" FontFamily="Consolas" FontSize="12" Margin="0,24,0,0" Text="{Binding ByHourText}"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Grid>
+    </Grid>
+</Page>

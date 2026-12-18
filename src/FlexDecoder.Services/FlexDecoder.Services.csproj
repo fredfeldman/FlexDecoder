@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The app's services without its window: receiver, message history, learning, and the
+       registrations of every mode. Used by the WPF app and, later, by a headless host. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\FlexDecoder.Core\FlexDecoder.Core.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Storage\FlexDecoder.Storage.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Signal\FlexDecoder.Signal.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Dsp\FlexDecoder.Dsp.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Hfdl\FlexDecoder.Modes.Hfdl.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Ale\FlexDecoder.Modes.Ale.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Fsk\FlexDecoder.Modes.Fsk.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Pactor\FlexDecoder.Modes.Pactor.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Psk\FlexDecoder.Modes.Psk.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Aprs\FlexDecoder.Modes.Aprs.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Vdl2\FlexDecoder.Modes.Vdl2.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.AcarsVhf\FlexDecoder.Modes.AcarsVhf.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Paging\FlexDecoder.Modes.Paging.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Dmr\FlexDecoder.Modes.Dmr.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.DStar\FlexDecoder.Modes.DStar.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Atsc3\FlexDecoder.Modes.Atsc3.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Ais\FlexDecoder.Modes.Ais.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Ft8\FlexDecoder.Modes.Ft8.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Wspr\FlexDecoder.Modes.Wspr.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Wefax\FlexDecoder.Modes.Wefax.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Stanag\FlexDecoder.Modes.Stanag.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Identify\FlexDecoder.Identify.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Simulation\FlexDecoder.Simulation.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Tones\FlexDecoder.Modes.Tones.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Engine\FlexDecoder.Engine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>FlexDecoder.Services</RootNamespace>
+  </PropertyGroup>
+
+</Project>

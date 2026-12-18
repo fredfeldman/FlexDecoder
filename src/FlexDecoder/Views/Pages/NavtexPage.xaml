@@ -1,0 +1,78 @@
+<Page x:Class="FlexDecoder.Views.Pages.NavtexPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="NAVTEX"
+      ScrollViewer.CanContentScroll="False">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </Page.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="220" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Row="0" Grid.ColumnSpan="3" Margin="0,0,0,12">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+                <CheckBox Content="Hide repeats" IsChecked="{Binding HideRepeats}" Margin="0,0,12,0" />
+                <ui:Button Content="Clear" Icon="{ui:SymbolIcon Delete24}" Command="{Binding ClearCommand}" />
+            </StackPanel>
+            <StackPanel>
+                <ui:TextBlock FontTypography="Title" Text="NAVTEX" />
+                <ui:TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding Status}" />
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1" Grid.Column="0">
+            <ui:DataGrid ItemsSource="{Binding Messages}" SelectedItem="{Binding Selected}"
+                         AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                         HeadersVisibility="Column" GridLinesVisibility="None" SelectionMode="Single">
+                <ui:DataGrid.Columns>
+                    <DataGridTextColumn Header="UTC" Binding="{Binding TimeText}" Width="100" />
+                    <DataGridTextColumn Header="kHz" Binding="{Binding FrequencyText}" Width="70" />
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60" />
+                    <DataGridTextColumn Header="Subject" Binding="{Binding Subject}" Width="190" />
+                    <DataGridTextColumn Header="Errors" Binding="{Binding ErrorText}" Width="70" />
+                    <DataGridTextColumn Header="" Binding="{Binding State}" Width="90" />
+                    <DataGridTextColumn Header="First line" Binding="{Binding FirstLine}" Width="*" />
+                </ui:DataGrid.Columns>
+            </ui:DataGrid>
+            <ui:TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="No NAVTEX messages yet."
+                          Visibility="{Binding IsListEmpty, Converter={StaticResource BoolToVisibility}}" />
+        </Grid>
+
+        <DockPanel Grid.Row="1" Grid.RowSpan="3" Grid.Column="2">
+            <ui:TextBlock DockPanel.Dock="Top" FontTypography="BodyStrong" Text="Stations heard" Margin="0,0,0,8" />
+            <ListBox ItemsSource="{Binding Stations}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0,2">
+                            <TextBlock Text="{Binding Key}" TextWrapping="Wrap" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                                <Run Text="{Binding Messages, Mode=OneWay}" /><Run Text=" messages, last " /><Run Text="{Binding LastHeard, Mode=OneWay}" />
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <Border Grid.Row="3" Grid.Column="0" BorderThickness="1" CornerRadius="4" Padding="12"
+                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock FontFamily="Consolas" TextWrapping="Wrap"
+                           Text="{Binding Selected.Text, FallbackValue='Select a message to read it.', TargetNullValue='Select a message to read it.'}" />
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Page>
