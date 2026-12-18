@@ -55,7 +55,8 @@ public sealed class DataPathTests
         }
         iq = TestSignal.AddNoise(TestSignal.Resample(TestSignal.Shift(iq, -1_234, 6_912_000), 6_912_000, rate), 25, 42);
 
-        var mode = new Atsc3DecoderMode();
+        // No real-time limit: on a slow or busy machine it would skip the FEC Blocks this test needs.
+        var mode = new Atsc3DecoderMode { PlpDecodeShare = 0 };
         var lls = new List<Atsc3LlsReception>();
         mode.LlsDecoded += (_, r) => lls.Add(r);
         var events = new List<DecodeEvent>();

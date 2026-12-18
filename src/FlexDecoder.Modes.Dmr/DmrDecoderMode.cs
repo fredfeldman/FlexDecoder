@@ -40,7 +40,7 @@ public sealed class DmrDecoderMode : IAutoChannelMode, ITrunkingMode
             if (Following)
             {
                 // Raised from a decoder's thread; the engine rebuilds its channels on its own.
-                ThreadPool.QueueUserWorkItem(_ => AutoChannelsChanged?.Invoke(this, EventArgs.Empty));
+                Dispatch(() => AutoChannelsChanged?.Invoke(this, EventArgs.Empty));
             }
         };
     }
@@ -63,6 +63,9 @@ public sealed class DmrDecoderMode : IAutoChannelMode, ITrunkingMode
     public DmrChannelPlan Plan { get; }
 
     internal DmrTrunkInterpreter Trunking { get; }
+
+    /// <summary>Where a followed channel's change is raised: the thread pool, off the decoder's thread. Tests run it inline.</summary>
+    internal Action<Action> Dispatch { get; init; } = static raise => ThreadPool.QueueUserWorkItem(_ => raise());
 
     private bool Following => _settings?.Current.Dmr is { Enabled: true, FollowTrafficChannels: true };
 

@@ -184,7 +184,8 @@ public sealed class SlsTests
         }
         iq = TestSignal.AddNoise(TestSignal.Resample(TestSignal.Shift(iq, 2_100, 6_912_000), 6_912_000, rate), 25, 63);
 
-        var mode = new Atsc3DecoderMode();
+        // No real-time limit: on a slow or busy machine it would skip the FEC Blocks this test needs.
+        var mode = new Atsc3DecoderMode { PlpDecodeShare = 0 };
         var sls = new List<Atsc3SlsReception>();
         mode.SlsDecoded += (_, r) => sls.Add(r);
         var mmt = new List<Atsc3MmtSlsReception>();

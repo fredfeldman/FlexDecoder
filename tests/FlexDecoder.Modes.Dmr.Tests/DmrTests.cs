@@ -439,9 +439,10 @@ public sealed class DmrTests(ITestOutputHelper output)
         settings.Current.Dmr.Enabled = true;
         settings.Current.Dmr.ChannelPlan = "# test plan\n1 = 453.100\n2 = 453.150\n";
         var tracker = new TrunkTracker();
-        var mode = new DmrDecoderMode(settings, new Frequencies(TsccHz), tracker);
+        // Raised inline, not on the thread pool, so the count does not depend on when a pool thread runs.
+        var mode = new DmrDecoderMode(settings, new Frequencies(TsccHz), tracker) { Dispatch = raise => raise() };
         var changed = 0;
-        mode.AutoChannelsChanged += (_, _) => Interlocked.Increment(ref changed);
+        mode.AutoChannelsChanged += (_, _) => changed++;
         var sys16 = ((1 << 12) | (5 << 5) | 3) << 2;
 
         var grant = DmrEncoder.CsbkBurst(1, DmrTrunk.GrantOctets(49, lpcn: 2, slot: 2, emergency: false, target: 91, source: 2_345_678));
@@ -458,6 +459,7 @@ public sealed class DmrTests(ITestOutputHelper output)
         Assert.Equal(2, call.Slot);
         Assert.Equal([TrafficHz], tracker.TrafficFrequencies);
         Assert.Contains(TrafficHz, mode.AutoChannelFrequencies);
+        Assert.Equal(1, changed);
 
         // The call on the traffic channel, a second later, is attributed to the system.
         var random = new Random(8);
@@ -474,9 +476,7 @@ public sealed class DmrTests(ITestOutputHelper output)
         Assert.Empty(tracker.TrafficFrequencies);
         Assert.DoesNotContain(TrafficHz, mode.AutoChannelFrequencies);
         Assert.Equal(1, tracker.Talkgroups.Single().Calls);
-        // Raised through the thread pool, which other tests can keep busy for seconds on a small CI runner.
-        SpinWait.SpinUntil(() => Volatile.Read(ref changed) >= 2, 30_000);
-        Assert.True(changed >= 2);
+        Assert.Equal(2, changed);
     }
 
     [Fact]
