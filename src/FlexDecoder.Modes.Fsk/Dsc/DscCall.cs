@@ -171,19 +171,24 @@ public static class DscParser
             category = Take1();
             from = Mmsi.FromDigits(Take5());
             tc1 = Take1();
-            tc2 = Take1();
             if (category == 112 && tc1 is 110 or 112)
             {
+                // A distress acknowledgement or relay has one telecommand only; the distressed
+                // ship's identity follows it at once (ITU-R M.493).
                 distressId = Mmsi.FromDigits(Take5());
                 nature = Take1();
                 position = Position(Take5());
                 time = Time(body, ref p);
                 subsequent = Take1();
             }
-            else if (p + 6 <= body.Count)
+            else
             {
-                frequencies = Frequencies(body.Skip(p).Take(6).ToList());
-                p += 6;
+                tc2 = Take1();
+                if (p + 6 <= body.Count)
+                {
+                    frequencies = Frequencies(body.Skip(p).Take(6).ToList());
+                    p += 6;
+                }
             }
         }
 
