@@ -123,6 +123,50 @@ public sealed class DscTests
     }
 }
 
+/// <summary>Distress relays and acknowledgements, with the symbols of real calls heard on VHF channel 70.</summary>
+public sealed class DscDistressRelayTests
+{
+    private static DscCall Parse(params int[] symbols) =>
+        DscParser.Parse(new DscFrame(symbols, 0, true, default, 0))!;
+
+    [Fact]
+    public void A_distress_relay_gives_the_nature_position_and_time()
+    {
+        var call = Parse(116, 116, 112, 0, 22, 75, 30, 0, 112, 126, 126, 126, 126, 126, 107, 14, 81, 10, 4, 36, 1, 31, 100, 127, 82);
+
+        Assert.Equal("002275300", call.From);
+        Assert.Equal(112, call.Telecommand1);
+        Assert.Null(call.Telecommand2);
+        Assert.Null(call.DistressId);
+        Assert.Equal(107, call.Nature);
+        Assert.Equal("48°11'N 004°36'W", call.Position?.ToString());
+        Assert.Equal("01:31", call.Time);
+        Assert.Equal(100, call.SubsequentComms);
+    }
+
+    [Fact]
+    public void A_distress_acknowledgement_names_the_ship_in_distress()
+    {
+        var call = Parse(116, 116, 112, 0, 22, 75, 20, 0, 110, 97, 24, 22, 15, 20, 110, 99, 99, 99, 99, 99, 88, 88, 100, 127, 65);
+
+        Assert.Equal("002275200", call.From);
+        Assert.Equal("972422152", call.DistressId);
+        Assert.Equal(110, call.Nature);
+        Assert.Null(call.Position);
+        Assert.Null(call.Time);
+        Assert.Equal(100, call.SubsequentComms);
+    }
+
+    [Fact]
+    public void Other_calls_keep_their_second_telecommand_and_channel()
+    {
+        var call = Parse(116, 116, 110, 0, 23, 20, 1, 40, 100, 126, 90, 0, 16, 90, 0, 16, 127, 85);
+
+        Assert.Equal(126, call.Telecommand2);
+        Assert.Equal("RX VHF ch 16 / TX VHF ch 16", call.Frequencies);
+    }
+}
+
 public sealed class DscRecoveryTests
 {
     /// <summary>Soft ±1 bits for a call, with symbol 8 (53) wiped out in both its DX and RX copies.</summary>
