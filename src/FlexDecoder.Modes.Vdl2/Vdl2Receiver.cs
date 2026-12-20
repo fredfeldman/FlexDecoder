@@ -20,7 +20,9 @@ internal sealed record Vdl2Burst(long Sample, int LengthBits, byte[] Octets, dou
 /// correlating the symbol-to-symbol phase steps with the 16-symbol training sequence, then
 /// demodulated coherently with a decision-directed phase-locked loop (data-aided over the
 /// training sequence) and differentially decoded, which reads about twice as many bursts at
-/// low SNR as plain differential detection.
+/// low SNR as plain differential detection. Some transmitters' phase wanders faster than the
+/// loop can follow, however strong they are, so a burst with a clean training sequence that
+/// gives no valid frame that way is read again by differential detection.
 /// </summary>
 internal sealed class Vdl2Receiver
 {
@@ -42,6 +44,9 @@ internal sealed class Vdl2Receiver
     private const int ChunkSamples = 105;
     private const int PeakWindow = 2 * Sps;
 
+    /// <summary>Share of the past symbols kept in the differential detector's reference (about three symbols).</summary>
+    private const double ReferenceMemory = 0.7;
+
     private static readonly Complex[] TrainingRef = [.. TrainingSteps.Select(k => Complex.FromPolarCoordinates(1, -k * Math.PI / 4))];
 
     private readonly RationalResampler? _resampler;
@@ -58,9 +63,7 @@ internal sealed class Vdl2Receiver
     private int _dCount;           // differentials held in _d (aligned with _y)
     private long _scan;            // next candidate sync position
     private long? _sync;           // a burst being read
-    private int _lengthBits;       // its header length, or 0 until read
-    private int _symbols;          // data symbols it needs
-    private bool _headerCorrected;
+    private readonly List<Reading> _readings = []; // its header as read each way, until tried; none until read
 
     private double _chunkPower;
     private int _chunkFill;
@@ -97,6 +100,12 @@ internal sealed class Vdl2Receiver
     /// <summary>Lowest SNR (from the symbols' spread over training and header) taken as a burst, dB.</summary>
     public double MinSnrDb { get; init; } = 8;
 
+    /// <summary>
+    /// Largest phase error (rms over the training sequence, radians) for a burst to be read
+    /// differentially. Real bursts show under about 0.2; noise about 1.8.
+    /// </summary>
+    public double MaxTrainingError { get; init; } = 0.35;
+
     /// <summary>A burst is being read.</summary>
     public bool Busy => _sync is not null;
 
@@ -106,7 +115,7 @@ internal sealed class Vdl2Receiver
     /// <summary>Of those, headers read only after the FEC corrected a bit.</summary>
     public long HeadersCorrected { get; private set; }
 
-    /// <summary>Feeds channel I/Q (interleaved) and adds any burst completed to <paramref name="output"/>.</summary>
+    /// <summary>Feeds channel I/Q (interleaved) and adds any burst completed that holds a valid frame to <paramref name="output"/>.</summary>
     public void Process(ReadOnlySpan<float> iq, List<Vdl2Burst> output)
     {
         var work = _resampler is null ? iq.ToArray() : _resampler.Process(iq);
@@ -126,7 +135,7 @@ internal sealed class Vdl2Receiver
         _dCount = 0;
         _scan = _base;
         _sync = null;
-        _lengthBits = 0;
+        _readings.Clear();
         Array.Clear(_firRe);
         Array.Clear(_firIm);
     }
@@ -206,16 +215,15 @@ internal sealed class Vdl2Receiver
 
             var sync = _sync!.Value;
             var at = (int)(sync - _base);
-            if (_lengthBits == 0)
+            if (_readings.Count == 0)
             {
                 if (at + (Sps * (TrainingSymbols + 1 + HeaderSymbols)) >= _count)
                 {
                     return;
                 }
 
-                var (h, headerSnr) = Demodulate(at, HeaderSymbols);
-                Vdl2Coding.Scramble(h);
-                if (headerSnr < MinSnrDb || Vdl2Coding.ReadHeader(h, out var fixedBit) is not { } length)
+                ReadHeaders(at);
+                if (_readings.Count == 0)
                 {
                     _sync = null;
                     _scan = sync + Sps;
@@ -223,29 +231,61 @@ internal sealed class Vdl2Receiver
                 }
 
                 BurstsFound++;
-                _headerCorrected = fixedBit >= 0;
-                if (_headerCorrected)
+                if (_readings[0].HeaderCorrected)
                 {
                     HeadersCorrected++;
                 }
-
-                _lengthBits = length;
-                _symbols = ((Vdl2Coding.HeaderBits + (8 * Vdl2Coding.TotalOctets(length))) + 2) / 3;
             }
 
-            if (at + (Sps * (TrainingSymbols + 1 + _symbols)) >= _count)
+            // Shortest first, so a misread length does not hold up the right one.
+            var reading = _readings.MinBy(r => r.Symbols)!;
+            if (at + (Sps * (TrainingSymbols + 1 + reading.Symbols)) >= _count)
             {
                 return;
             }
 
-            var (bits, snr) = Demodulate(at, _symbols);
+            _readings.Remove(reading);
+            var (bits, snr) = reading.Differential ? DemodulateDifferential(at, reading.Symbols, out _) : Demodulate(at, reading.Symbols);
             Vdl2Coding.Scramble(bits);
-            var octets = Vdl2Coding.ToOctets(bits.AsSpan(Vdl2Coding.HeaderBits, 8 * Vdl2Coding.TotalOctets(_lengthBits)));
-            output.Add(new Vdl2Burst((long)Math.Round(sync * _inputRate / WorkRate), _lengthBits, octets, snr, _headerCorrected));
-            // Not past the whole burst: if it was not one, a real one may start inside it.
-            _scan = sync + (Sps * (TrainingSymbols + 1 + HeaderSymbols));
-            _sync = null;
-            _lengthBits = 0;
+            var octets = Vdl2Coding.ToOctets(bits.AsSpan(Vdl2Coding.HeaderBits, 8 * Vdl2Coding.TotalOctets(reading.LengthBits)));
+            if (Vdl2DecoderMode.Frames(octets, reading.LengthBits, out _, out _).Count > 0)
+            {
+                output.Add(new Vdl2Burst((long)Math.Round(sync * _inputRate / WorkRate), reading.LengthBits, octets, snr, reading.HeaderCorrected));
+                _readings.Clear();
+            }
+
+            if (_readings.Count == 0)
+            {
+                // Not past the whole burst: if it was not one, a real one may start inside it.
+                _scan = sync + (Sps * (TrainingSymbols + 1 + HeaderSymbols));
+                _sync = null;
+            }
+        }
+    }
+
+    /// <summary>Reads the header both ways; each reading that makes sense goes into <see cref="_readings"/>.</summary>
+    private void ReadHeaders(int at)
+    {
+        var (coherent, headerSnr) = Demodulate(at, HeaderSymbols);
+        if (headerSnr >= MinSnrDb)
+        {
+            AddReading(coherent, differential: false);
+        }
+
+        var (differential, _) = DemodulateDifferential(at, HeaderSymbols, out var trainingError);
+        if (trainingError <= MaxTrainingError)
+        {
+            AddReading(differential, differential: true);
+        }
+    }
+
+    private void AddReading(byte[] header, bool differential)
+    {
+        Vdl2Coding.Scramble(header);
+        if (Vdl2Coding.ReadHeader(header, out var fixedBit) is { } length)
+        {
+            var symbols = ((Vdl2Coding.HeaderBits + (8 * Vdl2Coding.TotalOctets(length))) + 2) / 3;
+            _readings.Add(new Reading(differential, length, symbols, fixedBit >= 0));
         }
     }
 
@@ -406,6 +446,61 @@ internal sealed class Vdl2Receiver
         var snr = errorPower > 0 ? -10 * Math.Log10(errorPower / total) : 99;
         return (bits, snr);
     }
+
+    /// <summary>
+    /// Decision-feedback differential detection from the reference symbol at <paramref name="at"/>:
+    /// each symbol is compared with the last few, turned by their decided steps and averaged.
+    /// Needs a stronger signal than <see cref="Demodulate"/> but holds through phase wander.
+    /// <paramref name="trainingError"/> is the rms phase error over the training sequence, radians.
+    /// </summary>
+    private (byte[] Bits, double SnrDb) DemodulateDifferential(int at, int count, out double trainingError)
+    {
+        const double step = Math.PI / 4;
+        const double gain = 0.03;
+        Complex Z(int i) => _y[at + (Sps * i)];
+
+        Complex train = 0;
+        for (var i = 1; i <= TrainingSymbols; i++)
+        {
+            train += Z(i) * Complex.Conjugate(Z(i - 1)) * TrainingRef[i - 1];
+        }
+
+        var w = train.Phase;
+        var reference = Z(0);
+        var bits = new byte[3 * count];
+        double error = 0;
+        trainingError = 0;
+        for (var i = 1; i <= TrainingSymbols + count; i++)
+        {
+            var z = Z(i);
+            var turned = (z * Complex.Conjugate(reference)).Phase - w;
+            var q = i <= TrainingSymbols ? TrainingSteps[i - 1] : (int)Math.Round(turned / step) & 7;
+            var e = Math.IEEERemainder(turned - (q * step), 2 * Math.PI);
+            error += e * e;
+            w += gain * e;
+            reference = z + (ReferenceMemory * reference * Complex.FromPolarCoordinates(1, w + (q * step)));
+            if (i == TrainingSymbols)
+            {
+                trainingError = Math.Sqrt(error / TrainingSymbols);
+            }
+            else if (i > TrainingSymbols)
+            {
+                var k = 3 * (i - TrainingSymbols - 1);
+                var g = Gray[q];
+                bits[k] = (byte)((g >> 2) & 1);
+                bits[k + 1] = (byte)((g >> 1) & 1);
+                bits[k + 2] = (byte)(g & 1);
+            }
+        }
+
+        // The phase error holds the symbol's noise and the averaged reference's.
+        const double noise = 1 + ((1 - ReferenceMemory) / (1 + ReferenceMemory));
+        var variance = error / (TrainingSymbols + count);
+        return (bits, variance > 0 ? -10 * Math.Log10(2 * variance / noise) : 99);
+    }
+
+    /// <summary>One way of reading the burst at <see cref="_sync"/>, its header read.</summary>
+    private sealed record Reading(bool Differential, int LengthBits, int Symbols, bool HeaderCorrected);
 
     /// <summary>Phase steps (multiples of π/4) that carry <paramref name="bits"/> (3 per symbol, MSB first).</summary>
     public static int[] StepsFor(string bits)

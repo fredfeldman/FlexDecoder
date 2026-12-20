@@ -69,6 +69,27 @@ public class BurstRoundTripTests
         Assert.Equal(["N100", "N101", "N102", "N103"], messages.Select(m => m.Fields.First(f => f.Key == "Registration").Value));
     }
 
+    [Theory]
+    [InlineData(21)]
+    [InlineData(22)]
+    [InlineData(23)]
+    [InlineData(24)]
+    public void Decodes_bursts_whose_phase_wanders_too_fast_for_the_loop(int seed)
+    {
+        var signal = new SignalBuilder(seed, snrDb: 30, offsetHz: 200, wander: 0.08);
+        for (var i = 0; i < 5; i++)
+        {
+            signal.Silence(0.02);
+            signal.Burst([AcarsFrame(".N" + (100 + i), "5D", '1', "M0" + i + "A", "AA0049", "KDFWA04" + i)]);
+        }
+
+        signal.Silence(0.02);
+
+        var messages = Decode(signal.Samples());
+
+        Assert.Equal(["N100", "N101", "N102", "N103", "N104"], messages.Select(m => m.Fields.First(f => f.Key == "Registration").Value));
+    }
+
     [Fact]
     public void Noise_alone_decodes_nothing()
     {
@@ -201,8 +222,9 @@ public class BurstRoundTripTests
         return (ushort)crc;
     }
 
-    /// <summary>A VDL2 transmitter at 105 kHz (10 samples a symbol), resampled to the channel rate, with noise.</summary>
-    private sealed class SignalBuilder(int seed, double snrDb, double offsetHz)
+    /// <summary>A VDL2 transmitter at 105 kHz (10 samples a symbol), resampled to the channel rate, with noise.
+    /// <c>wander</c> is the transmitter's random phase drift, radians rms a symbol.</summary>
+    private sealed class SignalBuilder(int seed, double snrDb, double offsetHz, double wander = 0)
     {
         private const int Sps = Vdl2Receiver.Sps;
         private const int Span = 6;
@@ -245,6 +267,11 @@ public class BurstRoundTripTests
             for (var s = 0; s < steps.Count; s++)
             {
                 _phase += steps[s] * Math.PI / 4;
+                if (wander > 0)
+                {
+                    _phase += wander * Gaussian();
+                }
+
                 var symbol = Complex.FromPolarCoordinates(1, _phase);
                 var centre = start + ((s + Span) * Sps);
                 for (var j = 0; j < _pulse.Length; j++)
