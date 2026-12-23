@@ -92,6 +92,16 @@ public sealed class DscReceiver
     private const int RepeatDelay = 5;
     private const int MaxSymbols = 64;
 
+    /// <summary>Slot of the first format specifier, after six pairs of DX 125 and RX 111 to 106.</summary>
+    private const int FormatSlot = 12;
+
+    /// <summary>Slots up to the last RX phasing symbol, 104.</summary>
+    private const int PhasingSlots = 16;
+
+    /// <summary>Phasing symbols that must be in place, and how many of them RX. Random bits pass about once in 5·10¹⁰.</summary>
+    private const int MinPhasing = 5;
+    private const int MinPhasingRx = 2;
+
     private static readonly int[] Formats = [102, 112, 114, 116, 120, 121, 123];
 
     private readonly List<float> _bits = [];
@@ -206,45 +216,41 @@ public sealed class DscReceiver
     }
 
     /// <summary>
-    /// Five symbols ending at <paramref name="n"/>: DX 125 in alternate slots and two consecutive RX
-    /// phasing values between them (either way round).
+    /// The phasing symbol sent in <paramref name="slot"/>, counted from the first DX 125: DX 125 in
+    /// even slots, RX 111 counting down to 104 in odd ones. The last two RX fall between the copies
+    /// of the format specifier (−1: not a phasing symbol).
+    /// </summary>
+    private static int PhasingAt(int slot) =>
+        slot % 2 == 1 ? RxFirst - (slot / 2) : slot < FormatSlot ? Dx : -1;
+
+    /// <summary>
+    /// Looks for the phasing sequence with its latest symbol ending at <paramref name="n"/>. Damaged
+    /// symbols may lie anywhere in it: enough of the others in their right places will do. DX 125
+    /// is the same in every slot, so some must be RX, which tell the slots apart.
     /// </summary>
     private void Search(long n)
     {
-        if (n - _base < (5 * Bits) - 1)
-        {
-            return;
-        }
-
         foreach (var order in DscBitOrder.All)
         {
-            var s = new int[5];
-            for (var i = 0; i < 5; i++)
+            var latest = SymbolEndingAt(n, order);
+            if (latest is not Dx and not (>= RxLast and <= RxFirst))
             {
-                s[i] = SymbolEndingAt(n - ((4 - i) * Bits), order);
+                continue;
             }
 
-            // Slot of each symbol relative to the newest (0): s[i] is at slot i - 4.
-            int? rxSlot = null;
-            var rxValue = 0;
-            if (s[0] == Dx && s[2] == Dx && s[4] == Dx && IsRx(s[1]) && s[3] == s[1] - 1)
+            for (var slot = MinPhasing - 1; slot < PhasingSlots; slot++)
             {
-                rxSlot = -1;
-                rxValue = s[3];
-            }
-            else if (s[1] == Dx && s[3] == Dx && IsRx(s[0]) && s[2] == s[0] - 1 && s[4] == s[0] - 2)
-            {
-                rxSlot = 0;
-                rxValue = s[4];
-            }
+                if (PhasingAt(slot) != latest || !IsPhasing(n, slot, order))
+                {
+                    continue;
+                }
 
-            if (rxSlot is { } r)
-            {
-                // RX value v sits at slot d0 + 3 - 2(v - 104): the first message DX symbol is d0.
-                var d0 = r - 3 + (2 * (rxValue - RxLast));
                 _order = order;
-                _firstDxEnd = n + (d0 * Bits);
-                _startSample = _samples[(int)(n - _base)];
+                _firstDxEnd = n + ((FormatSlot - slot) * Bits);
+
+                // The same instant of the call whichever symbol completed the match, unless the input
+                // began after it.
+                _startSample = _samples[(int)Math.Max(0, n - ((slot - MinPhasing + 1) * Bits) - _base)];
                 _message.Clear();
                 _errors = 0;
                 _eosAt = -1;
@@ -255,7 +261,23 @@ public sealed class DscReceiver
         }
     }
 
-    private static bool IsRx(int v) => v is >= RxLast + 1 and <= RxFirst;
+    /// <summary>Enough phasing symbols are in place if the one ending at <paramref name="n"/> is in <paramref name="slot"/>.</summary>
+    private bool IsPhasing(long n, int slot, DscBitOrder order)
+    {
+        var matches = 0;
+        var rx = 0;
+        for (var s = slot; s >= 0; s--)
+        {
+            var expected = PhasingAt(s);
+            if (expected >= 0 && SymbolEndingAt(n - ((slot - s) * Bits), order) == expected)
+            {
+                matches++;
+                rx += s % 2;
+            }
+        }
+
+        return matches >= MinPhasing && rx >= MinPhasingRx;
+    }
 
     private void Collect(long n, List<DscFrame> output)
     {

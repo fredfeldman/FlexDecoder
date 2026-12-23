@@ -167,6 +167,67 @@ public sealed class DscDistressRelayTests
     }
 }
 
+public sealed class DscPhasingTests
+{
+    private const int DotBits = 200;
+
+    /// <summary>The distress call as clean soft bits, with these phasing slots (0 is the first DX 125) damaged.</summary>
+    private static List<FskSymbol> Damaged(params int[] slots)
+    {
+        var bits = DscEncoder.Encode(DscTests.Distress, dotBits: DotBits);
+        foreach (var slot in slots)
+        {
+            bits[DotBits + (slot * 10) + 3] ^= true;
+        }
+
+        return [.. bits.Select((b, i) => new FskSymbol(b ? 1f : -1f, i * 20L))];
+    }
+
+    private static List<DscFrame> Receive(IReadOnlyList<FskSymbol> symbols)
+    {
+        var frames = new List<DscFrame>();
+        new DscReceiver().Add(symbols, frames);
+        return frames;
+    }
+
+    /// <summary>The first case is the damage in a real urgency call from 002320014 on channel 70.</summary>
+    [Theory]
+    [InlineData(4, 8)]
+    [InlineData(0, 1, 3, 8, 9)]
+    [InlineData(0, 1, 2, 3, 4, 5, 6, 7)]
+    public void Damaged_phasing_symbols_do_not_lose_the_call(params int[] slots)
+    {
+        var frame = Assert.Single(Receive(Damaged(slots)));
+        Assert.True(frame.EccOk);
+        Assert.Equal(0, frame.Errors);
+        Assert.Equal("366123450", DscParser.Parse(frame)!.From);
+    }
+
+    [Fact]
+    public void Damage_does_not_change_the_time_of_the_call()
+    {
+        var clean = Assert.Single(Receive(Damaged()));
+        Assert.Equal(clean.Sample, Assert.Single(Receive(Damaged(0, 1, 3, 8, 9))).Sample);
+    }
+
+    [Fact]
+    public void Input_that_begins_during_the_phasing_is_decoded()
+    {
+        // From slot 7 on: RX 108, 125, 107, 125, 106, then 105 and 104 among the format specifiers.
+        var frame = Assert.Single(Receive(Damaged(8).Skip(DotBits + 70).ToList()));
+        Assert.True(frame.EccOk);
+    }
+
+    [Fact]
+    public void Random_bits_do_not_look_like_phasing()
+    {
+        var random = new Random(11);
+        var receiver = new DscReceiver();
+        receiver.Add([.. Enumerable.Range(0, 1_000_000).Select(i => new FskSymbol(random.Next(2) == 0 ? 1f : -1f, i))], []);
+        Assert.Equal(0, receiver.Found);
+    }
+}
+
 public sealed class DscRecoveryTests
 {
     /// <summary>Soft ±1 bits for a call, with symbol 8 (53) wiped out in both its DX and RX copies.</summary>

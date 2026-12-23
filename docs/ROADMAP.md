@@ -308,7 +308,8 @@ against HFDL Client.
       after 60 s of silence; times from the ZCZC. Mode `navtex` on 490, 518 and 4209.5 kHz.
       NAVTEX page: messages with subject, error rate and state, station list, repeats hidden
       by B1B2B3B4 on each frequency (serial 00 never a repeat), message text.
-- [x] **DSC** (`Dsc/`): 10-bit symbols, phasing (DX 125 and RX 111–104), DX/RX combining, ECC.
+- [x] **DSC** (`Dsc/`): 10-bit symbols, phasing (DX 125 and RX 111–104, any five in place, at
+      least two of them RX), DX/RX combining, ECC.
       Formats, categories, nature, telecommands, MMSI kinds (coast, group, SAR, AIS-SART/MOB/EPIRB,
       craft-associated), MID → country, positions and times. Mode `dsc` on 2187.5, 4207.5,
       6312, 8414.5, 12577 and 16804.5 kHz. DSC page (distress and urgency in red, full detail
