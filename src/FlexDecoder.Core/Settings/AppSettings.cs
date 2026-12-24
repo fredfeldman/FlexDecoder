@@ -44,6 +44,8 @@ public sealed class AppSettings
 
     public PskSettings Psk { get; set; } = new();
 
+    public CwSettings Cw { get; set; } = new();
+
     public Ft8Settings Ft8 { get; set; } = new();
 
     public Ft4Settings Ft4 { get; set; } = new();
@@ -292,6 +294,13 @@ public sealed class Ft8Settings
 public sealed class PskSettings
 {
     /// <summary>Decode the PSK watch frequencies in the frequency database inside a running stream.</summary>
+    public bool Enabled { get; set; } = true;
+}
+
+/// <summary>Morse code.</summary>
+public sealed class CwSettings
+{
+    /// <summary>Decode the CW calling and beacon frequencies in the frequency database inside a running stream.</summary>
     public bool Enabled { get; set; } = true;
 }
 

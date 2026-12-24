@@ -7,6 +7,7 @@ using FlexDecoder.Modes.Ft8;
 using FlexDecoder.Modes.Hfdl;
 using FlexDecoder.Modes.Pactor;
 using FlexDecoder.Modes.Psk;
+using FlexDecoder.Modes.Tones.Cw;
 using FlexDecoder.Modes.Stanag;
 using FlexDecoder.Modes.Wefax;
 
@@ -36,6 +37,8 @@ public static class SyntheticSignals
     private static readonly double[] Link11Tones = [605, .. Enumerable.Range(0, 14).Select(k => 935.0 + (110 * k)), 2915];
 
     private const string Text = "THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG 0123456789 ";
+
+    private const string CwText = "CQ CQ DE TEST STATION TEST STATION K = UR RST 599 5NN NAME PAT QTH NEAR THE COAST = WX FINE 12 C HW? <SK>";
 
     /// <summary>A keyboard QSO as PSK31 operators type it (about 20 s at 31.25 Bd).</summary>
     private const string PskText = "cq cq cq de test station test station pse k\nthe quick brown fox jumps over the lazy dog\n";
@@ -288,38 +291,20 @@ public static class SyntheticSignals
         return Fit(WefaxEncoder.Encode(lines, Rate, startTone: false, phasingSeconds: 0, stopTone: false, leadSeconds: 0, tailSeconds: 0), n, random);
     }
 
+    /// <summary>A contact by keyer at 16 to 27 words per minute.</summary>
     private static float[] Cw(int n, Random random)
     {
-        var dot = 1.2 / (16 + random.Next(12));
-        var keyed = new List<bool>();
-        while (keyed.Count * dot < n / Rate)
+        var wpm = 16 + random.Next(12);
+        var once = CwEncoder.Encode(CwText, wpm, Rate);
+        var gap = new float[2 * (int)(7 * CwEncoder.DotSeconds(wpm) * Rate)];
+        var signal = new List<float>();
+        while (signal.Count < 2 * n)
         {
-            for (var element = 0; element < 1 + random.Next(4); element++)
-            {
-                keyed.AddRange(Enumerable.Repeat(true, random.Next(2) == 0 ? 1 : 3));
-                keyed.Add(false);
-            }
-
-            keyed.AddRange(Enumerable.Repeat(false, random.Next(3) == 0 ? 6 : 2));
+            signal.AddRange(once);
+            signal.AddRange(gap);
         }
 
-        var result = new float[2 * n];
-        var edge = 0.005 * Rate;
-        for (var i = 0; i < n; i++)
-        {
-            var k = (int)(i / Rate / dot);
-            if (k >= keyed.Count || !keyed[k])
-            {
-                continue;
-            }
-
-            var into = i - (k * dot * Rate);
-            var left = ((k + 1) * dot * Rate) - i;
-            var a = Math.Min(1, Math.Min(k > 0 && keyed[k - 1] ? 1 : into / edge, k + 1 < keyed.Count && keyed[k + 1] ? 1 : left / edge));
-            result[2 * i] = (float)a;
-        }
-
-        return result;
+        return [.. signal.Take(2 * n)];
     }
 
     private static float[] Tone(int n)

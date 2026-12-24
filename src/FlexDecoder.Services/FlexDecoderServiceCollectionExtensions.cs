@@ -22,6 +22,7 @@ using FlexDecoder.Modes.Pactor;
 using FlexDecoder.Modes.Psk;
 using FlexDecoder.Modes.Stanag;
 using FlexDecoder.Modes.Tones;
+using FlexDecoder.Modes.Tones.Cw;
 using FlexDecoder.Modes.Vdl2;
 using FlexDecoder.Modes.Wefax;
 using FlexDecoder.Modes.Wspr;
@@ -151,6 +152,8 @@ public static class FlexDecoderServiceCollectionExtensions
         services.AddSingleton<IDecoderMode>(sp => sp.GetRequiredService<WsprDecoderMode>());
         services.AddSingleton<SelcalMode>(sp => new SelcalMode(sp.GetRequiredService<ISettingsService>()));
         services.AddSingleton<IDecoderMode>(sp => sp.GetRequiredService<SelcalMode>());
+        services.AddSingleton(sp => new CwDecoderMode(sp.GetRequiredService<ISettingsService>(), sp.GetRequiredService<IFrequencyDatabase>()));
+        services.AddSingleton<IDecoderMode>(sp => sp.GetRequiredService<CwDecoderMode>());
         services.AddSingleton<IDecoderMode, CarrierMode>();
     }
 }

@@ -17,6 +17,7 @@ using FlexDecoder.Modes.DStar;
 using FlexDecoder.Modes.Fsk;
 using FlexDecoder.Modes.Ft8;
 using FlexDecoder.Modes.Psk;
+using FlexDecoder.Modes.Tones.Cw;
 using FlexDecoder.Modes.Wspr;
 using FlexDecoder.Modes.Hfdl;
 using FlexDecoder.Modes.Wefax;
@@ -43,6 +44,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly DscDecoderMode _dsc;
     private readonly WefaxDecoderMode _wefax;
     private readonly PskDecoderMode _psk;
+    private readonly CwDecoderMode _cw;
     private readonly Ft8DecoderMode _ft8;
     private readonly Ft4DecoderMode _ft4;
     private readonly WsprDecoderMode _wspr;
@@ -60,7 +62,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly IReadOnlyList<IAutoChannelMode> _autoChannelModes;
 
     public SettingsViewModel(ISettingsService settings, ThemeService themeService, MessageService messages,
-        HfdlDecoderMode hfdl, NavtexDecoderMode navtex, DscDecoderMode dsc, WefaxDecoderMode wefax, PskDecoderMode psk, Ft8DecoderMode ft8, Ft4DecoderMode ft4, WsprDecoderMode wspr,
+        HfdlDecoderMode hfdl, NavtexDecoderMode navtex, DscDecoderMode dsc, WefaxDecoderMode wefax, PskDecoderMode psk, CwDecoderMode cw, Ft8DecoderMode ft8, Ft4DecoderMode ft4, WsprDecoderMode wspr,
         SitorBDecoderMode sitorB, AprsDecoderMode aprs, Vdl2DecoderMode vdl2, AisDecoderMode ais, VhfDscDecoderMode vhfDsc, AcarsVhfDecoderMode acarsVhf,
         PocsagDecoderMode pocsag, SameDecoderMode same, DStarDecoderMode dstar, DmrDecoderMode dmr,
         Atsc3DecoderMode atsc3, IEnumerable<IDecoderMode> modes)
@@ -81,6 +83,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _ft4 = ft4;
         _ft8 = ft8;
         _psk = psk;
+        _cw = cw;
         _wefax = wefax;
         _hfdl = hfdl;
         _navtex = navtex;
@@ -198,6 +201,13 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         get => _settings.Current.Psk.Enabled;
         set => Switch(() => _settings.Current.Psk.Enabled = value, _psk.ReloadChannels);
+    }
+
+    /// <summary>Decode the CW calling and beacon frequencies wherever a stream covers them.</summary>
+    public bool CwEnabled
+    {
+        get => _settings.Current.Cw.Enabled;
+        set => Switch(() => _settings.Current.Cw.Enabled = value, _cw.ReloadChannels);
     }
 
     /// <summary>Decode the amateur FT8 frequencies wherever a stream covers them.</summary>
