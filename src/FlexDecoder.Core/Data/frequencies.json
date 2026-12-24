@@ -401,6 +401,26 @@
       ]
     },
     {
+      "mode": "cw", "category": "Amateur", "signalOffsetHz": 0, "bandwidthHz": 4000,
+      "entries": [
+        { "khz": 1836, "name": "CW (160 m, QRP calling)" },
+        { "khz": 3560, "name": "CW (80 m, QRP calling)" },
+        { "khz": 7030, "name": "CW (40 m, QRP calling)" },
+        { "khz": 10116, "name": "CW (30 m, QRP calling)" },
+        { "khz": 14060, "name": "CW (20 m, QRP calling)" },
+        { "khz": 14100, "name": "CW beacons NCDXF/IARU (20 m)" },
+        { "khz": 18086, "name": "CW (17 m, QRP calling)" },
+        { "khz": 18110, "name": "CW beacons NCDXF/IARU (17 m)" },
+        { "khz": 21060, "name": "CW (15 m, QRP calling)" },
+        { "khz": 21150, "name": "CW beacons NCDXF/IARU (15 m)" },
+        { "khz": 24906, "name": "CW (12 m, QRP calling)" },
+        { "khz": 24930, "name": "CW beacons NCDXF/IARU (12 m)" },
+        { "khz": 28060, "name": "CW (10 m, QRP calling)" },
+        { "khz": 28200, "name": "CW beacons NCDXF/IARU (10 m)" },
+        { "khz": 50090, "name": "CW (6 m, calling)" }
+      ]
+    },
+    {
       "mode": "aprs", "category": "Amateur", "signalOffsetHz": 0, "bandwidthHz": 16000,
       "entries": [
         { "khz": 144390, "name": "APRS (North America and others)", "regions": ["Americas", "AsiaPacific"] },

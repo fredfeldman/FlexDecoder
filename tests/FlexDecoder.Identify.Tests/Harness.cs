@@ -14,6 +14,7 @@ using FlexDecoder.Modes.Ft8;
 using FlexDecoder.Modes.Psk;
 using FlexDecoder.Modes.Hfdl;
 using FlexDecoder.Modes.Tones;
+using FlexDecoder.Modes.Tones.Cw;
 using FlexDecoder.Modes.Wefax;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -45,6 +46,7 @@ public sealed class Harness
             new MilStd110ADecoderMode(),
             new Ale3GDecoderMode(),
             new AprsDecoderMode(),
+            new CwDecoderMode(settings, Frequencies),
             new CarrierMode(),
         ];
         Identifier = new SignalIdentifier(new SignatureDatabase(Modes), Frequencies, Modes);

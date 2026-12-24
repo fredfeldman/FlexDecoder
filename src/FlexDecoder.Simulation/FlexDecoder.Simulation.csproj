@@ -12,6 +12,7 @@
     <ProjectReference Include="..\FlexDecoder.Modes.Fsk\FlexDecoder.Modes.Fsk.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Pactor\FlexDecoder.Modes.Pactor.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Psk\FlexDecoder.Modes.Psk.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Tones\FlexDecoder.Modes.Tones.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Ft8\FlexDecoder.Modes.Ft8.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Wefax\FlexDecoder.Modes.Wefax.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Stanag\FlexDecoder.Modes.Stanag.csproj" />

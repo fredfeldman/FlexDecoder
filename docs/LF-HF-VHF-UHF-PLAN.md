@@ -40,7 +40,7 @@ carries IP (Wi-Fi, LTE), FlexDecoder stops at the link layer and decodes no IP p
 | Band | Decoded today | Project |
 |---|---|---|
 | LF/MF | NAVTEX 490/518 kHz, MF DSC 2187.5 kHz, RTTY (DWD 147.3 kHz), WSPR and FT8 on 160 m | `Modes.Fsk`, `Modes.Wspr`, `Modes.Ft8` |
-| HF | HFDL (ACARS, ADS-C, CPDLC, MIAM), ALE 2G, 3G ALE (STANAG 4538), RTTY, NAVTEX, SITOR-B, DSC, WEFAX, STANAG 4285, MIL-STD-188-110A, PACTOR-I, PACTOR-III monitor, SELCAL, FT8, FT4, WSPR, PSK31/63/125 and QPSK | see [ROADMAP.md](ROADMAP.md) |
+| HF | HFDL (ACARS, ADS-C, CPDLC, MIAM), ALE 2G, 3G ALE (STANAG 4538), RTTY, NAVTEX, SITOR-B, DSC, WEFAX, STANAG 4285, MIL-STD-188-110A, PACTOR-I, PACTOR-III monitor, SELCAL, FT8, FT4, WSPR, PSK31/63/125 and QPSK, CW | see [ROADMAP.md](ROADMAP.md) |
 | VHF/UHF | APRS/AX.25 1200, VDL Mode 2, AIS, VHF DSC (with ATIS), VHF ACARS | `Modes.Aprs`, `Modes.Vdl2`, `Modes.Ais`, `Modes.Fsk`, `Modes.AcarsVhf` |
 | 1–6 GHz | nothing yet | |
 
@@ -140,7 +140,7 @@ millisecond against the PC clock, the local NDBs by ident, and 630 m WSPR/FST4W 
 ## HF (3–30 MHz)
 
 Already planned in [ROADMAP.md](ROADMAP.md), not repeated here: JS8, Olivia, Contestia,
-MFSK16, SSTV, HF packet/APRS, CW, SITOR-A, soft-decision ALE 2G, Link-11 CLEW framing, the
+MFSK16, SSTV, HF packet/APRS, SITOR-A, soft-decision ALE 2G, Link-11 CLEW framing, the
 amateur page and optional spot reporting, and the open FT8/FT4/WSPR items (phases 6–9).
 New here:
 
@@ -157,7 +157,8 @@ New here:
 
 ### H1: quick wins on existing pieces
 
-- [ ] CW decoder (ROADMAP phase 8), then NDB and DME/VOR idents build on it.
+- [x] CW decoder (ROADMAP phase 8). *Done*, not checked on the air yet.
+- [ ] NDB and DME/VOR idents on the CW decoder.
 - [ ] CCIR 493-4 selcall on the DSC receiver: called and calling ID, call type (routine,
       emergency, beacon, phone, GPS position request and reply); positions on the map.
 - [ ] CHU and WWV/WWVH time codes into the time-code layer.

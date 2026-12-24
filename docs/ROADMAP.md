@@ -76,7 +76,7 @@ FlexDecoder.sln
 │  ├─ FlexDecoder.Modes.Aprs    AX.25 packet and APRS: 1200 bit/s AFSK on VHF FM (HF 300 Bd later)
 │  ├─ FlexDecoder.Modes.Stanag  Serial-tone PSK modem (STANAG 4285) and STANAG 4538 (3G ALE,
 │  │                            HDL/LDL link layers)
-│  ├─ FlexDecoder.Modes.Tones   SELCAL (done), CW (later)
+│  ├─ FlexDecoder.Modes.Tones   SELCAL, CW (done)
 │  └─ FlexDecoder (WPF)         MVVM (CommunityToolkit.Mvvm), WPF UI Fluent, Mapsui
 ├─ tests/                       One test project per src project; golden recordings in Data/
 └─ tools/
@@ -981,8 +981,21 @@ bursts follow.
       every call with channel, code, 16-tone or SELCAL 32, tones, offset, SNR and how often
       the code was heard; `--page selcal`.
 - [ ] SITOR-A (ARQ; decode what is heard from either station).
-- [ ] CW (adaptive threshold and speed tracking, Morse decoding; amateur CW segments and
-      beacons, NCDXF/IARU beacon chain on 14100 kHz …).
+- [x] **CW** (mode `cw`, `FlexDecoder.Modes.Tones/Cw`): the channel is ±2 kHz around the
+      published frequency. A spectrum search finds keyed carriers; each gets its own trace,
+      which gives every 4 ms frame a likelihood of key down against key up from the noise and
+      the signal's level (followed through fades). The most likely sequence of whole dots,
+      dashes and gaps is then read at each speed from 6 to 50 WPM, and the speed that explains
+      the signal best wins. A line is shown only when its text and timing look like Morse, which
+      keeps out data signals and key clicks. The QRP calling and NCDXF/IARU beacon frequencies
+      are watched. The simulator sends real text, and the identifier confirms CW by trial decode.
+      Measured (`CwTests.Sweep`, six runs of a 105-character contact, SNR of the key-down carrier
+      in 500 Hz), characters wrong at 20 WPM: 3 % at 0 dB and none from 3 dB (AWGN); 4 % at
+      10 dB (Good); 11 % at 10 dB and 4 % at 20 dB (Moderate); 13 % and 7 % (Poor). Flutter
+      fading is not copied. 72 minutes of 24 kinds of other signal gave no text. Weak points:
+      hand keying at 7 WPM (up to a quarter wrong), a weak second signal within about 60 Hz.
+      Not checked on the air yet.
+- [ ] CW: amateur CW segments wider than ±2 kHz; NDB, DME and VOR idents.
 - [ ] Soft-decision 2G ALE.
 - [x] **PACTOR-I** (mode `pactor`, project `FlexDecoder.Modes.Pactor`): listen mode as the
       protocol's authors describe it, a CRC match at every sample. Two non-coherent FSK

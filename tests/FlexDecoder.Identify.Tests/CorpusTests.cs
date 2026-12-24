@@ -75,7 +75,7 @@ public sealed class CorpusTests(ITestOutputHelper output)
     [Fact]
     public void Decodable_modes_are_confirmed_by_their_probe()
     {
-        foreach (var type in new[] { "hfdl", "rtty45", "rtty50", "dsc", "pactor1", "psk31", "stanag4285", "milstd110a", "stanag4538" })
+        foreach (var type in new[] { "hfdl", "rtty45", "rtty50", "dsc", "pactor1", "cw", "psk31", "stanag4285", "milstd110a", "stanag4538" })
         {
             var (got, confidence, confirmed, detail) = One(type, HfChannelProfile.Awgn, 20, 1);
             Assert.True(got == type && confirmed && confidence > 0.9, $"{type}: {got} {confidence:P0} confirmed {confirmed}: {detail}");

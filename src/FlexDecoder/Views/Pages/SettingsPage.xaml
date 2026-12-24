@@ -134,6 +134,16 @@
             </ui:CardControl.Header>
             <ui:ToggleSwitch IsChecked="{Binding DStarEnabled}" />
         </ui:CardControl>
+        <ui:CardControl Icon="{ui:SymbolIcon MoreHorizontal24}" Margin="0,0,0,4">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock Text="CW (Morse)" />
+                    <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="Decode every Morse signal within 2 kHz of the CW calling and beacon frequencies in the frequency list (3560, 7030, 10116, 14060, 14100 kHz and others) when a stream covers them. Bookmark other frequencies with the mode cw." />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch IsChecked="{Binding CwEnabled}" />
+        </ui:CardControl>
         <ui:CardControl Icon="{ui:SymbolIcon PeopleCommunity24}" Margin="0,0,0,4">
             <ui:CardControl.Header>
                 <StackPanel>

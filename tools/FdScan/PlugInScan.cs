@@ -19,6 +19,7 @@ using FlexDecoder.Modes.Stanag;
 using FlexDecoder.Modes.Wefax;
 using FlexDecoder.Modes.Hfdl;
 using FlexDecoder.Modes.Tones;
+using FlexDecoder.Modes.Tones.Cw;
 using FlexDecoder.Modes.Vdl2;
 using FlexDecoder.Signal.Recording;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -41,7 +42,7 @@ internal static class PlugInScan
             var stations = new BuiltInGroundStationDirectory();
             var hfdl = new HfdlDecoderMode(stations, new AircraftTracker(), settings);
             var frequencies = new FrequencyDatabase(stations, settings);
-            IDecoderMode[] modes = [hfdl, new AleDecoderMode(settings), new NavtexDecoderMode(settings), new SitorBDecoderMode(settings, frequencies), new DscDecoderMode(settings), new VhfDscDecoderMode(), new SameDecoderMode(), new RttyDecoderMode(), new PactorDecoderMode(), new Pactor3DecoderMode(), new Stanag4285DecoderMode(), new MilStd110ADecoderMode(), new Ale3GDecoderMode(), new AprsDecoderMode(), new AisDecoderMode(), new Vdl2DecoderMode(), new AcarsVhfDecoderMode(), new PocsagDecoderMode(), new DStarDecoderMode(), new DmrDecoderMode(), new Atsc3DecoderMode(), new WefaxDecoderMode(settings, frequencies, Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, "wefax-images")), new SelcalMode(), new CarrierMode()];
+            IDecoderMode[] modes = [hfdl, new AleDecoderMode(settings), new NavtexDecoderMode(settings), new SitorBDecoderMode(settings, frequencies), new DscDecoderMode(settings), new VhfDscDecoderMode(), new SameDecoderMode(), new RttyDecoderMode(), new PactorDecoderMode(), new Pactor3DecoderMode(), new Stanag4285DecoderMode(), new MilStd110ADecoderMode(), new Ale3GDecoderMode(), new AprsDecoderMode(), new AisDecoderMode(), new Vdl2DecoderMode(), new AcarsVhfDecoderMode(), new PocsagDecoderMode(), new DStarDecoderMode(), new DmrDecoderMode(), new Atsc3DecoderMode(), new WefaxDecoderMode(settings, frequencies, Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, "wefax-images")), new SelcalMode(), new CwDecoderMode(), new CarrierMode()];
             var mode = modes.FirstOrDefault(m => string.Equals(m.Id, modeId, StringComparison.OrdinalIgnoreCase));
             if (mode is null)
             {
@@ -49,7 +50,7 @@ internal static class PlugInScan
                 return 2;
             }
 
-            var messages = new List<DecodedMessage>();
+            var messages = new List<(double ChannelKhz, DecodedMessage Message)>();
             var frames = new List<(DateTimeOffset Time, double Khz, string Hex)>();
             if (hex)
             {
@@ -79,7 +80,7 @@ internal static class PlugInScan
                         {
                             lock (messages)
                             {
-                                messages.Add(m);
+                                messages.Add((khz, m));
                             }
                         }
                     }));
@@ -141,14 +142,14 @@ internal static class PlugInScan
             Console.WriteLine($"{pairsRead / meta.SampleRate:0.0} s of I/Q through the {mode.DisplayName} plug-in");
             foreach (var (khz, extractor, decoder) in channels)
             {
-                var mine = messages.Where(m => Math.Abs((m.FrequencyHz / 1e3) - khz) < 1e-6).OrderBy(m => m.Time).ToList();
+                var mine = messages.Where(m => m.ChannelKhz == khz).Select(m => m.Message).OrderBy(m => m.Time).ToList();
                 var stats = decoder.Stats;
                 Console.WriteLine();
                 Console.WriteLine($"{khz:0.###} kHz ({extractor.OutputRate / 1e3:0.#} kHz out): {mine.Count} messages, found {stats.Found}, decoded {stats.Decoded}");
                 foreach (var m in mine)
                 {
                     var snr = m.SnrDb is { } s ? s.ToString("0", CultureInfo.InvariantCulture) + " dB" : "";
-                    Console.WriteLine($"  {m.Time:HH:mm:ss.fff}  {snr,6}  {m.Summary}");
+                    Console.WriteLine($"  {m.Time:HH:mm:ss.fff}  {snr,6}  {(Math.Abs((m.FrequencyHz / 1e3) - khz) < 1e-6 ? "" : $"{m.FrequencyHz / 1e3:0.00} kHz  ")}{m.Summary}");
                     if (raw && m.Raw is { Length: > 0 } text)
                     {
                         foreach (var line in text.Split('\n'))
