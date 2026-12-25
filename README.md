@@ -33,6 +33,7 @@ commands.
 | **NOAA Weather Radio SAME** | Alert headers on the seven NOAA Weather Radio channels, 162.400–162.550 MHz (47 CFR 11.31, 520.83 bit/s AFSK on FM): every warning, watch, statement and test with its event in words, originator, areas (state and county), when it was issued and until when it is valid, voted over its three copies; and the end of message. On by default in Settings |
 | **D-STAR** | Amateur digital voice (JARL D-STAR, 4800 bit/s GMSK on 2 m and 70 cm): each transmission with its callsign and suffix, who it calls, its route (direct, through a repeater, or through a gateway), urgent and other flags, the 20-character text message and GPS or D-PRS position, and how long it lasted. A transmission joined after its start still gets its callsign from the header repeated in slow data. No voice: AMBE is proprietary. Repeaters differ from town to town, so none are listed: bookmark a repeater or simplex frequency with the mode `dstar` and it is decoded whenever a stream covers it (switch in Settings) |
 | **AIS (ships)** | The maritime Automatic Identification System on 161.975 and 162.025 MHz (9600 bit/s GMSK, ITU-R M.1371): every message whose checksum passes, read out for all 27 message types: class A and B positions with speed, course, heading and navigational status, names, call signs, IMO numbers, ship types, sizes, destinations and ETAs, base stations with their UTC time, aids to navigation, SAR aircraft, safety texts, and AIS-SART, MOB and EPIRB-AIS alerts; binary messages are named by their application (DAC/FI). Each message also comes as the NMEA `!AIVDM` sentence other AIS software reads. Ships, base stations and aids to navigation are drawn on the map (ships pointing along their heading, with their track; alerts in red). Both channels are decoded whenever a VHF stream covers them, switched in Settings |
+| **406 MHz beacons** | Cospas-Sarsat distress beacons, first generation (C/S T.001, 400 bit/s): EPIRBs on ships, ELTs in aircraft (including distress tracking) and personal locator beacons, on any frequency from 406.015 to 406.079 MHz. Each burst with the beacon's 15-digit hex ID, country, MMSI, call sign, aircraft address or serial number, position, and whether it is a distress alert, a self-test, a test or a cancellation. Positions on the map; a sound when an alert is first heard (Settings). Second-generation beacons (C/S T.018) are not decoded. Tested on generated signals and on published messages, not yet on signals off the air |
 | **APRS / AX.25 (VHF)** | Packet radio on 2 m FM (1200 bit/s Bell 202 AFSK), e.g. 144.390 MHz in North America: every AX.25 frame whose checksum passes, shown as from, to and digipeater path, with the APRS content read out: positions (plain, compressed and Mic-E, with course, speed, altitude and symbol), weather, objects and items, messages, acks and bulletins, status and telemetry. The APRS page lists every station, object and item heard and the messages and bulletins (repeats counted, acks and rejects shown on the message they answer); those with a position are drawn on the map, with the tracks of those that move. Every APRS frequency in the frequency list (144.390 MHz in North America, 144.800 MHz in Europe and the others) is decoded whenever a stream covers it, switched in Settings; the stream must be a VHF one (an Airspy HF+ on its VHF range, an SDRplay, RTL-SDR, HackRF, bladeRF or SoapySDR radio, or a recording) |
 | **FT8 and FT4** | Amateur weak-signal modes: every signal in the 3 kHz above a USB dial frequency, in 15 s and 7.5 s UTC slots |
 | **WSPR** | Amateur propagation beacons: callsign, locator and power, every even UTC minute |
@@ -57,8 +58,8 @@ planned: see [docs/ROADMAP.md](docs/ROADMAP.md).
   - **Airspy HF+** (Discovery, Dual Port, Ranger): put `airspyhf.dll` and `libusb-1.0.dll`
     (from the airspyhf releases on GitHub, or the SDR# folder) next to `FlexDecoder.exe` or on
     the PATH. Tunes up to 31 MHz (HF) and 60–260 MHz (VHF): give a VHF centre frequency for
-    APRS, AIS, VHF DSC, VHF ACARS, VDL2 or NOAA Weather Radio (not POCSAG,
-    which is above 260 MHz).
+    APRS, AIS, VHF DSC, VHF ACARS, VDL2 or NOAA Weather Radio (not POCSAG
+    or 406 MHz beacons, which are above 260 MHz).
   - **SDRplay RSP** (RSP1, RSP1A, RSP1B, RSP2, RSPduo, RSPdx): install the SDRplay API,
     version 3, from sdrplay.com.
   - **RTL-SDR** dongles: `rtlsdr.dll` and `libusb-1.0.dll` (the RTL-SDR Blog's release for
@@ -188,7 +189,7 @@ which the scanner and the WEFAX schedule use, but only when you ask it to.
 | Spectrum Analyzer | Calibrated dBFS traces of a stream (live, average, max and min hold) on a graticule with reference level and dB/div, a chosen FFT size (RBW); markers with peak and next-peak search and a delta marker; noise floor (dBFS/bin and dBFS/Hz); drag a band for its power and 99% occupied bandwidth |
 | Channels | Every decoder channel: mode, frequency, SNR, decodes; add your own |
 | Messages | Every decoded message in one list, filtered by mode, frequency or text, with full detail |
-| Map | Aircraft, DSC distress positions and stations |
+| Map | Aircraft, ships, APRS stations, DSC distress positions, 406 MHz beacons and ground stations |
 | HFDL stations | Ground stations and their current frequencies |
 | NAVTEX, SITOR-B, DSC, WEFAX, ALE | Each mode's own view (SITOR-B: live text and finished transmissions; WEFAX: live chart, gallery and schedule) |
 | Signal Identifier | Ranked guesses with the reasons for each; trial decodes; automatic decoding of confirmed signals; scanner and timed watch; activity by hour |
@@ -255,7 +256,7 @@ Client's files are only read, never changed.
 dotnet run --project tools/FdScan -c Release -- <recording.sigmf-meta> 518 --mode navtex
 ```
 
-FdScan reads cf32 recordings: FlexDecoder's own, or another program's SigMF in `cf32_le`. Modes: `hfdl`, `ale`, `navtex`, `sitorb`, `dsc`, `rtty`, `pactor`, `pactor3`, `selcal`, `wefax`, `aprs`, `atsc3`, `carrier`. Channels are given in kHz,
+FdScan reads cf32 recordings: FlexDecoder's own, or another program's SigMF in `cf32_le`. Modes: `hfdl`, `ale`, `navtex`, `sitorb`, `dsc`, `rtty`, `pactor`, `pactor3`, `selcal`, `wefax`, `aprs`, `beacon406`, `atsc3`, `carrier`. Channels are given in kHz,
 separated by commas (for `atsc3`, the TV channel's centre, e.g. `557000`, in a recording of at least 6.912 MS/s). `fdscan sensitivity` measures the HFDL decoder over simulated HF
 channels; run `fdscan --help` for every option.
 
@@ -268,7 +269,7 @@ channels; run `fdscan --help` for every option.
 | `src/FlexDecoder.Dsp` | Filters, FFT, channel extraction, FSK and FM demodulators, HF channel simulator |
 | `src/FlexDecoder.Engine` | Channel host: runs each channel's decoder on its own queue |
 | `src/FlexDecoder.Identify` | Signal detector, feature measurements, signature database, classifier, trial decodes |
-| `src/FlexDecoder.Modes.*` | One project per mode family: Hfdl, Acars, Ale, Fsk (RTTY, NAVTEX, DSC, SAME), Pactor (PACTOR-I, PACTOR-III monitor), Wefax, Aprs (AX.25 packet and APRS), Tones (SELCAL, carrier test), Paging (POCSAG), DStar (D-STAR), Dmr (DMR and Tier III trunking), Atsc3 (ATSC 3.0 bootstrap, preamble and L1 signalling, PLP demodulation and FEC, ALP and LLS, ROUTE and MMTP service layer signalling) |
+| `src/FlexDecoder.Modes.*` | One project per mode family: Hfdl, Acars, Ale, Fsk (RTTY, NAVTEX, DSC, SAME), Pactor (PACTOR-I, PACTOR-III monitor), Wefax, Aprs (AX.25 packet and APRS), Tones (SELCAL, carrier test), Paging (POCSAG), Beacon406 (406 MHz distress beacons), DStar (D-STAR), Dmr (DMR and Tier III trunking), Atsc3 (ATSC 3.0 bootstrap, preamble and L1 signalling, PLP demodulation and FEC, ALP and LLS, ROUTE and MMTP service layer signalling) |
 | `src/FlexDecoder.Simulation` | Synthetic signals for the simulator and tests |
 | `src/FlexDecoder.Storage` | SQLite message store, master log, frequency directory |
 | `src/FlexDecoder.Core` | Message model, mode plug-in interface, frequency database, settings, trunked-system tracker (`Trunking/`, shared by every protocol that follows control channels) |

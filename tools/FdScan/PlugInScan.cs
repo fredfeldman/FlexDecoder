@@ -11,6 +11,7 @@ using FlexDecoder.Modes.Paging;
 using FlexDecoder.Modes.Dmr;
 using FlexDecoder.Modes.DStar;
 using FlexDecoder.Modes.Ais;
+using FlexDecoder.Modes.Beacon406;
 using FlexDecoder.Modes.Aprs;
 using FlexDecoder.Modes.Atsc3;
 using FlexDecoder.Modes.Pactor;
@@ -42,7 +43,7 @@ internal static class PlugInScan
             var stations = new BuiltInGroundStationDirectory();
             var hfdl = new HfdlDecoderMode(stations, new AircraftTracker(), settings);
             var frequencies = new FrequencyDatabase(stations, settings);
-            IDecoderMode[] modes = [hfdl, new AleDecoderMode(settings), new NavtexDecoderMode(settings), new SitorBDecoderMode(settings, frequencies), new DscDecoderMode(settings), new VhfDscDecoderMode(), new SameDecoderMode(), new RttyDecoderMode(), new PactorDecoderMode(), new Pactor3DecoderMode(), new Stanag4285DecoderMode(), new MilStd110ADecoderMode(), new Ale3GDecoderMode(), new AprsDecoderMode(), new AisDecoderMode(), new Vdl2DecoderMode(), new AcarsVhfDecoderMode(), new PocsagDecoderMode(), new DStarDecoderMode(), new DmrDecoderMode(), new Atsc3DecoderMode(), new WefaxDecoderMode(settings, frequencies, Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, "wefax-images")), new SelcalMode(), new CwDecoderMode(), new CarrierMode()];
+            IDecoderMode[] modes = [hfdl, new AleDecoderMode(settings), new NavtexDecoderMode(settings), new SitorBDecoderMode(settings, frequencies), new DscDecoderMode(settings), new VhfDscDecoderMode(), new SameDecoderMode(), new RttyDecoderMode(), new PactorDecoderMode(), new Pactor3DecoderMode(), new Stanag4285DecoderMode(), new MilStd110ADecoderMode(), new Ale3GDecoderMode(), new AprsDecoderMode(), new AisDecoderMode(), new Beacon406DecoderMode(), new Vdl2DecoderMode(), new AcarsVhfDecoderMode(), new PocsagDecoderMode(), new DStarDecoderMode(), new DmrDecoderMode(), new Atsc3DecoderMode(), new WefaxDecoderMode(settings, frequencies, Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, "wefax-images")), new SelcalMode(), new CwDecoderMode(), new CarrierMode()];
             var mode = modes.FirstOrDefault(m => string.Equals(m.Id, modeId, StringComparison.OrdinalIgnoreCase));
             if (mode is null)
             {

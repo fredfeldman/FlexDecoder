@@ -421,10 +421,29 @@ its tone or PTT ID, and FLEX pages decode on 929–932 MHz.
 - [ ] **RDS**: WFM demodulator, 57 kHz subcarrier, block sync and error correction; PI, PS,
       RT, PTY, CT, AF, RT+; TMC named but not decoded (TMC location tables are licensed).
       A band-scan view: every FM station with its PI and name.
-- [ ] **406 MHz beacons**: burst detection on 406.0–406.1 MHz, FGB 400 bit/s with BCH
-      checks (short and long messages, all protocols: user, standard, national location,
-      RLS), 15-hex ID, country, encoded position on the map; SGB (DSSS-OQPSK, T.018) after.
-      Test with the monthly self-test bursts and a beacon tester. Alert sound shared with DSC.
+- [ ] **406 MHz beacons** (mode `beacon406`, project `FlexDecoder.Modes.Beacon406`):
+      - [x] First generation (December 2026), from C/S T.001 Issue 4 Rev. 7. Two channels of
+            32 kHz (406.031 and 406.063 MHz) cover 406.015–406.079 MHz, and every beacon in them
+            is read at its own frequency. A carrier that comes on is noticed in a running
+            spectrum; half a second later its end and the 24 synchronisation bits are matched in
+            phase, and the bits are read against the carrier at the best bit rate within ±1 %.
+            BCH codes with soft-decision (Chase) correction. All protocols: user, user-location,
+            standard, national, RLS and ELT(DT) location, with cancellation. Positions on the
+            map (alerts red, tests grey), a sound at the first alert.
+            A false alert is worse than a missed burst, so a message is refused when its carrier
+            did not come on 160 ms before it and go off after it, when more bits were wrong than
+            the code guarantees, when another message fits nearly as well, or when a corrected
+            message makes no sense.
+            Measured on generated bursts (random frequency, bit rate ±1 %): 46 % read at
+            30 dB·Hz, 87 % at 31, 98 % at 32, all from 33 (carrier to noise density; 33 dB·Hz is
+            −2 dB in 3 kHz). A long message's second part (the fine position): 73 % at 31, 96 % at
+            33, 98 % at 34. No wrong message in 2400 bursts at each level from 31 dB·Hz. Nothing
+            decoded in 4 hours of noise and 8 hours of noise with keyed and modulated carriers.
+            About 1.5–3.5 % of a CPU core per channel.
+            Three messages published by the dec406 project, two of them received off the air,
+            read correctly. *Open:* no signal off the air has been through the demodulator;
+            406.079–406.1 MHz has no channel (none assigned there).
+      - [ ] Second generation (SGB): DSSS-OQPSK, C/S T.018.
 - [ ] **UAT 978**: 2.083 MS/s minimum; ADS-B messages into the aircraft tracker; FIS-B
       products (METAR, TAF, NEXRAD) listed; NEXRAD as a map layer later.
 

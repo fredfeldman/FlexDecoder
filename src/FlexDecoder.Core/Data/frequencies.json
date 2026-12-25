@@ -444,6 +444,13 @@
       ]
     },
     {
+      "mode": "beacon406", "category": "Maritime", "signalOffsetHz": 0, "bandwidthHz": 32000,
+      "entries": [
+        { "khz": 406031, "name": "406 MHz distress beacons, 406.015 to 406.047 MHz (channels at 406.025, 406.028, 406.031, 406.037 and 406.040)" },
+        { "khz": 406063, "name": "406 MHz distress beacons, 406.047 to 406.079 MHz" }
+      ]
+    },
+    {
       "mode": "dsc-vhf", "category": "Maritime", "signalOffsetHz": 0, "bandwidthHz": 16000,
       "entries": [
         { "khz": 156525, "name": "VHF DSC, channel 70 (distress, safety and calling)" }
