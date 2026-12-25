@@ -10,6 +10,7 @@ using FlexDecoder.Modes.AcarsVhf;
 using FlexDecoder.Modes.Paging;
 using FlexDecoder.Modes.Dmr;
 using FlexDecoder.Modes.Ais;
+using FlexDecoder.Modes.Beacon406;
 using FlexDecoder.Modes.Aprs;
 using FlexDecoder.Modes.Atsc3;
 using FlexDecoder.Modes.Vdl2;
@@ -51,6 +52,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly SitorBDecoderMode _sitorB;
     private readonly AprsDecoderMode _aprs;
     private readonly AisDecoderMode _ais;
+    private readonly Beacon406DecoderMode _beacon406;
     private readonly VhfDscDecoderMode _vhfDsc;
     private readonly AcarsVhfDecoderMode _acarsVhf;
     private readonly PocsagDecoderMode _pocsag;
@@ -63,7 +65,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public SettingsViewModel(ISettingsService settings, ThemeService themeService, MessageService messages,
         HfdlDecoderMode hfdl, NavtexDecoderMode navtex, DscDecoderMode dsc, WefaxDecoderMode wefax, PskDecoderMode psk, CwDecoderMode cw, Ft8DecoderMode ft8, Ft4DecoderMode ft4, WsprDecoderMode wspr,
-        SitorBDecoderMode sitorB, AprsDecoderMode aprs, Vdl2DecoderMode vdl2, AisDecoderMode ais, VhfDscDecoderMode vhfDsc, AcarsVhfDecoderMode acarsVhf,
+        SitorBDecoderMode sitorB, AprsDecoderMode aprs, Vdl2DecoderMode vdl2, AisDecoderMode ais, Beacon406DecoderMode beacon406, VhfDscDecoderMode vhfDsc, AcarsVhfDecoderMode acarsVhf,
         PocsagDecoderMode pocsag, SameDecoderMode same, DStarDecoderMode dstar, DmrDecoderMode dmr,
         Atsc3DecoderMode atsc3, IEnumerable<IDecoderMode> modes)
     {
@@ -76,6 +78,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _acarsVhf = acarsVhf;
         _vhfDsc = vhfDsc;
         _ais = ais;
+        _beacon406 = beacon406;
         _vdl2 = vdl2;
         _aprs = aprs;
         _sitorB = sitorB;
@@ -243,6 +246,20 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         get => _settings.Current.Ais.Enabled;
         set => Switch(() => _settings.Current.Ais.Enabled = value, _ais.ReloadChannels);
+    }
+
+    /// <summary>Decode the 406 MHz distress beacon band wherever a stream covers it.</summary>
+    public bool Beacon406Enabled
+    {
+        get => _settings.Current.Beacon406.Enabled;
+        set => Switch(() => _settings.Current.Beacon406.Enabled = value, _beacon406.ReloadChannels);
+    }
+
+    /// <summary>Play a sound when a beacon's distress alert is first heard.</summary>
+    public bool Beacon406AlertSound
+    {
+        get => _settings.Current.Beacon406.AlertSound;
+        set => Switch(() => _settings.Current.Beacon406.AlertSound = value, () => { });
     }
 
     /// <summary>Decode the VDL2 frequencies wherever a stream covers them.</summary>

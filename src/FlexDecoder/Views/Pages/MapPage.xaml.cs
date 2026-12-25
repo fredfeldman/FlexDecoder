@@ -8,6 +8,7 @@ using FlexDecoder.Core.Model;
 using FlexDecoder.Core.Tracking;
 using FlexDecoder.Modes.Ais;
 using FlexDecoder.Modes.Aprs;
+using FlexDecoder.Modes.Beacon406;
 using FlexDecoder.Modes.Fsk;
 using Mapsui;
 using Mapsui.Layers;
@@ -26,7 +27,7 @@ namespace FlexDecoder.Views.Pages;
 
 /// <summary>
 /// World map of HFDL ground stations, tracked aircraft, AIS ships and aids to navigation, APRS stations and
-/// DSC distress positions, with a column of aircraft cards on the right. Selecting a card highlights
+/// DSC distress positions and 406 MHz beacons, with a column of aircraft cards on the right. Selecting a card highlights
 /// and centres the aircraft; clicking an aircraft on the map selects its card.
 /// </summary>
 public partial class MapPage : Page
@@ -38,6 +39,7 @@ public partial class MapPage : Page
     private const string StationKind = "station";
     private const string AprsKind = "aprs";
     private const string VesselKind = "vessel";
+    private const string BeaconKind = "beacon";
 
     /// <summary>Half the width of the Web Mercator world, in metres.</summary>
     private const double WorldHalfWidth = 20037508.34;
@@ -71,6 +73,15 @@ public partial class MapPage : Page
         SymbolType = SymbolType.Ellipse,
         SymbolScale = 0.6,
         Fill = new Brush(Color.FromString("#C42B1C")),
+        Outline = new Pen(Color.White, 2),
+    };
+
+    /// <summary>A 406 MHz beacon under test, or an alert withdrawn: there, but not a call for help.</summary>
+    private static readonly SymbolStyle TestBeaconSymbol = new()
+    {
+        SymbolType = SymbolType.Ellipse,
+        SymbolScale = 0.5,
+        Fill = new Brush(Color.FromString("#7A7A7A")),
         Outline = new Pen(Color.White, 2),
     };
 
@@ -146,6 +157,8 @@ public partial class MapPage : Page
     private readonly MemoryLayer _vesselTrackLayer = new("AIS tracks") { Style = null };
     private readonly MemoryLayer _vesselLayer = new("AIS") { Style = null };
     private readonly VesselTracker _vessels;
+    private readonly MemoryLayer _beaconLayer = new("406 MHz beacons") { Style = null };
+    private readonly BeaconTracker _beacons;
     private readonly LabelDeclutter _vesselLabels = new(VesselLabelStyle);
     private readonly LabelDeclutter _aprsLabels = new(AprsLabelStyle);
     private double _declutteredResolution;
@@ -155,6 +168,7 @@ public partial class MapPage : Page
     private int _aircraftDirty = 1;
     private int _aprsDirty = 1;
     private int _vesselDirty = 1;
+    private int _beaconDirty = 1;
     private DateTimeOffset _lastAprsExpiry;
     private bool _zoomedToWorld;
     private bool _selectingFromMap;
@@ -166,8 +180,10 @@ public partial class MapPage : Page
         TimeProvider time,
         DscViewModel dsc,
         AprsStationTracker aprs,
-        VesselTracker vessels)
+        VesselTracker vessels,
+        BeaconTracker beacons)
     {
+        _beacons = beacons;
         _vessels = vessels;
         _aprs = aprs;
         _tracker = tracker;
@@ -189,6 +205,7 @@ public partial class MapPage : Page
         map.Layers.Add(_aprsLayer);
         map.Layers.Add(_linkLayer);
         map.Layers.Add(_aircraftLayer);
+        map.Layers.Add(_beaconLayer);
         map.Layers.Add(_distressLayer);
         // Keep the view inside the world so panning or centring never shows empty space past its edges.
         map.Navigator.Limiter = new ViewportLimiterKeepWithinExtent();
@@ -203,6 +220,7 @@ public partial class MapPage : Page
         _tracker.Changed += (_, _) => Interlocked.Exchange(ref _aircraftDirty, 1);
         _aprs.Changed += (_, _) => Interlocked.Exchange(ref _aprsDirty, 1);
         _vessels.Changed += (_, _) => Interlocked.Exchange(ref _vesselDirty, 1);
+        _beacons.Changed += (_, _) => Interlocked.Exchange(ref _beaconDirty, 1);
         foreach (var r in dsc.DistressPositions)
         {
             AddDistress(r);
@@ -235,6 +253,7 @@ public partial class MapPage : Page
         Interlocked.Exchange(ref _aircraftDirty, 1);
         Interlocked.Exchange(ref _aprsDirty, 1);
         Interlocked.Exchange(ref _vesselDirty, 1);
+        Interlocked.Exchange(ref _beaconDirty, 1);
         OnTimerTick();
         _refreshTimer.Start();
     }
@@ -258,11 +277,17 @@ public partial class MapPage : Page
             _lastAprsExpiry = now;
             _aprs.Expire(now);
             _vessels.Expire(now);
+            _beacons.Expire(now);
         }
 
         if (Interlocked.Exchange(ref _vesselDirty, 0) == 1)
         {
             RedrawVessels();
+        }
+
+        if (Interlocked.Exchange(ref _beaconDirty, 0) == 1)
+        {
+            RedrawBeacons();
         }
 
         if (Interlocked.Exchange(ref _aprsDirty, 0) == 1)
@@ -530,6 +555,43 @@ public partial class MapPage : Page
         }
     }
 
+    /// <summary>406 MHz beacons at the last position they sent: alerts in red, tests and withdrawn alerts in grey.</summary>
+    private void RedrawBeacons()
+    {
+        var features = new List<IFeature>();
+        foreach (var b in _beacons.Snapshot().Where(b => b.Position is not null).OrderBy(b => b.Last.IsAlert).ThenBy(b => b.LastHeard))
+        {
+            var feature = new PointFeature(SphericalMercator.FromLonLat(b.Position!.Value.Longitude, b.Position.Value.Latitude));
+            feature[KindField] = BeaconKind;
+            feature[IdField] = BeaconId(b);
+            feature[LabelField] = $"{b.Last.Kind} {(b.Last.IsAlert ? "alert" : b.Last.Status)} {b.LastHeard.UtcDateTime:HH:mm}Z";
+            feature.Styles.Add(b.Last.IsAlert ? DistressSymbol : TestBeaconSymbol);
+            feature.Styles.Add(CreateLabelStyle(Color.FromString(b.Last.IsAlert ? "#C42B1C" : "#505050")));
+            features.Add(feature);
+        }
+
+        _beaconLayer.Features = features;
+        _beaconLayer.FeaturesWereModified();
+        MapView.Map?.RefreshGraphics();
+    }
+
+    private static string BeaconId(TrackedBeacon b) => b.Last.HexId + (b.Last.IsSelfTest ? " self-test" : "");
+
+    private void ShowBeaconDetails(TrackedBeacon b)
+    {
+        var lines = b.Last.Fields.Select(f => $"{f.Key}: {f.Value}").ToList();
+        if (b.Last.Position is null && b.Position is { } p)
+        {
+            lines.Add($"Last position: {AisParser.FormatPosition(p.Latitude, p.Longitude)} (at {b.PositionHeard?.UtcDateTime:HH:mm}Z)");
+        }
+
+        lines.Add($"Heard on {b.FrequencyHz / 1e6:0.0000} MHz");
+        lines.Add($"Last heard {b.LastHeard.UtcDateTime:HH:mm:ss}Z ({FormatAgo(_time.GetUtcNow() - b.LastHeard)}), {b.Bursts} burst{(b.Bursts == 1 ? "" : "s")}");
+        DetailsTitle.Text = $"{b.Last.Kind} {b.Last.Status}";
+        DetailsBody.Text = string.Join("\n", lines);
+        DetailsPanel.Visibility = Visibility.Visible;
+    }
+
     /// <summary>A distress alert, relay or acknowledgement with a position: a red marker.</summary>
     private void AddDistress(DscReception r)
     {
@@ -699,7 +761,7 @@ public partial class MapPage : Page
 
     private void OnMapInfo(object? sender, MapInfoEventArgs e)
     {
-        var feature = e.GetMapInfo([_aircraftLayer, _aprsLayer, _vesselLayer, _stationLayer])?.Feature;
+        var feature = e.GetMapInfo([_beaconLayer, _aircraftLayer, _aprsLayer, _vesselLayer, _stationLayer])?.Feature;
         if (feature?[KindField] is not string kind || feature[IdField] is not string id)
         {
             return;
@@ -722,6 +784,13 @@ public partial class MapPage : Page
             if (_vessels.Find(id) is { } v)
             {
                 ShowVesselDetails(v);
+            }
+        }
+        else if (kind == BeaconKind)
+        {
+            if (_beacons.Snapshot().FirstOrDefault(b => BeaconId(b) == id) is { } b)
+            {
+                ShowBeaconDetails(b);
             }
         }
         else if (kind == AprsKind)

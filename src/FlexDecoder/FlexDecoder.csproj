@@ -12,6 +12,7 @@
     <ProjectReference Include="..\FlexDecoder.Modes.Psk\FlexDecoder.Modes.Psk.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Aprs\FlexDecoder.Modes.Aprs.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Ais\FlexDecoder.Modes.Ais.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Beacon406\FlexDecoder.Modes.Beacon406.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.AcarsVhf\FlexDecoder.Modes.AcarsVhf.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Paging\FlexDecoder.Modes.Paging.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Dmr\FlexDecoder.Modes.Dmr.csproj" />

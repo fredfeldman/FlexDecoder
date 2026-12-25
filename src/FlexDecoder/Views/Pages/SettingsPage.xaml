@@ -194,6 +194,17 @@
             </ui:CardControl.Header>
             <ui:ToggleSwitch IsChecked="{Binding AisEnabled}" />
         </ui:CardControl>
+        <ui:CardControl Icon="{ui:SymbolIcon Alert24}" Margin="0,0,0,4">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock Text="406 MHz distress beacons" />
+                    <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="Decode Cospas-Sarsat beacons (EPIRB, ELT and PLB, first generation) between 406.015 and 406.079 MHz when a stream covers them, and show their positions on the map. Most bursts heard are tests and are marked so. Needs a UHF stream of at least 96 kHz centred near 406.05 MHz, e.g. from an RTL-SDR." />
+                    <CheckBox Content="Sound when a distress alert is first heard" IsChecked="{Binding Beacon406AlertSound}" Margin="0,4,0,0" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch IsChecked="{Binding Beacon406Enabled}" />
+        </ui:CardControl>
         <ui:CardControl Icon="{ui:SymbolIcon Airplane24}" Margin="0,0,0,4">
             <ui:CardControl.Header>
                 <StackPanel>

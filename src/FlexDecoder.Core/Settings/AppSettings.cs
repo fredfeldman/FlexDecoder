@@ -68,6 +68,8 @@ public sealed class AppSettings
 
     public AisSettings Ais { get; set; } = new();
 
+    public Beacon406Settings Beacon406 { get; set; } = new();
+
     public Atsc3Settings Atsc3 { get; set; } = new();
 
     public IdentifierSettings Identifier { get; set; } = new();
@@ -267,6 +269,16 @@ public sealed class AisSettings
 {
     /// <summary>Decode the AIS frequencies in the frequency database inside a running stream.</summary>
     public bool Enabled { get; set; } = true;
+}
+
+/// <summary>406 MHz distress beacons.</summary>
+public sealed class Beacon406Settings
+{
+    /// <summary>Decode the 406.0 to 406.1 MHz beacon band inside a running stream.</summary>
+    public bool Enabled { get; set; } = true;
+
+    /// <summary>Play a sound the first time a beacon's distress alert is heard (not for tests).</summary>
+    public bool AlertSound { get; set; } = true;
 }
 
 /// <summary>ATSC 3.0 (NextGen TV) on the UHF and VHF TV channels.</summary>

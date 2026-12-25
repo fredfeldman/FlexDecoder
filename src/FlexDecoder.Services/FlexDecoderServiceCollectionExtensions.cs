@@ -12,6 +12,7 @@ using FlexDecoder.Modes.AcarsVhf;
 using FlexDecoder.Modes.Paging;
 using FlexDecoder.Modes.Dmr;
 using FlexDecoder.Modes.Ais;
+using FlexDecoder.Modes.Beacon406;
 using FlexDecoder.Modes.Aprs;
 using FlexDecoder.Modes.DStar;
 using FlexDecoder.Modes.Fsk;
@@ -125,6 +126,16 @@ public static class FlexDecoderServiceCollectionExtensions
             // Every message decoded feeds the vessel list the map draws from.
             var tracker = new VesselTracker();
             sp.GetRequiredService<AisDecoderMode>().MessageDecoded += (_, r) => tracker.Add(r);
+            return tracker;
+        });
+        services.AddSingleton(sp => new Beacon406DecoderMode(
+            sp.GetRequiredService<ISettingsService>(), sp.GetRequiredService<IFrequencyDatabase>()));
+        services.AddSingleton<IDecoderMode>(sp => sp.GetRequiredService<Beacon406DecoderMode>());
+        services.AddSingleton(sp =>
+        {
+            // Every message decoded feeds the beacon list the map draws from.
+            var tracker = new BeaconTracker();
+            sp.GetRequiredService<Beacon406DecoderMode>().MessageDecoded += (_, r) => tracker.Add(r);
             return tracker;
         });
         services.AddSingleton(sp => new Vdl2DecoderMode(

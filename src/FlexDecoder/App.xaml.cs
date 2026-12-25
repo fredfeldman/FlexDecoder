@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Media;
+using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using FlexDecoder.Core.Decoding;
@@ -12,6 +13,7 @@ using FlexDecoder.Modes.Stanag;
 using FlexDecoder.Modes.Ft8;
 using FlexDecoder.Modes.Psk;
 using FlexDecoder.Modes.Ais;
+using FlexDecoder.Modes.Beacon406;
 using FlexDecoder.Modes.Aprs;
 using FlexDecoder.Modes.Pactor;
 using FlexDecoder.Modes.Wspr;
@@ -77,6 +79,14 @@ public partial class App : Application
             _host.Services.GetRequiredService<IdentifierViewModel>();
             _host.Services.GetRequiredService<AprsStationTracker>();
             _host.Services.GetRequiredService<VesselTracker>();
+            var alertSettings = _host.Services.GetRequiredService<ISettingsService>();
+            _host.Services.GetRequiredService<BeaconTracker>().AlertStarted += (_, _) =>
+            {
+                if (alertSettings.Current.Beacon406.AlertSound)
+                {
+                    SystemSounds.Exclamation.Play();
+                }
+            };
             _host.Services.GetRequiredService<AprsViewModel>();
             _host.Services.GetRequiredService<TrunkingViewModel>();
             await _host.StartAsync();
