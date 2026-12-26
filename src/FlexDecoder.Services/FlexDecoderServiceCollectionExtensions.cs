@@ -13,6 +13,7 @@ using FlexDecoder.Modes.Paging;
 using FlexDecoder.Modes.Dmr;
 using FlexDecoder.Modes.Ais;
 using FlexDecoder.Modes.Beacon406;
+using FlexDecoder.Modes.Radiosonde;
 using FlexDecoder.Modes.Aprs;
 using FlexDecoder.Modes.DStar;
 using FlexDecoder.Modes.Fsk;
@@ -136,6 +137,18 @@ public static class FlexDecoderServiceCollectionExtensions
             // Every message decoded feeds the beacon list the map draws from.
             var tracker = new BeaconTracker();
             sp.GetRequiredService<Beacon406DecoderMode>().MessageDecoded += (_, r) => tracker.Add(r);
+            return tracker;
+        });
+        services.AddSingleton(sp => new RadiosondeDecoderMode(sp.GetRequiredService<ISettingsService>()));
+        services.AddSingleton<IDecoderMode>(sp => sp.GetRequiredService<RadiosondeDecoderMode>());
+        services.AddSingleton<RadiosondeChannelMode>();
+        services.AddSingleton<IDecoderMode>(sp => sp.GetRequiredService<RadiosondeChannelMode>());
+        services.AddSingleton(sp =>
+        {
+            // Every frame of either mode feeds the sonde list the map draws from.
+            var tracker = new SondeTracker();
+            sp.GetRequiredService<RadiosondeDecoderMode>().FrameDecoded += (_, r) => tracker.Add(r);
+            sp.GetRequiredService<RadiosondeChannelMode>().FrameDecoded += (_, r) => tracker.Add(r);
             return tracker;
         });
         services.AddSingleton(sp => new Vdl2DecoderMode(

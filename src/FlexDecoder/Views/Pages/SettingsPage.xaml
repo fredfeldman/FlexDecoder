@@ -205,6 +205,16 @@
             </ui:CardControl.Header>
             <ui:ToggleSwitch IsChecked="{Binding Beacon406Enabled}" />
         </ui:CardControl>
+        <ui:CardControl Icon="{ui:SymbolIcon WeatherPartlyCloudyDay24}" Margin="0,0,0,4">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <ui:TextBlock Text="Radiosondes (RS41)" />
+                    <ui:TextBlock FontTypography="Caption" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  Text="Search 400 to 406 MHz for weather balloons' Vaisala RS41 radiosondes when a stream covers it, and show their position, height and track on the map. The band is searched 200 kHz at a time (each part a few percent of one CPU core), so a stream of 240 kHz or more is needed, e.g. from an RTL-SDR; for a narrower one add a channel with the one-frequency mode." />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch IsChecked="{Binding RadiosondeEnabled}" />
+        </ui:CardControl>
         <ui:CardControl Icon="{ui:SymbolIcon Airplane24}" Margin="0,0,0,4">
             <ui:CardControl.Header>
                 <StackPanel>

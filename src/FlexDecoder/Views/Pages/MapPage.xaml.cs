@@ -9,6 +9,7 @@ using FlexDecoder.Core.Tracking;
 using FlexDecoder.Modes.Ais;
 using FlexDecoder.Modes.Aprs;
 using FlexDecoder.Modes.Beacon406;
+using FlexDecoder.Modes.Radiosonde;
 using FlexDecoder.Modes.Fsk;
 using Mapsui;
 using Mapsui.Layers;
@@ -40,6 +41,7 @@ public partial class MapPage : Page
     private const string AprsKind = "aprs";
     private const string VesselKind = "vessel";
     private const string BeaconKind = "beacon";
+    private const string SondeKind = "sonde";
 
     /// <summary>Half the width of the Web Mercator world, in metres.</summary>
     private const double WorldHalfWidth = 20037508.34;
@@ -102,6 +104,21 @@ public partial class MapPage : Page
         Outline = new Pen(Color.FromString("#107C10"), 2.5),
     };
 
+    private static readonly SymbolStyle SondeSymbol = new()
+    {
+        SymbolType = SymbolType.Ellipse,
+        SymbolScale = 0.5,
+        Fill = new Brush(Color.FromString("#8764B8")),
+        Outline = new Pen(Color.White, 2),
+    };
+
+    private static readonly VectorStyle SondeTrackStyle = new()
+    {
+        Line = new Pen(Color.FromArgb(200, 135, 100, 184), 2),
+    };
+
+    private static readonly LabelStyle SondeLabelStyle = CreateLabelStyle(Color.FromString("#4B2E83"));
+
     private static readonly VectorStyle AprsTrackStyle = new()
     {
         Line = new Pen(Color.FromArgb(170, 16, 124, 16), 2),
@@ -159,6 +176,9 @@ public partial class MapPage : Page
     private readonly VesselTracker _vessels;
     private readonly MemoryLayer _beaconLayer = new("406 MHz beacons") { Style = null };
     private readonly BeaconTracker _beacons;
+    private readonly MemoryLayer _sondeTrackLayer = new("Radiosonde tracks") { Style = null };
+    private readonly MemoryLayer _sondeLayer = new("Radiosondes") { Style = null };
+    private readonly SondeTracker _sondes;
     private readonly LabelDeclutter _vesselLabels = new(VesselLabelStyle);
     private readonly LabelDeclutter _aprsLabels = new(AprsLabelStyle);
     private double _declutteredResolution;
@@ -169,6 +189,7 @@ public partial class MapPage : Page
     private int _aprsDirty = 1;
     private int _vesselDirty = 1;
     private int _beaconDirty = 1;
+    private int _sondeDirty = 1;
     private DateTimeOffset _lastAprsExpiry;
     private bool _zoomedToWorld;
     private bool _selectingFromMap;
@@ -181,8 +202,10 @@ public partial class MapPage : Page
         DscViewModel dsc,
         AprsStationTracker aprs,
         VesselTracker vessels,
-        BeaconTracker beacons)
+        BeaconTracker beacons,
+        SondeTracker sondes)
     {
+        _sondes = sondes;
         _beacons = beacons;
         _vessels = vessels;
         _aprs = aprs;
@@ -205,6 +228,8 @@ public partial class MapPage : Page
         map.Layers.Add(_aprsLayer);
         map.Layers.Add(_linkLayer);
         map.Layers.Add(_aircraftLayer);
+        map.Layers.Add(_sondeTrackLayer);
+        map.Layers.Add(_sondeLayer);
         map.Layers.Add(_beaconLayer);
         map.Layers.Add(_distressLayer);
         // Keep the view inside the world so panning or centring never shows empty space past its edges.
@@ -221,6 +246,7 @@ public partial class MapPage : Page
         _aprs.Changed += (_, _) => Interlocked.Exchange(ref _aprsDirty, 1);
         _vessels.Changed += (_, _) => Interlocked.Exchange(ref _vesselDirty, 1);
         _beacons.Changed += (_, _) => Interlocked.Exchange(ref _beaconDirty, 1);
+        _sondes.Changed += (_, _) => Interlocked.Exchange(ref _sondeDirty, 1);
         foreach (var r in dsc.DistressPositions)
         {
             AddDistress(r);
@@ -254,6 +280,7 @@ public partial class MapPage : Page
         Interlocked.Exchange(ref _aprsDirty, 1);
         Interlocked.Exchange(ref _vesselDirty, 1);
         Interlocked.Exchange(ref _beaconDirty, 1);
+        Interlocked.Exchange(ref _sondeDirty, 1);
         OnTimerTick();
         _refreshTimer.Start();
     }
@@ -278,6 +305,7 @@ public partial class MapPage : Page
             _aprs.Expire(now);
             _vessels.Expire(now);
             _beacons.Expire(now);
+            _sondes.Expire(now);
         }
 
         if (Interlocked.Exchange(ref _vesselDirty, 0) == 1)
@@ -288,6 +316,11 @@ public partial class MapPage : Page
         if (Interlocked.Exchange(ref _beaconDirty, 0) == 1)
         {
             RedrawBeacons();
+        }
+
+        if (Interlocked.Exchange(ref _sondeDirty, 0) == 1)
+        {
+            RedrawSondes();
         }
 
         if (Interlocked.Exchange(ref _aprsDirty, 0) == 1)
@@ -575,6 +608,43 @@ public partial class MapPage : Page
         MapView.Map?.RefreshGraphics();
     }
 
+    /// <summary>Radiosondes at their last position, labelled with their height, and the way they have come.</summary>
+    private void RedrawSondes()
+    {
+        var sondes = _sondes.Snapshot();
+        var points = new List<IFeature>();
+        var tracks = new List<IFeature>();
+        foreach (var s in sondes.Where(s => s.Position is not null).Reverse())
+        {
+            var p = s.Position!.Value;
+            var feature = new PointFeature(SphericalMercator.FromLonLat(p.Longitude, p.Latitude));
+            var arrow = s.Last.Phase switch { SondePhase.Rising => " ↑", SondePhase.Falling => " ↓", _ => "" };
+            feature[KindField] = SondeKind;
+            feature[IdField] = s.Last.Telemetry.Serial;
+            feature[LabelField] = $"{s.Last.Telemetry.Serial} {s.Last.Telemetry.AltitudeM / 1000:0.0} km{arrow}";
+            feature.Styles.Add(SondeSymbol);
+            feature.Styles.Add(SondeLabelStyle);
+            points.Add(feature);
+            tracks.AddRange(CreateTrackFeatures(s.Track, SondeTrackStyle));
+        }
+
+        _sondeLayer.Features = points;
+        _sondeTrackLayer.Features = tracks;
+        _sondeLayer.FeaturesWereModified();
+        _sondeTrackLayer.FeaturesWereModified();
+        MapView.Map?.RefreshGraphics();
+        SondeCountText.Text = $"{sondes.Count} radiosonde{(sondes.Count == 1 ? "" : "s")}";
+    }
+
+    private void ShowSondeDetails(TrackedSonde s)
+    {
+        var lines = s.Last.Fields.Select(f => $"{f.Key}: {f.Value}").ToList();
+        lines.Add($"Last heard {s.Last.Time.UtcDateTime:HH:mm:ss}Z ({FormatAgo(_time.GetUtcNow() - s.Last.Time)}), {s.Frames} frame{(s.Frames == 1 ? "" : "s")}");
+        DetailsTitle.Text = $"{s.Last.Name} {s.Last.Telemetry.Serial}";
+        DetailsBody.Text = string.Join("\n", lines);
+        DetailsPanel.Visibility = Visibility.Visible;
+    }
+
     private static string BeaconId(TrackedBeacon b) => b.Last.HexId + (b.Last.IsSelfTest ? " self-test" : "");
 
     private void ShowBeaconDetails(TrackedBeacon b)
@@ -761,7 +831,7 @@ public partial class MapPage : Page
 
     private void OnMapInfo(object? sender, MapInfoEventArgs e)
     {
-        var feature = e.GetMapInfo([_beaconLayer, _aircraftLayer, _aprsLayer, _vesselLayer, _stationLayer])?.Feature;
+        var feature = e.GetMapInfo([_beaconLayer, _sondeLayer, _aircraftLayer, _aprsLayer, _vesselLayer, _stationLayer])?.Feature;
         if (feature?[KindField] is not string kind || feature[IdField] is not string id)
         {
             return;
@@ -784,6 +854,13 @@ public partial class MapPage : Page
             if (_vessels.Find(id) is { } v)
             {
                 ShowVesselDetails(v);
+            }
+        }
+        else if (kind == SondeKind)
+        {
+            if (_sondes.Snapshot().FirstOrDefault(s => s.Last.Telemetry.Serial == id) is { } s)
+            {
+                ShowSondeDetails(s);
             }
         }
         else if (kind == BeaconKind)

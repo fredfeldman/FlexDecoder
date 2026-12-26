@@ -14,6 +14,7 @@ using FlexDecoder.Modes.Ft8;
 using FlexDecoder.Modes.Psk;
 using FlexDecoder.Modes.Ais;
 using FlexDecoder.Modes.Beacon406;
+using FlexDecoder.Modes.Radiosonde;
 using FlexDecoder.Modes.Aprs;
 using FlexDecoder.Modes.Pactor;
 using FlexDecoder.Modes.Wspr;
@@ -79,6 +80,7 @@ public partial class App : Application
             _host.Services.GetRequiredService<IdentifierViewModel>();
             _host.Services.GetRequiredService<AprsStationTracker>();
             _host.Services.GetRequiredService<VesselTracker>();
+            _host.Services.GetRequiredService<SondeTracker>();
             var alertSettings = _host.Services.GetRequiredService<ISettingsService>();
             _host.Services.GetRequiredService<BeaconTracker>().AlertStarted += (_, _) =>
             {

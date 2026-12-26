@@ -19,7 +19,7 @@ if (args.Length < 2 || args.Contains("-h") || args.Contains("--help"))
     Console.WriteLine("""
         usage: fdscan <recording.cf32> <channel kHz>[,<channel kHz>...] [--dump <folder>] [--hex] [--energy]
                fdscan <recording.cf32> <channel kHz>[,...] --ale
-               fdscan <recording.cf32> <channel kHz>[,...] --mode <hfdl|ale|navtex|sitorb|dsc|dsc-vhf|same|rtty|pactor|pactor3|selcal|wefax|stanag4285|milstd110a|stanag4538|aprs|ais|vdl2|acars-vhf|pocsag|dstar|dmr|atsc3|cw|beacon406|carrier> [--hex] [--raw]
+               fdscan <recording.cf32> <channel kHz>[,...] --mode <hfdl|ale|navtex|sitorb|dsc|dsc-vhf|same|rtty|pactor|pactor3|selcal|wefax|stanag4285|milstd110a|stanag4538|aprs|ais|vdl2|acars-vhf|pocsag|dstar|dmr|atsc3|cw|beacon406|rs41|rs41-channel|carrier> [--hex] [--raw]
         """ + Sensitivity.Usage + """
 
         Channels are HFDL frequencies as published (USB dial), e.g. 13276,13303.
@@ -32,6 +32,8 @@ if (args.Length < 2 || args.Contains("-h") || args.Contains("--help"))
         For --mode vdl2 give the channel centre, e.g. 136975 (the recording must cover ±9 kHz around it).
         For --mode ais give the channel centres, e.g. 161975,162025 (each needs ±10 kHz); --raw prints the NMEA !AIVDM sentences.
         For --mode beacon406 give 406031,406063; every beacon within 16 kHz of each is read (±17.5 kHz must be covered).
+        For --mode rs41 give any frequency from 400 to 406 MHz, e.g. 403500; every RS41 radiosonde within 100 kHz is read
+            (±106 kHz must be covered). For --mode rs41-channel give the sonde's own frequency (±11 kHz must be covered).
         For --mode cw give any carrier frequency, e.g. 7030; every signal within 2 kHz of it is read.
         For --mode atsc3 give the TV channel centre, e.g. 557000 for UHF channel 27 (the recording must
         cover ±3 MHz around it, so 6.912 MS/s or more); each bootstrap is read, an unchanged one listed

@@ -22,6 +22,7 @@
     <ProjectReference Include="..\FlexDecoder.Modes.Atsc3\FlexDecoder.Modes.Atsc3.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Ais\FlexDecoder.Modes.Ais.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Beacon406\FlexDecoder.Modes.Beacon406.csproj" />
+    <ProjectReference Include="..\FlexDecoder.Modes.Radiosonde\FlexDecoder.Modes.Radiosonde.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Ft8\FlexDecoder.Modes.Ft8.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Wspr\FlexDecoder.Modes.Wspr.csproj" />
     <ProjectReference Include="..\FlexDecoder.Modes.Wefax\FlexDecoder.Modes.Wefax.csproj" />

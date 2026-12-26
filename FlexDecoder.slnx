@@ -21,6 +21,7 @@
     <Project Path="src/FlexDecoder.Modes.Atsc3/FlexDecoder.Modes.Atsc3.csproj" />
     <Project Path="src/FlexDecoder.Modes.Ais/FlexDecoder.Modes.Ais.csproj" />
     <Project Path="src/FlexDecoder.Modes.Beacon406/FlexDecoder.Modes.Beacon406.csproj" />
+    <Project Path="src/FlexDecoder.Modes.Radiosonde/FlexDecoder.Modes.Radiosonde.csproj" />
     <Project Path="src/FlexDecoder.Modes.AcarsVhf/FlexDecoder.Modes.AcarsVhf.csproj" />
     <Project Path="src/FlexDecoder.Modes.Paging/FlexDecoder.Modes.Paging.csproj" />
     <Project Path="src/FlexDecoder.Modes.Dmr/FlexDecoder.Modes.Dmr.csproj" />
@@ -51,6 +52,7 @@
     <Project Path="tests/FlexDecoder.Modes.Atsc3.Tests/FlexDecoder.Modes.Atsc3.Tests.csproj" />
     <Project Path="tests/FlexDecoder.Modes.Ais.Tests/FlexDecoder.Modes.Ais.Tests.csproj" />
     <Project Path="tests/FlexDecoder.Modes.Beacon406.Tests/FlexDecoder.Modes.Beacon406.Tests.csproj" />
+    <Project Path="tests/FlexDecoder.Modes.Radiosonde.Tests/FlexDecoder.Modes.Radiosonde.Tests.csproj" />
     <Project Path="tests/FlexDecoder.Modes.AcarsVhf.Tests/FlexDecoder.Modes.AcarsVhf.Tests.csproj" />
     <Project Path="tests/FlexDecoder.Modes.Paging.Tests/FlexDecoder.Modes.Paging.Tests.csproj" />
     <Project Path="tests/FlexDecoder.Modes.Dmr.Tests/FlexDecoder.Modes.Dmr.Tests.csproj" />

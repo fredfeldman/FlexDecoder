@@ -94,6 +94,10 @@
                         <Ellipse Width="10" Height="10" Fill="#107C10" Stroke="White" StrokeThickness="1.5" Margin="0,0,8,0" />
                         <ui:TextBlock x:Name="AprsCountText" FontTypography="Caption" Text="0 APRS stations" />
                     </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Ellipse Width="10" Height="10" Fill="#8764B8" Stroke="White" StrokeThickness="1.5" Margin="0,0,8,0" />
+                        <ui:TextBlock x:Name="SondeCountText" FontTypography="Caption" Text="0 radiosondes" />
+                    </StackPanel>
                     <ui:TextBlock x:Name="DemoBadge"
                                   Margin="0,8,0,0"
                                   FontTypography="Caption"

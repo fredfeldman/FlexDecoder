@@ -195,6 +195,7 @@ channel list, each checked against a recording.
 | 9 | **APRS 9600 (G3RUH)** and AX.25 on 70 cm | 430–440 MHz | 9600 bit/s scrambled FSK | AX.25/APRS layers | G3RUH paper (free) | V2 |
 | 10 | **RDS / RBDS** | 87.5–108 MHz | 1187.5 bit/s BPSK on 57 kHz subcarrier of WFM | — (new WFM) | IEC 62106 / EN 50067 | V3 |
 | 11 | **406 MHz distress beacons** (EPIRB, PLB, ELT; first and second generation) | 406.0–406.1 MHz | 400 bit/s biphase-L PM (FGB); DSSS-OQPSK (SGB) | burst detector | C/S T.001, T.018 (free) | V3 |
+| 11a | **Radiosondes** (weather balloons): Vaisala RS41, then DFM, M10/M20, iMet | 400–406 MHz | RS41: 4800 bit/s GFSK, RS(255,231) | GFSK, map | unpublished; documented by reverse engineering | V3 |
 | 12 | **UAT** (ADS-B, TIS-B, FIS-B weather) | 978 MHz (US) | 1.041 Mbit/s CPFSK, RS | aircraft tracker, map | RTCA DO-282 (paid); FAA public docs | V3 |
 | 13 | **Meteor-M LRPT** (images) | 137.100 / 137.900 MHz | 72 ksym/s QPSK/OQPSK, CCSDS, JPEG-like | image gallery from WEFAX | CCSDS + Roscosmos description | V4 |
 | 14 | **Amateur satellites / cubesats**: AX.25 1k2/9k6, BPSK 1200 (FUNcube), GMSK telemetry | 145.8–146.0, 435–438 MHz | various | AX.25, GMSK, CCSDS | per satellite (SatNOGS DB lists modes) | V4 |
@@ -444,6 +445,28 @@ its tone or PTT ID, and FLEX pages decode on 929–932 MHz.
             read correctly. *Open:* no signal off the air has been through the demodulator;
             406.079–406.1 MHz has no channel (none assigned there).
       - [ ] Second generation (SGB): DSSS-OQPSK, C/S T.018.
+- [ ] **Radiosondes** (weather balloons, 400–406 MHz; added to the plan in December 2026):
+      - [x] Vaisala RS41 (December 2026; modes `rs41` and `rs41-channel`, project
+            `FlexDecoder.Modes.Radiosonde`), the most common type. Vaisala has not published the
+            format: it is taken from the descriptions of the rs1729/RS and bazjo/RS41_Decoding
+            projects (facts only, no code). Thirty channels of 200 kHz cover the band; in each,
+            the averaged spectrum is searched once a second and every signal gets a tracker. The
+            known header gives frequency, timing and deviation, and each bit is decided on the
+            I/Q from the best of 32 waveforms five bits long. RS(255,231) with the least certain
+            bytes as erasures; a frame counts only if the checksums of all its blocks pass.
+            Position, velocity, time, battery, temperature, humidity, pressure, burst, XDATA.
+            Two frames received off the air, published by rs1729/RS, read correctly: checksums,
+            Reed-Solomon (two bytes put right), and a position and time that fit another frame
+            of the same flight.
+            Measured on generated signals (AWGN, any frequency, bit rate ±100 ppm), SNR in
+            3 kHz, by modulation index: 0.6: 81 % of frames at 8 dB, all at 9; 0.8: 47 % at
+            7 dB, 99 % at 8; 1.0: 41 % at 9 dB, 96 % at 10. No wrong frame, and none in
+            40 minutes of noise or 20 of carriers and other FSK.
+            *Open:* no real signal has been through the demodulator, so the deviation (taken as
+            any index from 0.55 to 1.05) is unconfirmed; humidity and pressure follow the
+            published formulas but have not been checked against a real sonde; the newer
+            firmware's position block (0x82) is known from one source only.
+      - [ ] Other types: Graw DFM-09/17, Meteomodem M10/M20, Intermet iMet-4, Lockheed LMS6.
 - [ ] **UAT 978**: 2.083 MS/s minimum; ADS-B messages into the aircraft tracker; FIS-B
       products (METAR, TAF, NEXRAD) listed; NEXRAD as a map layer later.
 
