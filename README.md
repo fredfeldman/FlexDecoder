@@ -280,7 +280,7 @@ touching the receiver. See [docs/ROADMAP.md](docs/ROADMAP.md) for the design and
 
 ## Status
 
-Version 0.1.0, in active development. Most decoders have been verified against synthetic
+Version 0.2.0, in active development. Most decoders have been verified against synthetic
 signals through simulated HF fading. HFDL and DSC have also decoded on the air. The on-air
 comparisons against reference decoders, and a labelled set of real recordings for the
 identifier, are still to do.
