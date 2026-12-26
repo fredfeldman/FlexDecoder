@@ -155,7 +155,7 @@ no decoder (usually encrypted or proprietary payloads).
 
 The FLEX-8000 series stops at 54 MHz, but the other receivers (RTL-SDR, HackRF, bladeRF,
 SDRplay, SoapySDR) reach VHF, UHF and, with HackRF or bladeRF, up to 6 GHz: APRS, VDL2,
-AIS, VHF DSC, VHF ACARS and 406 MHz beacons are already decoded there. The plan for every band
+AIS, VHF DSC, VHF ACARS, 406 MHz beacons and RS41 radiosondes are already decoded there. The plan for every band
 from VLF to 6 GHz (time signals and NDBs, the HF modes not listed here, pagers, RDS,
 ADS-B, Inmarsat, Iridium, weather satellites, ISM telemetry …) is in
 [LF-HF-VHF-UHF-PLAN.md](LF-HF-VHF-UHF-PLAN.md). It leaves out what TransportScope covers

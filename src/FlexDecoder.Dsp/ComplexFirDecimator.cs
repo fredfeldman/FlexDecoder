@@ -1,3 +1,6 @@
+using System.Numerics;
+using System.Runtime.InteropServices;
+
 namespace FlexDecoder.Dsp;
 
 /// <summary>
@@ -46,7 +49,7 @@ public sealed class ComplexFirDecimator
         {
             _historyRe[_historyPos] = _historyRe[_historyPos + n] = input[i];
             _historyIm[_historyPos] = _historyIm[_historyPos + n] = input[i + 1];
-            _historyPos = (_historyPos + 1) % n;
+            _historyPos = _historyPos + 1 == n ? 0 : _historyPos + 1;
 
             if (++_phase < Decimation)
             {
@@ -56,18 +59,35 @@ public sealed class ComplexFirDecimator
             _phase = 0;
             var re = _historyRe.AsSpan(_historyPos, n);
             var im = _historyIm.AsSpan(_historyPos, n);
-            float accRe = 0, accIm = 0;
-            for (var k = 0; k < n; k++)
-            {
-                accRe += re[k] * _taps[k];
-                accIm += im[k] * _taps[k];
-            }
-
+            var (accRe, accIm) = Filter(re, im);
             output[2 * written] = accRe;
             output[(2 * written) + 1] = accIm;
             written++;
         }
 
         return written;
+    }
+
+    private (float Re, float Im) Filter(ReadOnlySpan<float> re, ReadOnlySpan<float> im)
+    {
+        var taps = MemoryMarshal.Cast<float, Vector<float>>(_taps);
+        var vectorsRe = MemoryMarshal.Cast<float, Vector<float>>(re);
+        var vectorsIm = MemoryMarshal.Cast<float, Vector<float>>(im);
+        var sumRe = Vector<float>.Zero;
+        var sumIm = Vector<float>.Zero;
+        for (var k = 0; k < taps.Length; k++)
+        {
+            sumRe += vectorsRe[k] * taps[k];
+            sumIm += vectorsIm[k] * taps[k];
+        }
+
+        var (accRe, accIm) = (Vector.Sum(sumRe), Vector.Sum(sumIm));
+        for (var k = taps.Length * Vector<float>.Count; k < _taps.Length; k++)
+        {
+            accRe += re[k] * _taps[k];
+            accIm += im[k] * _taps[k];
+        }
+
+        return (accRe, accIm);
     }
 }

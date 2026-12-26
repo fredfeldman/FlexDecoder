@@ -70,6 +70,8 @@ public sealed class AppSettings
 
     public Beacon406Settings Beacon406 { get; set; } = new();
 
+    public RadiosondeSettings Radiosonde { get; set; } = new();
+
     public Atsc3Settings Atsc3 { get; set; } = new();
 
     public IdentifierSettings Identifier { get; set; } = new();
@@ -279,6 +281,13 @@ public sealed class Beacon406Settings
 
     /// <summary>Play a sound the first time a beacon's distress alert is heard (not for tests).</summary>
     public bool AlertSound { get; set; } = true;
+}
+
+/// <summary>Weather balloons' radiosondes.</summary>
+public sealed class RadiosondeSettings
+{
+    /// <summary>Search the 400 to 406 MHz band inside a running stream for RS41 radiosondes.</summary>
+    public bool Enabled { get; set; } = true;
 }
 
 /// <summary>ATSC 3.0 (NextGen TV) on the UHF and VHF TV channels.</summary>
